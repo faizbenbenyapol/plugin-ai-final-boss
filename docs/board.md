@@ -13,7 +13,7 @@
 | e7 | สกิลหลัก | skills/agentic-engineering |
 | e8 | playbook + references | skills/agentic-engineering/playbooks, references |
 | e9 | โหมดสอน | skills/learn-while-building |
-| e10 | แนวทาง UI | skills/anti-ai-ui |
+| e10 | แนวทาง UI | ปลั๊กอินแยก plugin-kill-generic-ui (ภายนอก) |
 | e11 | agent ลูก | agents/*.md |
 | e12 | เลขเวอร์ชัน + ประวัติการเปลี่ยน | .claude-plugin/plugin.json, README.md |
 | e19/e20 | งานปัจจุบัน | - |

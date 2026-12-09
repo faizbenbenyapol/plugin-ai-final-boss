@@ -46,7 +46,7 @@
 
 ## 8. UX/UI (งานที่มีหน้าจอ)
 - flow หลัก: <ขั้นที่ผู้ใช้เดิน>
-- หน้าจอและสถานะที่ต้องมี: ดู `anti-ai-ui` references/ux-flow.md
+- หน้าจอและสถานะที่ต้องมี: ดู `plugin-kill-generic-ui` references/ux-flow.md
 - design plan: <สรุปสี ฟอนต์ layout หรือลิงก์ไฟล์ design>
 - ภาพอ้างอิงที่ผู้ใช้อนุมัติ: <path screenshot/mock ถ้ามี>
 
