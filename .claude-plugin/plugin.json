@@ -1,0 +1,8 @@
+{
+  "name": "plugin-kill-generic-ui",
+  "version": "1.0.0",
+  "description": "ออกแบบหรือเก็บงาน UX/UI ให้มีตัวตน ไม่ดูเหมือนงาน AI หรือเทมเพลต",
+  "author": { "name": "faizbenbenyapol", "url": "https://github.com/faizbenbenyapol" },
+  "homepage": "https://github.com/faizbenbenyapol/plugin-kill-generic-ui",
+  "repository": "https://github.com/faizbenbenyapol/plugin-kill-generic-ui"
+}

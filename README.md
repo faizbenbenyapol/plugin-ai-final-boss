@@ -1,0 +1,42 @@
+# plugin-kill-generic-ui
+
+สกิลสำหรับ Claude ที่ออกแบบหรือเก็บงาน UX/UI ให้มีตัวตน ไม่ดูเหมือนงาน AI หรือเทมเพลต
+
+กติกาข้อเดียว: ถ้าเอาดีไซน์ไปวางบนโปรดักต์อื่นคนละธุรกิจได้โดยแทบไม่ต้องแก้ = ยังไม่ผ่าน
+
+## ทำอะไรได้
+
+- **สร้างใหม่** — เริ่มจาก flow และสถานะ แล้วหา direction จากโลกจริงของโปรดักต์ก่อนเขียนโค้ด
+- **เก็บงานหน้าเดิม (unslop)** — audit หาลายเซ็นงาน AI แล้วแก้ 9 รอบตามลำดับ: ระยะห่าง → สี → ไอคอน → copy → ตัวอักษร → layout → รายละเอียด → ภาพ → motion
+- **ตรวจอย่างเดียว** — audit แล้วเขียนแผนให้คนอื่นทำ
+- **เครื่องมือเฉพาะทาง** — accessibility, SEO metadata, motion กระตุก, DESIGN.md, ดึงสไตล์จากเว็บอื่น, canvas, device frame, ภาพและวิดีโอโปรดักต์
+- รองรับงานภาษาไทยโดยเฉพาะ (line-height, letter-spacing, ฟอนต์ไทย, ฟอร์มข้อมูลไทย)
+
+## ติดตั้ง
+
+**Claude Code (plugin)**
+
+```
+/plugin marketplace add faizbenbenyapol/plugin-kill-generic-ui
+/plugin install plugin-kill-generic-ui@faizbenbenyapol
+```
+
+**claude.ai / แอป Claude (skill)** — zip โฟลเดอร์ `skills/plugin-kill-generic-ui` แล้วอัปโหลดเป็นสกิล หรือดาวน์โหลดไฟล์ `.skill` จากหน้า Releases
+
+## โครงสร้าง
+
+```
+skills/plugin-kill-generic-ui/
+├── SKILL.md              workflow หลัก
+├── references/           tells, passes, tokens, ux-flow, thai-typography, variants, visuals
+├── tools/                เครื่องมือเฉพาะทาง 11 ตัว
+├── scripts/snapshot.mjs  บันทึกหน้าเว็บสดเป็น HTML
+└── licenses/             สัญญาอนุญาตของต้นทาง
+```
+
+## เครดิต
+
+- ส่วนที่มาจาก [unslop](https://github.com/heydamir/unslop) สร้างโดย Damir Sokolovsky ([@heydamir](https://x.com/heydamir)) สัญญาอนุญาต CC BY 4.0 ดัดแปลงโดยแปลเป็นไทย ย่อ และแก้กฎที่ขัดกับส่วนอื่น
+- เครื่องมือใน `tools/` มาจาก ui-skills ของ Julien Thibeaut ([ibelick](https://github.com/ibelick)) สัญญาอนุญาต MIT
+
+สำเนาสัญญาอนุญาตอยู่ใน `skills/plugin-kill-generic-ui/licenses/`

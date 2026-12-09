@@ -1,0 +1,12 @@
+{
+  "name": "faizbenbenyapol",
+  "owner": { "name": "faizbenbenyapol" },
+  "plugins": [
+    {
+      "name": "plugin-kill-generic-ui",
+      "source": "./",
+      "version": "1.0.0",
+      "description": "ออกแบบหรือเก็บงาน UX/UI ให้มีตัวตน ไม่ดูเหมือนงาน AI หรือเทมเพลต"
+    }
+  ]
+}
