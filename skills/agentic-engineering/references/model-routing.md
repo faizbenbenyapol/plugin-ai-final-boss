@@ -52,7 +52,7 @@ agent เปลี่ยน `/model` ของเซสชันหลักเ�
 | ประลองหลายแบบด้วยหลาย agent | ร่างสองแบบในหัวเฉพาะระดับเต็ม (`references/design.md`) ประลองเมื่อผู้ใช้สั่ง |
 | reviewer ขนานหลายตัว หรือวน review-fix หลายรอบ | reviewer หนึ่งตัวเฉพาะระดับเต็ม วนซ้ำเฉพาะข้อระดับบล็อก |
 | รัน test ทั้งชุดหลายรอบหลาย seed | รัน test ที่เกี่ยวก่อน ชุดเต็มครั้งเดียวตอนท้าย รันซ้ำหลาย seed เฉพาะงาน concurrency หรือ test ที่ไม่นิ่ง |
-| UI prototype 3–5 แบบ | 2–3 แบบในไฟล์เดียวหรือ route เดียว (`anti-ai-ui` references/variants.md) |
+| UI prototype 3–5 แบบ | 2–3 แบบในไฟล์เดียวหรือ route เดียว (`plugin-kill-generic-ui` references/variants.md) |
 | screenshot ทุกสถานะ | screenshot สถานะหลักกับมือถือ สถานะที่เหลือ assert ผ่าน DOM/Playwright |
 | อ่าน repo กว้างเพื่อทำความเข้าใจ | grep ก่อน อ่านช่วงบรรทัด ไม่อ่านไฟล์ซ้ำ |
 | เอกสารแยกหลายไฟล์ (intent, spec, plan) | ไฟล์รีไควร์เมนต์ไฟล์เดียวรวมแผน + คู่มือส่งมอบหนึ่งไฟล์ |

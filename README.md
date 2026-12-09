@@ -227,11 +227,10 @@ hooks/
   session-context.md     กฎสั้น ๆ ที่ถูกฉีดทุก session
 skills/
   agentic-engineering/   สกิลหลัก: กฎเหล็ก งบโควตา ระดับงาน รายงานจบงาน
-    playbooks/           วิธีทำงานแต่ละแบบ 17 เล่ม
+    playbooks/           วิธีทำงานแต่ละแบบ 18 เล่ม
     references/          เปิดเมื่อจำเป็น (code-quality, reporting, verification, design, principles, ...)
     scripts/log.sh       บันทึกการตัดสินใจในงานรันยาว
   learn-while-building/  โหมดสอน
-  anti-ai-ui/            แนวทาง UI ที่ไม่ดูเหมือนงาน AI + typography ภาษาไทย
 agents/                  implementer, reviewer, scout
 
 ของคนดูแล repo (ไม่อยู่ในไฟล์ .plugin)
@@ -262,6 +261,20 @@ CLAUDE.md                กฎของ repo สำหรับคนและ 
 ## ประวัติการเปลี่ยน
 
 ดาวน์โหลดไฟล์ติดตั้งของแต่ละเวอร์ชันได้ที่ [Releases](https://github.com/faizbenbenyapol/plugin-agentic-engineering/releases) ข้อความใต้หัวข้อแต่ละเวอร์ชันคือโน้ตของ release นั้น
+
+### 0.19.0
+
+- **ภาษาไทยไม่หลุดเป็นอังกฤษ:** SKILL.md มีหัวข้อ "ภาษา: ล็อกเป็นไทย" บนสุด ครอบคลุมข้อความระหว่างทาง คำถาม task list และรายงาน พร้อม 5 จุดที่มักหลุด (หลังอ่านเอกสารอังกฤษ, รายงาน agent เป็นอังกฤษ, หลังเขียน commit title, หลังย่อ context, ผู้ใช้แปะแต่โค้ด) hook `SessionStart` ย้ำกฎนี้ทุกครั้งที่เริ่มหรือย่อ context และ `scout` `implementer` `reviewer` ต้องรายงานเป็นไทย
+- **`CLAUDE.md` มีหัวข้อภาษา** ในเทมเพลตของ `references/project-setup.md` เพิ่มให้โปรเจกต์เดิมได้เลยไม่ต้องถาม พร้อมตัวอย่าง hook สำหรับคนที่ใช้เป็นสกิลเดี่ยว
+- **ประหยัดโควตาขึ้น (จาก pstack ล่าสุด):** รอบแก้และงานต่อเนื่องเริ่ม agent ตัวใหม่เป็นค่าเริ่มต้นแทนการสั่งต่อตัวเดิมที่ context ยาว, `reporting.md` อ่านแค่ส่วนแรกตอนเริ่มงาน, artifact ใหญ่ต้องให้ `scout` ย่อก่อนเข้าเซสชันหลัก
+- **กติกา agent:** เกณฑ์ใน brief คือเกณฑ์ทั้งหมด ห้ามเพิ่มด่านเอง ห้ามถามผู้ใช้ ปัญหาเดิมใน base รายงานบรรทัดเดียว
+- **playbook ใหม่ `visual-parity`:** ย้าย UI ที่ต้องหน้าตาเหมือนเดิมเป๊ะ ทำ baseline ภาพก่อน เทียบด้วย image diff ทีละ component ห้ามแก้ baseline
+- **`investigation` อ่านจาก artifact:** มี profile/trace/heap snapshot อยู่แล้วห้ามรันซ้ำ แปลงเป็นรูปที่ query ได้ก่อนอ่าน และต้องชี้กลับถึง source
+- **`large-task`:** PR นับว่าตรวจแล้วเมื่อครบ 3 ช่อง unit, ใช้จริง, perf (ถ้าเกี่ยว)
+- **ถามก่อนเพิ่ม 3 อย่างที่ย้อนไม่ได้จริง:** deploy production, force-push branch ที่คนอื่นใช้, ลบข้อมูลจริงบน production (นอกนั้นยังทำได้เลยเหมือน 0.18)
+- **ย้ายแนวทาง UI ออกไปเป็นปลั๊กอินแยก:** ลบ `skills/anti-ai-ui` ออกจากปลั๊กอินนี้ เพราะทับกับ [`plugin-kill-generic-ui`](https://github.com/faizbenbenyapol/plugin-kill-generic-ui) ที่รวม anti-ai-ui, unslop, frontend-design และ ui-skills ไว้แล้ว งาน UI ติดตั้งปลั๊กอินนั้นเพิ่ม ถ้าไม่ได้ติดตั้ง Claude จะบอกหนึ่งบรรทัดแล้วทำงานต่อ
+- **ไม่ทับกับสกิลอื่น:** ถ้ามีสกิล `opencode-worker` งานของ `implementer`/`scout` ส่ง opencode ก่อน (`reviewer` ยังเป็น Claude) ถ้าขอ "ตอบสั้น" หรือ `thai-concise-answers` เปิดอยู่ระหว่างงานโค้ด ใช้รายงานฉบับย่อ แต่ยังมีหลักฐานครบ
+- แก้ข้อขัดกัน: `project-setup.md` เคยบอกว่าเพิ่ม dependency ต้องถาม ตอนนี้ตรงกับ SKILL.md ข้อ 5 แล้ว
 
 ### 0.18.0
 
