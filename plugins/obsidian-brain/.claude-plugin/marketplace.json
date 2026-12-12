@@ -1,0 +1,14 @@
+{
+  "name": "obsidian-brain",
+  "description": "สมองกลางใน Obsidian ระหว่างคนกับ AI",
+  "owner": {
+    "name": "faizbenbenyapol"
+  },
+  "plugins": [
+    {
+      "name": "obsidian-brain",
+      "source": "./",
+      "description": "AI จดภาพรวมระบบ ฟีเจอร์ สถานะงาน การบ้าน และคู่มือส่งมอบพร้อมผลเทสลง Obsidian ให้กลับมาอ่านได้โดยไม่ต้องถามซ้ำ"
+    }
+  ]
+}

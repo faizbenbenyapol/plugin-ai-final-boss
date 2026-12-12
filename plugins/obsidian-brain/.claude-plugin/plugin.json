@@ -1,0 +1,10 @@
+{
+  "name": "obsidian-brain",
+  "version": "0.1.0",
+  "description": "สมองกลางใน Obsidian ระหว่างคนกับ AI: AI จดภาพรวมระบบ ฟีเจอร์ สถานะงาน การบ้านตอนพักงาน คู่มือส่งมอบพร้อมผลเทส การตัดสินใจ และคำถามที่เคยถาม ลง vault ให้ผู้ใช้กลับมาอ่านได้เองโดยไม่ต้องถามซ้ำ ใช้เดี่ยวได้หรือคู่กับ agentic-engineering",
+  "author": {
+    "name": "faizbenbenyapol"
+  },
+  "license": "MIT",
+  "keywords": ["obsidian", "notes", "onboarding", "handoff", "project-memory", "thai"]
+}
