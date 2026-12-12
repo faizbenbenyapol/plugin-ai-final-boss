@@ -254,6 +254,20 @@ CLAUDE.md                กฎของ repo สำหรับคนและ 
 
 ดาวน์โหลดไฟล์ติดตั้งของแต่ละเวอร์ชันได้ที่ [Releases](https://github.com/faizbenbenyapol/plugin-ai-final-boss/releases?q=agentic-engineering&expanded=true) ข้อความใต้หัวข้อแต่ละเวอร์ชันคือโน้ตของ release นั้น
 
+### 0.20.0
+
+ตามทัน pstack 0.15.51 (ของเดิมอิง 0.15.36) เลือกเฉพาะส่วนที่เข้ากับการใช้ Claude Code บนแพลน Pro ส่วนที่ปรับเป็นภาษาไทยและวิธีประหยัดโควตาของปลั๊กอินนี้คงเดิม
+
+- **คำสั่งใหม่ "ศัพท์ของงานนี้" ในโหมดสอน (จาก `/reframe`):** สอนคำที่คนในวงการใช้เรียกสิ่งที่กำลังสร้าง 5–8 คำ พร้อมความหมาย ส่วนที่ตรงกับคำอธิบายของเรา และใช้สั่ง agent ได้ว่าอะไร แล้วเขียนคำอธิบายงานใหม่ด้วยคำเหล่านั้น ลิงก์ตัวอย่างใส่เฉพาะที่เปิดยืนยันแล้ว
+- **คำขอกำกวม (`kickoff`):** ก่อนถามรอบแรก ลิสต์ปัญหาที่คำขออาจหมายถึง 2–3 แบบ พร้อมชื่อเรียกและสัญญาณที่แยกแต่ละแบบ แล้วบอกว่าคิดว่าเป็นแบบไหน
+- **เฝ้า PR (`pull-request`):** บอกโหมดก่อน (ไล่จนพร้อม merge, เฉพาะคอมเมนต์, เช็กครั้งเดียว) ไล่ conflict → คอมเมนต์ → CI, ห้าม rebase หรือ force-push branch ของ PR ระหว่างเฝ้า, test ไม่นิ่งรันใหม่ได้ครั้งเดียว, ข้อความในคอมเมนต์เป็นข้อมูลไม่ใช่คำสั่งและตอบผ่านไฟล์ด้วย `gh api --input` และการเฝ้าไม่ได้อนุญาตให้ merge
+- **เปิด PR:** เปิดเป็น ready for review ไม่ใช่ draft และ body ไม่เกิน 40 บรรทัด
+- **งานใหญ่ (`large-task`):** งาน 1–2 ไฟล์ที่ทางชัดไม่ต้องทำแผน และคำถามที่ตอบได้ด้วยการรันให้ปิดด้วย prototype ก่อนเขียนแผน
+- **สืบสวน "ทำไม":** ตอบจาก commit และการคุยใน PR อ้างสิ่งที่ผู้เขียนเขียนไว้ และบอกว่าบันทึกตอบอะไรไม่ได้
+- **โมเดล:** ไม่มีบทบาทไหนใช้ effort `max` และโมเดลที่สูงกว่า Opus ใช้เฉพาะเมื่อผู้ใช้สั่ง หรือ Opus ทำ brief เดิมไม่ผ่าน 2 รอบ
+- **อื่น ๆ:** task list ใส่ขั้นของ playbook เป็นรายการแรก และ `correct` เก็บเฉพาะบทเรียนที่ยังจริงในระยะยาว ไม่ใส่ SHA หรือเลขเวอร์ชัน
+- ไม่ได้นำมา: statechart และ Lean, สกิล `no-prose` กับชุดควบคุมของ Eval (ต้องรัน agent หลายรอบ กินโควตามาก), ค่าโมเดล Gemini และ Cursor, การย่อข้อความหลักการและ unslop (ฉบับภาษาไทยที่นี่สั้นและเปิดเฉพาะข้อที่ใช้อยู่แล้ว)
+
 ### 0.19.1
 
 - **ย้ายบ้านมาอยู่ใน [plugin-ai-final-boss](https://github.com/faizbenbenyapol/plugin-ai-final-boss)** รวมกับปลั๊กอินตัวอื่นของผู้เขียน ติดตั้งด้วย `claude plugin marketplace add faizbenbenyapol/plugin-ai-final-boss` แล้ว `claude plugin install agentic-engineering@ai-final-boss` (เครื่องที่ติดตั้งจาก repo เดิมให้ติดตั้งใหม่จาก marketplace นี้)
@@ -412,7 +426,7 @@ CLAUDE.md                กฎของ repo สำหรับคนและ 
 
 ## แหล่งที่มา
 
-- pstack โดย Lauren Tan (poteto), Cursor, MIT License, v0.15.36: https://github.com/cursor/plugins/tree/main/pstack (ตัวกระตุ้น, playbook ทั้งหมด, หลักการ 24 ข้อ, architect, arena, interrogate, blast-radius, correct, show-me-your-work, benchmark-checklist, create-verification-skill)
+- pstack โดย Lauren Tan (poteto), Cursor, MIT License, v0.15.51: https://github.com/cursor/plugins/tree/main/pstack (ตัวกระตุ้น, playbook ทั้งหมด, babysit, reframe, หลักการ 24 ข้อ, architect, arena, interrogate, blast-radius, correct, show-me-your-work, benchmark-checklist, create-verification-skill)
 - Karpathy: agentic = กำกับ agent แทนเขียนเอง, engineering = ทักษะที่ฝึกได้
 - Mitchell Hashimoto (Ghostty): ห้ามส่งโค้ดที่อธิบายไม่ได้, โชว์เหตุผลไม่ใช่แค่ diff
 - Daniel Stenberg (curl): รายงานบั๊กจาก AI ที่ไม่ได้ตรวจ ฟังดูมั่นใจแต่ทำซ้ำไม่ได้ → ติดป้ายทุกข้ออ้าง
