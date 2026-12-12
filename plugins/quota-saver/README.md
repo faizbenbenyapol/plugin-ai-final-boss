@@ -16,7 +16,7 @@ opencode ใช้ API key ของคุณเอง จึงไม่กิ�
 ## ติดตั้ง
 
 1. ติดตั้ง opencode (รุ่น 1 หรือ 2 ก็ได้) และตั้งโมเดลเริ่มต้นใน `~/.config/opencode/opencode.json`
-2. คัดลอก `opencode/agents/worker.md` ไปไว้ที่ `~/.config/opencode/agents/worker.md` ไฟล์นี้สร้าง agent ชื่อ `worker` ที่ถูกปฏิเสธสิทธิ์ commit, push, ลบไฟล์, ติดตั้งแพ็กเกจ, อ่าน .env, ออกเว็บ และแตะไฟล์นอกโปรเจกต์ไว้ในระดับสิทธิ์ของ opencode จึงกันได้แม้รันด้วย `--auto` และไม่ไปเปลี่ยน opencode ตอนคุณใช้เอง
+2. คัดลอก `opencode/agents/worker.md` ไปไว้ที่ `~/.config/opencode/agents/worker.md` ไฟล์นี้สร้าง agent ชื่อ `worker` ที่ถูกปฏิเสธสิทธิ์ commit, push, สลับ branch, ลบไฟล์, ติดตั้งแพ็กเกจ, อ่าน .env, ออกเว็บ (รวม curl และ wget), เรียก subagent และแตะไฟล์นอกโปรเจกต์ไว้ในระดับสิทธิ์ของ opencode จึงกันได้แม้รันด้วย `--auto` และไม่ไปเปลี่ยน opencode ตอนคุณใช้เอง
 3. ติดตั้งสกิล
 
 **Claude Code (plugin)** ติดตั้งจาก marketplace `ai-final-boss`
@@ -28,6 +28,8 @@ opencode ใช้ API key ของคุณเอง จึงไม่กิ�
 
 **claude.ai / แอป Claude (skill)** zip โฟลเดอร์ `skills/opencode-worker` แล้วอัปโหลดเป็นสกิล
 
+**อัปเกรดจาก 1.2.0 หรือเก่ากว่า:** คัดลอก `opencode/agents/worker.md` ทับไฟล์เดิมใน `~/.config/opencode/agents/`
+
 **อัปเกรดจาก 1.1.0 หรือเก่ากว่า:** ถ้าเคยคัดลอก `opencode/AGENTS.md` ไปไว้ที่ `~/.config/opencode/AGENTS.md` ให้ลบกติกาลูกน้องที่คัดลอกจากปลั๊กอินนี้ออกจากไฟล์นั้น ไม่อย่างนั้น opencode จะทำตัวเป็นลูกน้องทุกครั้ง แม้ตอนคุณใช้เอง (ส่วนอื่นที่คุณเขียนเองเก็บไว้ได้)
 
 ## ใช้คู่กับ agentic-engineering
@@ -37,6 +39,14 @@ opencode ใช้ API key ของคุณเอง จึงไม่กิ�
 ## ประวัติการเปลี่ยน
 
 ดาวน์โหลดไฟล์ติดตั้งของแต่ละเวอร์ชันได้ที่ [Releases](https://github.com/faizbenbenyapol/plugin-ai-final-boss/releases?q=quota-saver&expanded=true)
+
+### 1.3.0
+
+- **ปิดช่องโหว่สิทธิ์ของ agent `worker`:** เดิมลูกน้องเรียก subagent ของ opencode ได้ ซึ่ง subagent ไม่มีกฎ deny ของ `worker` และถูกอนุมัติด้วย `--auto` จึงหลบกฎทั้งหมดได้ ตอนนี้ปิดด้วย `task: deny` และเพิ่มกฎ deny: สลับ branch (`git checkout`, `git switch`), `git rm`, `find -delete`, `unlink`, `rimraf`, `sudo`, `curl`, `wget`, อ่าน .env ผ่าน shell, `npm ci`, `yarn install`, `bun install`, `poetry add`
+- ผลทดสอบด้วยตัวจำลองการจับคู่สิทธิ์ของ opencode (กฎตัวท้ายชนะ แยกคำสั่งที่ต่อด้วย `&&` `;` `|`) กับชุดคำสั่ง 80 ข้อที่ผู้ตรวจอีกคนเขียนโดยไม่เห็นกฎ: **กันคำสั่งอันตรายได้ 38 จาก 40 ข้อ เทียบรุ่นเดิม 23 จาก 40 (กันได้มากขึ้น 65%)** ก่อนเพิ่มกฎ `rimraf` และ `poetry add` หลังเห็นชุดทดสอบได้ 36 จาก 40 คำสั่งปกติผ่าน 39 จาก 40 เท่าเดิม ที่ยังหลุดคือการลบไฟล์ด้วยโค้ดในบรรทัด เช่น `node -e` ซึ่งหัวหน้าต้องจับจาก diff
+- กติกาลูกน้องเรื่องคอมเมนต์ตรงกับ agentic-engineering: บอกสิ่งที่ชื่อไม่ได้บอก ห้ามแปลชื่อ ทวนโค้ด หรือเล่าประวัติงาน (เดิมสั่งให้คอมเมนต์ทุกฟังก์ชัน)
+- เช็กก่อนใช้ตรวจว่า `worker.md` เป็นรุ่นใหม่หรือยัง ขนาด SKILL.md ที่ Claude โหลดเพิ่ม 0.5%
+- **ต้องทำหลังอัปเกรด:** คัดลอก `worker.md` ทับไฟล์เดิม
 
 ### 1.2.0
 

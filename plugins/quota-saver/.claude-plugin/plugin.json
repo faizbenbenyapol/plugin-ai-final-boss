@@ -1,6 +1,6 @@
 {
   "name": "quota-saver",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "ประหยัดโควตา Claude: ให้ Claude เป็นหัวหน้า ส่งงานโค้ดที่สเปกชัดให้ opencode เป็นลูกน้องทำแทนด้วย API key ของคุณเอง ลูกน้องรับงานอย่างเดียว ไม่ตัดสินใจเอง ใช้คู่กับ agentic-engineering",
   "author": {
     "name": "faizbenbenyapol",

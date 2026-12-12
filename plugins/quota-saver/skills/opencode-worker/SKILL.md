@@ -13,7 +13,7 @@ opencode เป็นลูกน้อง: ทำตาม brief ทีละ s
 opencode ใช้ API key ของผู้ใช้ จึงไม่กินโควตา Claude แต่ทุกบรรทัดที่หัวหน้าเขียนหรืออ่านยังกินอยู่ สกิลนี้จึงมีสามหลัก:
 1. **เขียนน้อย:** กติกาลูกน้องอยู่ในไฟล์ `worker-rules.md` ข้างสกิลนี้ แนบด้วย `-f` ทุกครั้ง brief จึงเหลือแค่ส่วนที่เฉพาะงาน
 2. **อ่านน้อย:** ส่ง output ลงไฟล์ log แล้วอ่านแค่ "รายงานลูกน้อง" ท้าย log กับ diff ห้ามอ่าน log ทั้งไฟล์ยกเว้นตอนหาสาเหตุที่พัง
-3. **กันด้วยสิทธิ์จริง:** agent `worker` ของ opencode ปฏิเสธ commit push ลบไฟล์ ติดตั้งแพ็กเกจ อ่าน .env ออกเว็บ และแตะไฟล์นอกโปรเจกต์ไว้ในระดับสิทธิ์ ไม่ได้พึ่งแค่คำสั่งใน prompt (`--auto` อนุมัติทุกอย่างยกเว้นที่ deny ไว้) กฎจับคู่ข้อความคำสั่ง จึงกันพลาดได้แต่ไม่ใช่กำแพงเหล็ก หัวหน้ายังตรวจ diff เสมอ
+3. **กันด้วยสิทธิ์จริง:** agent `worker` ของ opencode ปฏิเสธ commit push สลับ branch ลบไฟล์ ติดตั้งแพ็กเกจ อ่าน .env ออกเว็บ เรียก subagent และแตะไฟล์นอกโปรเจกต์ไว้ในระดับสิทธิ์ (`--auto` อนุมัติทุกอย่างยกเว้นที่ deny ไว้) กฎจับคู่ข้อความคำสั่ง จึงกันพลาดได้แต่ไม่ใช่กำแพงเหล็ก เช่น `node -e` ที่ลบไฟล์ยังหลุด หัวหน้าจึงตรวจ diff เสมอ
 
 ## ส่งหรือไม่ส่ง
 
@@ -29,12 +29,12 @@ opencode ใช้ API key ของผู้ใช้ จึงไม่กิ�
 
 ใน Bash call เดียว:
 ```bash
-opencode --version; git -C "<repo>" status --short; ls ~/.config/opencode/agents/worker.md
+opencode --version; git -C "<repo>" status --short; grep -c "task: deny" ~/.config/opencode/agents/worker.md
 ```
 - ไม่เจอ `opencode`: บอกผู้ใช้แล้วหยุด ห้ามติดตั้งเอง (Windows: `%APPDATA%\npm\opencode.exe`)
 - ไม่ใช่ git repo: ห้ามใช้ `--auto`
 - มีไฟล์ค้าง: commit ก่อนตามกติกา commit ที่ใช้อยู่ หรือจดรายการไว้เพื่อแยกว่าส่วนไหนลูกน้องแก้
-- ไม่มี `worker.md`: บอกผู้ใช้หนึ่งครั้งให้คัดลอก `opencode/agents/worker.md` ของปลั๊กอินไปไว้ที่ `~/.config/opencode/agents/` ระหว่างนี้รันโดยไม่ใส่ `--agent worker` และตรวจ diff ละเอียดขึ้น
+- ไม่มี `worker.md`: บอกผู้ใช้หนึ่งครั้งให้คัดลอก `opencode/agents/worker.md` ของปลั๊กอินไปไว้ที่ `~/.config/opencode/agents/` ระหว่างนี้รันโดยไม่ใส่ `--agent worker` และตรวจ diff ละเอียดขึ้น ได้ `0` คือรุ่นเก่า ใช้ต่อได้แต่บอกให้คัดลอกทับหนึ่งครั้ง
 
 ## สั่งงาน
 
@@ -44,7 +44,7 @@ cd "<repo>" && opencode run "ทำตาม brief ในไฟล์แนบ" 
   -f "<path ของสกิลนี้>/worker-rules.md" -f "${TMPDIR:-/tmp}/oc-<slice>.md" \
   > "${TMPDIR:-/tmp}/oc-<slice>.log" 2>&1; echo "exit=$?"
 ```
-- ใช้ `cd` แทน `--dir` เพราะ opencode 2 ไม่มี `--dir` แล้ว และวางข้อความก่อน `-f` เพื่อไม่ให้ `-f` กินข้อความไปเป็นชื่อไฟล์
+- ใช้ `cd` แทน `--dir` เพราะใช้ได้ทุกรุ่น และวางข้อความก่อน `-f` เพื่อไม่ให้ `-f` กินข้อความไปเป็นชื่อไฟล์
 - ไม่ต้องใส่ `-m` ใช้โมเดลเริ่มต้นใน `~/.config/opencode/opencode.json`
 - ตั้ง timeout ของ Bash เป็น 600000 slice ที่นานกว่านั้นใช้ run_in_background แล้วรอแจ้งเตือน
 - ใช้กับ agentic-engineering: แนบ `references/code-quality.md` ของ agentic-engineering ด้วย `-f` อีกไฟล์
@@ -91,7 +91,6 @@ agentic-engineering คือกระบวนการ (ระดับงา�
 
 | อาการใน log | สาเหตุ / วิธีแก้ |
 | --- | --- |
-| `unknown option --dir` หรือคล้ายกัน | คำสั่งรุ่นเก่า ให้ใช้ `cd "<repo>" &&` แทน |
 | `permission requested: ... auto-rejecting` | ลืม `--auto` หรือคำสั่งนั้นถูก agent `worker` ปฏิเสธ ซึ่งตั้งใจไว้ หัวหน้าทำส่วนนั้นเอง |
 | ค้างจน timeout | slice ใหญ่เกิน แบ่งให้เล็กลง หรือ opencode รุ่นเก่ารอสิทธิ์อยู่ ให้ใส่ `--auto` |
 | 401 / 404 / model not found | key หรือชื่อโมเดลใน `~/.config/opencode/opencode.json` ผิด |
