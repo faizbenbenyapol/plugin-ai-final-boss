@@ -1,6 +1,6 @@
 {
   "name": "thai-comment-police",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "ตำรวจคอมเมนต์ไทย: ให้ Claude ใส่คอมเมนต์ภาษาไทยเฉพาะคลาสและฟังก์ชันที่อ่านชื่อแล้วยังไม่รู้เรื่อง และห้ามแถมฟีเจอร์ ไฟล์ หรือ dependency ที่ไม่ได้ขอ ใช้คู่กับ agentic-engineering ได้",
   "author": {
     "name": "faizbenbenyapol",
