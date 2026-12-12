@@ -6,6 +6,7 @@ on:
   push:
     branches: [main]
     paths: [.github/backfill.txt, .github/workflows/backfill.yml]
+    tags: ['*-v*']
   workflow_dispatch:
 
 permissions:
@@ -21,6 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
       - name: Create tags and releases
         env:
@@ -51,6 +53,6 @@ jobs:
               || failed="$failed $tag"
           done < .github/backfill.txt
           if [ -n "$failed" ]; then
-            echo "::error::ยังสร้างไม่ได้:$failed"
-            exit 1
+            # tag ที่ชี้ไป commit ซึ่งมีไฟล์ workflow ของ repo เดิม ต้องให้เจ้าของ repo push เอง
+            echo "::warning::ยังออก release ไม่ได้:$failed ให้เจ้าของ repo รัน scripts/push-legacy-tags.sh แล้ว workflow นี้จะออก release ให้เอง"
           fi
