@@ -18,3 +18,4 @@ repo นี้รวมปลั๊กอิน Claude Code หลายตั�
 - ตรวจโครง: `claude plugin validate .` และ `claude plugin validate plugins/<ปลั๊กอิน>`
 
 กฎเฉพาะของแต่ละปลั๊กอินอยู่ใน `plugins/<ปลั๊กอิน>/CLAUDE.md` ถ้ามี
+- เวอร์ชันที่ออกก่อนย้ายเข้า repo นี้อยู่ใน `.github/backfill.txt` workflow `backfill` สร้าง tag และ release ย้อนหลังให้ (ไม่ตั้งเป็น latest) ห้ามแก้ commit ในรายการนี้

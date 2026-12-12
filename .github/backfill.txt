@@ -1,0 +1,17 @@
+# เวอร์ชันเก่าที่ออกใน repo เดิมของแต่ละปลั๊กอิน: <ปลั๊กอิน> <เวอร์ชัน> <commit>
+# workflow backfill สร้าง tag <ปลั๊กอิน>-v<เวอร์ชัน> ที่ commit นั้นและออก release ย้อนหลัง (ไม่ตั้งเป็น latest) รันซ้ำได้
+agentic-engineering 0.7.0 5e84c28297390e1a201008a740696e1ac9b074ff
+agentic-engineering 0.8.0 a34c629dffcbb5b98e7c1c8b541a67912a722c97
+agentic-engineering 0.9.0 4ddd11c7104c8fbaa45d83af7238af97c817f511
+agentic-engineering 0.10.0 67ef34ead07a11bab67bbe4f09839bfbbc3459cc
+agentic-engineering 0.11.0 fd37b51ad7b60dc6550205568fb9f977b0de312c
+agentic-engineering 0.14.0 c9969d4e92a5b156ba345902406b25707f36c11e
+agentic-engineering 0.15.0 070b913202bb2f97ec346da35c77abef1612fa91
+agentic-engineering 0.16.0 93ecd0b81ad88117e32a37da34559e9b47fb9aad
+agentic-engineering 0.17.0 a18256298b539a3eb0acac7143829e0488bb2750
+agentic-engineering 0.17.1 8953899b15d3442af6bb9a315e4ab1757a74fd2e
+agentic-engineering 0.18.0 a1f22639e679e12cb95aa57c9c99e8e5344f347d
+agentic-engineering 0.19.0 906977c2b7558b3a4250439b37cdee6de9b4c53d
+plugin-kill-generic-ui 1.0.0 0e6f2e45ac8f8ecf234d6d035bdbfffdcafd1b60
+quota-saver 1.0.0 14f55545903bb23f424199219eb83787d8a8f507
+no-goldfish-memory 0.1.0 2b2c60b4cb8b0850f820c76781ac07331362b93b
