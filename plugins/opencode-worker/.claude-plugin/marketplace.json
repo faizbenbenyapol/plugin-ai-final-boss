@@ -1,0 +1,7 @@
+{
+  "name": "opencode-worker",
+  "owner": { "name": "faizbenbenyapol" },
+  "plugins": [
+    { "name": "opencode-worker", "source": "./", "version": "1.0.0", "description": "ส่งงานโค้ดให้ opencode เป็นลูกน้องทำแทน ไม่กินโควตา Claude" }
+  ]
+}
