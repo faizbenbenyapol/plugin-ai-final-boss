@@ -1,0 +1,29 @@
+# ตรวจกฎของ repo ในทุก PR ที่เข้า main
+# ไม่ผ่าน = ลืมขยับ version, ลืมเขียนโน้ต, เลขซ้ำ tag เดิม, ชื่อไม่ตรงกัน หรือโครงปลั๊กอินผิด
+name: check
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: กฎของ repo และของแต่ละปลั๊กอิน
+        run: scripts/check.sh "origin/${{ github.base_ref || 'main' }}"
+      - name: ตรวจโครง marketplace และปลั๊กอินด้วย Claude Code
+        run: |
+          npm install -g @anthropic-ai/claude-code >/dev/null
+          claude plugin validate .
+          for dir in plugins/*/; do claude plugin validate "$dir"; done
+      - name: ทดลอง build ไฟล์ .plugin ทุกตัว
+        run: |
+          for dir in plugins/*/; do
+            out=$(scripts/build-plugin.sh "$(basename "$dir")")
+            echo "$(basename "$out"): $(unzip -l "$out" | tail -1)"
+          done

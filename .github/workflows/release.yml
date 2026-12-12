@@ -1,0 +1,46 @@
+# ออก GitHub Release ของแต่ละปลั๊กอินเมื่อ main มีเลขเวอร์ชันที่ยังไม่มี release
+# tag เป็นรูป <ปลั๊กอิน>-vX.Y.Z, ใช้โน้ตจาก CHANGELOG.md หรือ README.md ของปลั๊กอิน และแนบไฟล์ .plugin
+# เวอร์ชันที่มี release แล้วจะข้าม จึงรันซ้ำได้ไม่ออกซ้ำ
+name: release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: ออก release ของปลั๊กอินที่มีเลขใหม่
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for dir in plugins/*/; do
+            p=$(basename "$dir")
+            v=$(jq -r .version "$dir.claude-plugin/plugin.json")
+            tag="$p-v$v"
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "$tag มี release แล้ว ข้าม"; continue
+            fi
+            title=$(jq -r --arg n "$p" '.plugins[] | select(.name == $n) | .displayName // .name' .claude-plugin/marketplace.json)
+            scripts/release-notes.sh "$p" "$v" > notes.md
+            printf '\n---\n\nติดตั้งใน Claude Code: `claude plugin marketplace add faizbenbenyapol/plugin-ai-final-boss` แล้ว `claude plugin install %s@ai-final-boss`\nแอป Claude: ดาวน์โหลดไฟล์ `%s.plugin` ด้านล่างแล้วเปิดในแอป\n' "$p" "$tag" >> notes.md
+            asset=$(scripts/build-plugin.sh "$p")
+            latest=false; [ "$p" = "agentic-engineering" ] && latest=true
+            gh release create "$tag" "$asset" \
+              --target "$GITHUB_SHA" \
+              --title "$title v$v" \
+              --notes-file notes.md \
+              --latest=$latest
+          done

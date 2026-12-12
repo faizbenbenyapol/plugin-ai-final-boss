@@ -4,13 +4,13 @@
 
 **ปลั๊กอิน Claude ที่ทำให้ AI เขียนโค้ดแบบมีหลักฐาน ถามก่อนเดา และสอนคุณไปพร้อมงาน**
 
-[![Release](https://img.shields.io/github/v/release/faizbenbenyapol/plugin-agentic-engineering?label=release&color=d97757)](https://github.com/faizbenbenyapol/plugin-agentic-engineering/releases/latest)
-[![check](https://github.com/faizbenbenyapol/plugin-agentic-engineering/actions/workflows/check.yml/badge.svg)](https://github.com/faizbenbenyapol/plugin-agentic-engineering/actions/workflows/check.yml)
-[![release](https://github.com/faizbenbenyapol/plugin-agentic-engineering/actions/workflows/release.yml/badge.svg)](https://github.com/faizbenbenyapol/plugin-agentic-engineering/actions/workflows/release.yml)
+[![Release](https://img.shields.io/github/v/release/faizbenbenyapol/plugin-ai-final-boss?filter=agentic-engineering-v*&label=release&color=d97757)](https://github.com/faizbenbenyapol/plugin-ai-final-boss/releases?q=agentic-engineering&expanded=true)
+[![check](https://github.com/faizbenbenyapol/plugin-ai-final-boss/actions/workflows/check.yml/badge.svg)](https://github.com/faizbenbenyapol/plugin-ai-final-boss/actions/workflows/check.yml)
+[![release](https://github.com/faizbenbenyapol/plugin-ai-final-boss/actions/workflows/release.yml/badge.svg)](https://github.com/faizbenbenyapol/plugin-ai-final-boss/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](#license)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-plugin-5a4fcf)](https://code.claude.com/docs/en/plugins)
 
-[ติดตั้ง](#ติดตั้ง) · [ทำงานยังไง](#ทำงานยังไง) · [โหมดสอน](#โหมดสอน-เปิดเป็นค่าเริ่มต้น) · [มีอะไรข้างใน](#มีอะไรในปลั๊กอิน) · [ประวัติการเปลี่ยน](#ประวัติการเปลี่ยน) · [ดาวน์โหลด](https://github.com/faizbenbenyapol/plugin-agentic-engineering/releases)
+[ติดตั้ง](#ติดตั้ง) · [ทำงานยังไง](#ทำงานยังไง) · [โหมดสอน](#โหมดสอน-เปิดเป็นค่าเริ่มต้น) · [มีอะไรข้างใน](#มีอะไรในปลั๊กอิน) · [ประวัติการเปลี่ยน](#ประวัติการเปลี่ยน) · [ดาวน์โหลด](https://github.com/faizbenbenyapol/plugin-ai-final-boss/releases?q=agentic-engineering&expanded=true)
 
 </div>
 
@@ -24,29 +24,29 @@
 
 | ปัญหาเมื่อใช้ AI เขียนโค้ด | ปลั๊กอินนี้ทำอะไร |
 | --- | --- |
-| 🎯 **AI เดาความต้องการแล้วทำไปเลย** | ตั้งโจทย์ร่วมก่อนลงมือ ถามเรื่องที่คุณต้องตัดสินพร้อมเหตุผลและคำแนะนำ และถามกลับเมื่อเจอเรื่องที่ไม่ได้ตกลงไว้ |
-| ✅ **บอกว่าเสร็จ แต่ไม่ได้ตรวจจริง** | งานยังไม่เสร็จจนกว่าจะรันของจริงให้เห็น ทุกข้ออ้างติดป้าย *รันแล้ว* *อนุมาน* หรือ *เดา* |
-| 📖 **ได้โค้ดมาแต่ไม่เข้าใจ** | โหมดสอนเปิดเป็นค่าเริ่มต้น อธิบายทุกการเปลี่ยนว่าเดิมเป็นยังไง ตอนนี้เป็นยังไง และทำไม |
-| 🧹 **โค้ดยาว อ่านยาก ช้า และค่อย ๆ พังของเดิม** | เขียนสั้นที่อ่านออกทันที คอมเมนต์ไทยทุกฟังก์ชัน ตัดงานเป็นชิ้นแนวตั้งที่กดลองได้ และรัน test ของเดิมทุกชิ้น |
-| 💸 **โควตาหมดเร็ว** | งานเล็กไม่โหลดสกิล ไม่ส่ง agent อ่านไฟล์แบบแคบ แนะนำโมเดลที่คุ้มในแต่ละเฟส และเก็บงานในไฟล์เพื่อ `/clear` ได้ |
-| 🗂️ **เข้าใจไม่ตรงกันแล้วไม่มีเอกสารให้อ้าง** | เก็บรีไควร์เมนต์ลง `docs/requirements/` เทียบทุก slice ขอเปลี่ยนต้องถามก่อน และจบด้วยคู่มือส่งมอบ `docs/handoff/` |
+| **AI เดาความต้องการแล้วทำไปเลย** | ตั้งโจทย์ร่วมก่อนลงมือ ถามเรื่องที่คุณต้องตัดสินพร้อมเหตุผลและคำแนะนำ และถามกลับเมื่อเจอเรื่องที่ไม่ได้ตกลงไว้ |
+| **บอกว่าเสร็จ แต่ไม่ได้ตรวจจริง** | งานยังไม่เสร็จจนกว่าจะรันของจริงให้เห็น ทุกข้ออ้างติดป้าย *รันแล้ว* *อนุมาน* หรือ *เดา* |
+| **ได้โค้ดมาแต่ไม่เข้าใจ** | โหมดสอนเปิดเป็นค่าเริ่มต้น อธิบายทุกการเปลี่ยนว่าเดิมเป็นยังไง ตอนนี้เป็นยังไง และทำไม |
+| **โค้ดยาว อ่านยาก ช้า และค่อย ๆ พังของเดิม** | เขียนสั้นที่อ่านออกทันที คอมเมนต์ไทยทุกฟังก์ชัน ตัดงานเป็นชิ้นแนวตั้งที่กดลองได้ และรัน test ของเดิมทุกชิ้น |
+| **โควตาหมดเร็ว** | งานเล็กไม่โหลดสกิล ไม่ส่ง agent อ่านไฟล์แบบแคบ แนะนำโมเดลที่คุ้มในแต่ละเฟส และเก็บงานในไฟล์เพื่อ `/clear` ได้ |
+| **เข้าใจไม่ตรงกันแล้วไม่มีเอกสารให้อ้าง** | เก็บรีไควร์เมนต์ลง `docs/requirements/` เทียบทุก slice ขอเปลี่ยนต้องถามก่อน และจบด้วยคู่มือส่งมอบ `docs/handoff/` |
 
 ## ติดตั้ง
 
-**แอป Claude (desktop)** ดาวน์โหลดไฟล์ `agentic-engineering-vX.Y.Z.plugin` จากหน้า [Releases ล่าสุด](https://github.com/faizbenbenyapol/plugin-agentic-engineering/releases/latest) แล้วเปิดไฟล์ในแอปเพื่อติดตั้ง
+**แอป Claude (desktop)** ดาวน์โหลดไฟล์ `agentic-engineering-vX.Y.Z.plugin` จากหน้า [Releases ล่าสุด](https://github.com/faizbenbenyapol/plugin-ai-final-boss/releases?q=agentic-engineering&expanded=true) แล้วเปิดไฟล์ในแอปเพื่อติดตั้ง
 
-**Claude Code** repo นี้เป็น marketplace ในตัว:
+**Claude Code** ติดตั้งจาก marketplace `ai-final-boss` ซึ่งรวมปลั๊กอินทุกตัวไว้ที่ [plugin-ai-final-boss](https://github.com/faizbenbenyapol/plugin-ai-final-boss):
 
 ```bash
-claude plugin marketplace add faizbenbenyapol/plugin-agentic-engineering
-claude plugin install agentic-engineering@agentic-engineering
+claude plugin marketplace add faizbenbenyapol/plugin-ai-final-boss
+claude plugin install agentic-engineering@ai-final-boss
 ```
 
-หรือพิมพ์ใน session: `/plugin marketplace add faizbenbenyapol/plugin-agentic-engineering` แล้ว `/plugin install agentic-engineering@agentic-engineering`
+หรือพิมพ์ใน session: `/plugin marketplace add faizbenbenyapol/plugin-ai-final-boss` แล้ว `/plugin install agentic-engineering@ai-final-boss`
 
-**ลองจากโฟลเดอร์ในเครื่อง:** `claude --plugin-dir ./plugin-agentic-engineering`
+**ลองจากโฟลเดอร์ในเครื่อง:** `claude --plugin-dir ./plugin-ai-final-boss/plugins/agentic-engineering`
 
-**สมองกลาง Obsidian (ไม่บังคับ):** ติดตั้งปลั๊กอินแยก [obsidian-brain](https://github.com/faizbenbenyapol/plugin-obsidian-ai-memory) แล้ว agentic-engineering จะเรียกมันทุก slice ที่เสร็จ ตอนพักงาน และตอนส่งมอบ ไม่ติดตั้งก็ทำงานได้ปกติ
+**สมองกลาง Obsidian (ไม่บังคับ):** ติดตั้งปลั๊กอินแยก [no-goldfish-memory](https://github.com/faizbenbenyapol/plugin-ai-final-boss/tree/main/plugins/no-goldfish-memory) แล้ว agentic-engineering จะเรียกมันทุก slice ที่เสร็จ ตอนพักงาน และตอนส่งมอบ ไม่ติดตั้งก็ทำงานได้ปกติ
 
 ติดตั้งแล้วสั่งงานตามปกติได้เลย เช่น "เพิ่มระบบคูปองหมดอายุให้ตะกร้า" hook ตอนเริ่ม session จะบอก Claude ให้จัดระดับงานและโหลดสิ่งที่ต้องใช้เอง
 
@@ -199,7 +199,7 @@ export function calcTotalSatang(items: CartItem[], coupon: Coupon | null): numbe
 | "ทดสอบฉัน" | ถาม 3–5 ข้อจากโค้ดของคุณเอง |
 | "ให้ฉันลองเขียน" | Claude เว้นชิ้นเล็กไว้เป็น `TODO(human)` ให้คุณเขียน แล้วรันตรวจให้ |
 | "จดบันทึก" / "เก็บบันทึก" | เปิดสมุดบันทึก / commit สมุดขึ้น branch งาน |
-| "ซิงก์บอร์ด" / "ปิดบอร์ด" / "เปิดบอร์ด" | ซิงก์ หรือปิด/เปิดสมองกลาง (ต้องติดตั้ง [obsidian-brain](https://github.com/faizbenbenyapol/plugin-obsidian-ai-memory)) |
+| "ซิงก์บอร์ด" / "ปิดบอร์ด" / "เปิดบอร์ด" | ซิงก์ หรือปิด/เปิดสมองกลาง (ต้องติดตั้ง [obsidian-brain](https://github.com/faizbenbenyapol/plugin-ai-final-boss/tree/main/plugins/no-goldfish-memory)) |
 
 </details>
 
@@ -221,7 +221,6 @@ export function calcTotalSatang(items: CartItem[], coupon: Coupon | null): numbe
 ```
 .claude-plugin/
   plugin.json            ข้อมูลปลั๊กอินและเลขเวอร์ชัน (ต้นทางเดียวของเวอร์ชัน)
-  marketplace.json       ทำให้ repo นี้ติดตั้งผ่าน marketplace ได้
 hooks/
   hooks.json             hook ตอนเริ่ม session
   session-context.md     กฎสั้น ๆ ที่ถูกฉีดทุก session
@@ -234,8 +233,7 @@ skills/
 agents/                  implementer, reviewer, scout
 
 ของคนดูแล repo (ไม่อยู่ในไฟล์ .plugin)
-.github/workflows/       check (ตรวจทุก PR) และ release (ออก release หลัง merge)
-scripts/                 check-release, release-notes, build-plugin, sync-agents
+scripts/                 check.sh (กฎเฉพาะของปลั๊กอินนี้) และ sync-agents.sh
 docs/                    รีไควร์เมนต์และบอร์ดของงานที่ทำกับ repo นี้
 CLAUDE.md                กฎของ repo สำหรับคนและ AI
 ```
@@ -248,19 +246,19 @@ CLAUDE.md                กฎของ repo สำหรับคนและ 
 
 ## ออกเวอร์ชันใหม่
 
-ทุกเวอร์ชันมี GitHub Release ของตัวเองพร้อมไฟล์ `.plugin` โดยอัตโนมัติ ขั้นตอนเต็มและสิ่งที่ CI ตรวจอยู่ใน [`CLAUDE.md`](CLAUDE.md)
+ขั้นตอนออกเวอร์ชันของทุกปลั๊กอินใน repo นี้เหมือนกัน ดู [CONTRIBUTING.md](../../CONTRIBUTING.md) ที่รากของ repo: ขยับ `version` ใน `.claude-plugin/plugin.json` เขียนโน้ตของเวอร์ชันนั้น แล้ว merge เข้า `main` workflow `release` จะออก tag `agentic-engineering-vX.Y.Z` และ GitHub Release พร้อมไฟล์ `.plugin` ให้เอง ปลั๊กอินนี้มีกฎเพิ่ม 2 ข้อที่ `scripts/check.sh` ตรวจ: หัว `SKILL.md` ต้องเป็น `(vX.Y ...)` ตรงกับเลข และ `references/agents.md` ต้องตรงกับ `agents/*.md`
 
-1. ใน PR เดียวกัน ขยับ `version` ใน `.claude-plugin/plugin.json` เขียนหัวข้อ `### X.Y.Z` ใน [ประวัติการเปลี่ยน](#ประวัติการเปลี่ยน) และแก้หัว `SKILL.md` เป็น `(vX.Y ...)`
-2. workflow `check` ตรวจให้ ถ้าลืมข้อไหน PR จะแดงพร้อมบอกวิธีแก้ (รันเองก่อนได้: `scripts/check-release.sh origin/main`)
-3. merge เข้า `main` แล้ว workflow `release` สร้าง tag `vX.Y.Z` ออก release ใช้ข้อความในประวัติการเปลี่ยนเป็นโน้ต และแนบไฟล์ `.plugin`
-
-เวอร์ชันเก่าที่ยังไม่มี release ให้รัน workflow `backfill` จากแท็บ Actions
-
-เรื่องอื่นของคนดูแล: แก้ `agents/*.md` แล้วรัน `scripts/sync-agents.sh` · ตรวจโครงสร้างด้วย `claude plugin validate .` · ถ้าตั้ง env `CLAUDE_CODE_EFFORT_LEVEL` ไว้ จะทับ effort ของ agent
+เรื่องอื่นของคนดูแล: แก้ `agents/*.md` แล้วรัน `scripts/sync-agents.sh` · ถ้าตั้ง env `CLAUDE_CODE_EFFORT_LEVEL` ไว้ จะทับ effort ของ agent
 
 ## ประวัติการเปลี่ยน
 
-ดาวน์โหลดไฟล์ติดตั้งของแต่ละเวอร์ชันได้ที่ [Releases](https://github.com/faizbenbenyapol/plugin-agentic-engineering/releases) ข้อความใต้หัวข้อแต่ละเวอร์ชันคือโน้ตของ release นั้น
+ดาวน์โหลดไฟล์ติดตั้งของแต่ละเวอร์ชันได้ที่ [Releases](https://github.com/faizbenbenyapol/plugin-ai-final-boss/releases?q=agentic-engineering&expanded=true) ข้อความใต้หัวข้อแต่ละเวอร์ชันคือโน้ตของ release นั้น
+
+### 0.19.1
+
+- **ย้ายบ้านมาอยู่ใน [plugin-ai-final-boss](https://github.com/faizbenbenyapol/plugin-ai-final-boss)** รวมกับปลั๊กอินตัวอื่นของผู้เขียน ติดตั้งด้วย `claude plugin marketplace add faizbenbenyapol/plugin-ai-final-boss` แล้ว `claude plugin install agentic-engineering@ai-final-boss` (เครื่องที่ติดตั้งจาก repo เดิมให้ติดตั้งใหม่จาก marketplace นี้)
+- ลิงก์และชื่อปลั๊กอินคู่หูอัปเดตตามชื่อใหม่: สมองกลาง Obsidian ชื่อ `no-goldfish-memory` และลูกน้อง opencode ชื่อ `quota-saver` ชื่อสกิลข้างในยังเป็น `obsidian-brain` และ `opencode-worker` เหมือนเดิม จึงเรียกใช้กันได้ตามปกติ
+- tag และ release ของปลั๊กอินนี้ใช้รูป `agentic-engineering-vX.Y.Z`
 
 ### 0.19.0
 
@@ -272,7 +270,7 @@ CLAUDE.md                กฎของ repo สำหรับคนและ 
 - **`investigation` อ่านจาก artifact:** มี profile/trace/heap snapshot อยู่แล้วห้ามรันซ้ำ แปลงเป็นรูปที่ query ได้ก่อนอ่าน และต้องชี้กลับถึง source
 - **`large-task`:** PR นับว่าตรวจแล้วเมื่อครบ 3 ช่อง unit, ใช้จริง, perf (ถ้าเกี่ยว)
 - **ถามก่อนเพิ่ม 3 อย่างที่ย้อนไม่ได้จริง:** deploy production, force-push branch ที่คนอื่นใช้, ลบข้อมูลจริงบน production (นอกนั้นยังทำได้เลยเหมือน 0.18)
-- **ย้ายแนวทาง UI ออกไปเป็นปลั๊กอินแยก:** ลบ `skills/anti-ai-ui` ออกจากปลั๊กอินนี้ เพราะทับกับ [`plugin-kill-generic-ui`](https://github.com/faizbenbenyapol/plugin-kill-generic-ui) ที่รวม anti-ai-ui, unslop, frontend-design และ ui-skills ไว้แล้ว งาน UI ติดตั้งปลั๊กอินนั้นเพิ่ม ถ้าไม่ได้ติดตั้ง Claude จะบอกหนึ่งบรรทัดแล้วทำงานต่อ
+- **ย้ายแนวทาง UI ออกไปเป็นปลั๊กอินแยก:** ลบ `skills/anti-ai-ui` ออกจากปลั๊กอินนี้ เพราะทับกับ [`plugin-kill-generic-ui`](https://github.com/faizbenbenyapol/plugin-ai-final-boss/tree/main/plugins/plugin-kill-generic-ui) ที่รวม anti-ai-ui, unslop, frontend-design และ ui-skills ไว้แล้ว งาน UI ติดตั้งปลั๊กอินนั้นเพิ่ม ถ้าไม่ได้ติดตั้ง Claude จะบอกหนึ่งบรรทัดแล้วทำงานต่อ
 - **ไม่ทับกับสกิลอื่น:** ถ้ามีสกิล `opencode-worker` งานของ `implementer`/`scout` ส่ง opencode ก่อน (`reviewer` ยังเป็น Claude) ถ้าขอ "ตอบสั้น" หรือ `thai-concise-answers` เปิดอยู่ระหว่างงานโค้ด ใช้รายงานฉบับย่อ แต่ยังมีหลักฐานครบ
 - แก้ข้อขัดกัน: `project-setup.md` เคยบอกว่าเพิ่ม dependency ต้องถาม ตอนนี้ตรงกับ SKILL.md ข้อ 5 แล้ว
 

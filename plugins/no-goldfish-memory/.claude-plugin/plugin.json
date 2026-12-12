@@ -1,0 +1,20 @@
+{
+  "name": "no-goldfish-memory",
+  "version": "0.2.0",
+  "description": "สมองกลางใน Obsidian ระหว่างคนกับ AI: AI จดภาพรวมระบบ ฟีเจอร์ สถานะงาน การบ้านตอนพักงาน คู่มือส่งมอบพร้อมผลเทส การตัดสินใจ และคำถามที่เคยถาม ลง vault ให้ผู้ใช้กลับมาอ่านได้เองโดยไม่ต้องถามซ้ำ ใช้เดี่ยวได้หรือคู่กับ agentic-engineering",
+  "author": {
+    "name": "faizbenbenyapol",
+    "url": "https://github.com/faizbenbenyapol"
+  },
+  "license": "MIT",
+  "keywords": [
+    "obsidian",
+    "memory",
+    "notes",
+    "handoff",
+    "project-memory",
+    "thai"
+  ],
+  "homepage": "https://github.com/faizbenbenyapol/plugin-ai-final-boss/tree/main/plugins/no-goldfish-memory",
+  "repository": "https://github.com/faizbenbenyapol/plugin-ai-final-boss"
+}

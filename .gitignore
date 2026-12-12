@@ -1,0 +1,6 @@
+dist/
+notes.md
+node_modules/
+*.plugin
+*.skill
+.DS_Store

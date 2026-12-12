@@ -1,0 +1,18 @@
+{
+  "name": "quota-saver",
+  "version": "1.1.0",
+  "description": "ประหยัดโควตา Claude: ให้ Claude เป็นหัวหน้า ส่งงานโค้ดที่สเปกชัดให้ opencode เป็นลูกน้องทำแทนด้วย API key ของคุณเอง ลูกน้องรับงานอย่างเดียว ไม่ตัดสินใจเอง ใช้คู่กับ agentic-engineering",
+  "author": {
+    "name": "faizbenbenyapol",
+    "url": "https://github.com/faizbenbenyapol"
+  },
+  "homepage": "https://github.com/faizbenbenyapol/plugin-ai-final-boss/tree/main/plugins/quota-saver",
+  "repository": "https://github.com/faizbenbenyapol/plugin-ai-final-boss",
+  "keywords": [
+    "quota",
+    "opencode",
+    "subagent",
+    "delegation",
+    "agentic-engineering"
+  ]
+}

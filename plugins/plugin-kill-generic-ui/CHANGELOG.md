@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 — 2026-12-12
+
+- **ย้ายบ้านมาอยู่ใน [plugin-ai-final-boss](https://github.com/faizbenbenyapol/plugin-ai-final-boss)** รวมกับปลั๊กอินตัวอื่นของผู้เขียน ติดตั้งด้วย `/plugin install plugin-kill-generic-ui@ai-final-boss`
+- homepage และ repository ใน `plugin.json` ชี้มาที่ repo ใหม่ ตัวสกิลไม่เปลี่ยน
+- tag และ release ใช้รูป `plugin-kill-generic-ui-vX.Y.Z`
+
 ## 1.1.0 — 2026-12-09
 
 ผสาน [Impeccable](https://github.com/pbakaus/impeccable) ของ Paul Bakaus (Apache-2.0)

@@ -1,0 +1,67 @@
+{
+  "name": "ai-final-boss",
+  "description": "Trust me bro, I'm the final boss. ปลั๊กอิน Claude Code ทุกตัวของ faizbenbenyapol ในที่เดียว เลือกติดตั้งทีละตัวได้",
+  "owner": {
+    "name": "faizbenbenyapol",
+    "url": "https://github.com/faizbenbenyapol"
+  },
+  "plugins": [
+    {
+      "name": "agentic-engineering",
+      "displayName": "Agentic Engineering",
+      "source": "./plugins/agentic-engineering",
+      "description": "ตัวหลัก: workflow งานโค้ดแบบมีหลักฐานตามวงจร SDLC ถามก่อนเดา ประหยัดโควตา Pro และสอนคุณไปพร้อมงาน",
+      "category": "workflow",
+      "tags": [
+        "workflow",
+        "sdlc",
+        "code-review",
+        "subagents",
+        "learning",
+        "thai"
+      ]
+    },
+    {
+      "name": "plugin-kill-generic-ui",
+      "displayName": "Kill Generic UI",
+      "source": "./plugins/plugin-kill-generic-ui",
+      "description": "ออกแบบหรือเก็บงาน UX/UI ให้มีตัวตน ไม่ดูเหมือนงาน AI หรือเทมเพลต",
+      "category": "design",
+      "tags": [
+        "ui",
+        "ux",
+        "design",
+        "frontend",
+        "accessibility",
+        "thai"
+      ]
+    },
+    {
+      "name": "quota-saver",
+      "displayName": "Quota Saver",
+      "source": "./plugins/quota-saver",
+      "description": "ประหยัดโควตา Claude: ส่งงานโค้ดที่สเปกชัดให้ opencode เป็นลูกน้องทำแทน",
+      "category": "productivity",
+      "tags": [
+        "quota",
+        "opencode",
+        "delegation",
+        "subagent"
+      ]
+    },
+    {
+      "name": "no-goldfish-memory",
+      "displayName": "No Goldfish Memory",
+      "source": "./plugins/no-goldfish-memory",
+      "description": "เลิกมีความจำปลาทอง: AI จดสถานะงาน ภาพรวมระบบ และคู่มือส่งมอบลง Obsidian กลับมาวันไหนก็ไม่ต้องถามซ้ำ",
+      "category": "productivity",
+      "tags": [
+        "obsidian",
+        "memory",
+        "notes",
+        "handoff",
+        "thai"
+      ]
+    }
+  ]
+}

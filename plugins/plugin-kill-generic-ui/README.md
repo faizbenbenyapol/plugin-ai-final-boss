@@ -6,25 +6,25 @@
 
 ## ทำอะไรได้
 
-- **สร้างใหม่** — เริ่มจาก flow และสถานะ แล้วหา direction จากโลกจริงของโปรดักต์ก่อนเขียนโค้ด
-- **เก็บงานหน้าเดิม (unslop)** — audit หาลายเซ็นงาน AI แล้วแก้ 9 รอบตามลำดับ: ระยะห่าง → สี → ไอคอน → copy → ตัวอักษร → layout → รายละเอียด → ภาพ → motion
-- **ตรวจอย่างเดียว** — `critique` ให้คะแนน UX /40 พร้อม persona, `audit` คุณภาพโค้ด /20 หรือเขียนแผนให้คนอื่นทำ
-- **คำสั่งย่อย** — ปรับทีละแกน: `bolder` `quieter` `distill` `polish` `harden` `onboard` `animate` `colorize` `typeset` `layout` `delight` `overdrive` `clarify` `adapt` `optimize` และ `init` (PRODUCT.md) `shape` (brief ก่อนโค้ด)
-- **ความกล้าตามโหมดของหน้า** — Persuade / Operate / Read / Experience
-- **แอป native** — iOS HIG และ Material 3
-- **เครื่องมือเฉพาะทาง** — accessibility, SEO metadata, motion กระตุก, DESIGN.md, ดึงสไตล์จากเว็บอื่น, canvas, device frame, ภาพและวิดีโอโปรดักต์
+- **สร้างใหม่:** เริ่มจาก flow และสถานะ แล้วหา direction จากโลกจริงของโปรดักต์ก่อนเขียนโค้ด
+- **เก็บงานหน้าเดิม (unslop):** audit หาลายเซ็นงาน AI แล้วแก้ 9 รอบตามลำดับ: ระยะห่าง → สี → ไอคอน → copy → ตัวอักษร → layout → รายละเอียด → ภาพ → motion
+- **ตรวจอย่างเดียว:** `critique` ให้คะแนน UX /40 พร้อม persona, `audit` คุณภาพโค้ด /20 หรือเขียนแผนให้คนอื่นทำ
+- **คำสั่งย่อย:** ปรับทีละแกน: `bolder` `quieter` `distill` `polish` `harden` `onboard` `animate` `colorize` `typeset` `layout` `delight` `overdrive` `clarify` `adapt` `optimize` และ `init` (PRODUCT.md) `shape` (brief ก่อนโค้ด)
+- **ความกล้าตามโหมดของหน้า:** Persuade / Operate / Read / Experience
+- **แอป native:** iOS HIG และ Material 3
+- **เครื่องมือเฉพาะทาง:** accessibility, SEO metadata, motion กระตุก, DESIGN.md, ดึงสไตล์จากเว็บอื่น, canvas, device frame, ภาพและวิดีโอโปรดักต์
 - รองรับงานภาษาไทยโดยเฉพาะ (line-height, letter-spacing, ฟอนต์ไทย, ฟอร์มข้อมูลไทย)
 
 ## ติดตั้ง
 
-**Claude Code (plugin)**
+**Claude Code (plugin)** ติดตั้งจาก marketplace `ai-final-boss` ซึ่งรวมปลั๊กอินทุกตัวไว้ที่ [plugin-ai-final-boss](https://github.com/faizbenbenyapol/plugin-ai-final-boss)
 
 ```
-/plugin marketplace add faizbenbenyapol/plugin-kill-generic-ui
-/plugin install plugin-kill-generic-ui@faizbenbenyapol
+/plugin marketplace add faizbenbenyapol/plugin-ai-final-boss
+/plugin install plugin-kill-generic-ui@ai-final-boss
 ```
 
-**claude.ai / แอป Claude (skill)** — zip โฟลเดอร์ `skills/plugin-kill-generic-ui` แล้วอัปโหลดเป็นสกิล หรือดาวน์โหลดไฟล์ `.skill` จากหน้า Releases
+**claude.ai / แอป Claude (skill)** — zip โฟลเดอร์ `skills/plugin-kill-generic-ui` แล้วอัปโหลดเป็นสกิล หรือดาวน์โหลดไฟล์ `plugin-kill-generic-ui-vX.Y.Z.plugin` จากหน้า [Releases](https://github.com/faizbenbenyapol/plugin-ai-final-boss/releases?q=plugin-kill-generic-ui&expanded=true) แล้วเปิดในแอป Claude
 
 ## โครงสร้าง
 

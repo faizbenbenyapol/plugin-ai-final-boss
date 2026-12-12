@@ -1,8 +1,21 @@
 {
   "name": "plugin-kill-generic-ui",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "ออกแบบหรือเก็บงาน UX/UI ให้มีตัวตน ไม่ดูเหมือนงาน AI หรือเทมเพลต",
-  "author": { "name": "faizbenbenyapol", "url": "https://github.com/faizbenbenyapol" },
-  "homepage": "https://github.com/faizbenbenyapol/plugin-kill-generic-ui",
-  "repository": "https://github.com/faizbenbenyapol/plugin-kill-generic-ui"
+  "author": {
+    "name": "faizbenbenyapol",
+    "url": "https://github.com/faizbenbenyapol"
+  },
+  "homepage": "https://github.com/faizbenbenyapol/plugin-ai-final-boss/tree/main/plugins/plugin-kill-generic-ui",
+  "repository": "https://github.com/faizbenbenyapol/plugin-ai-final-boss",
+  "keywords": [
+    "ui",
+    "ux",
+    "design",
+    "frontend",
+    "design-system",
+    "accessibility",
+    "thai-typography",
+    "anti-ai-slop"
+  ]
 }
