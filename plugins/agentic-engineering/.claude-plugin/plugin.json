@@ -1,0 +1,22 @@
+{
+  "name": "agentic-engineering",
+  "version": "0.19.0",
+  "description": "Workflow งานโค้ดแบบมีหลักฐานตามวงจร SDLC ดัดแปลงจาก pstack และปรับให้ประหยัดโควตา Claude Pro: สื่อสารภาษาไทย เก็บรีไควร์เมนต์ละเอียดลง repo และเทียบทุก slice ขอเปลี่ยนต้องถามก่อน จบด้วยคู่มือส่งมอบ .md แนะนำโมเดลต่อเฟส มี playbook 18 แบบ รวมการทำงานในทีม/ฝึกงาน ถามก่อนแค่เปิด PR, merge และของที่ย้อนไม่ได้ ใช้คู่กับปลั๊กอิน obsidian-brain ได้ และโหมดสอนระหว่างพัฒนา (แนวทาง UI แยกเป็นปลั๊กอิน plugin-kill-generic-ui)",
+  "author": {
+    "name": "faizbenbenyapol"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agentic-engineering",
+    "workflow",
+    "pstack",
+    "code-review",
+    "subagents",
+    "learning",
+    "requirements",
+    "handoff",
+    "sdlc",
+    "ux",
+    "teamwork"
+  ]
+}
