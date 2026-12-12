@@ -9,7 +9,7 @@
 
 [![check](https://github.com/faizbenbenyapol/plugin-ai-final-boss/actions/workflows/check.yml/badge.svg)](https://github.com/faizbenbenyapol/plugin-ai-final-boss/actions/workflows/check.yml)
 [![release](https://github.com/faizbenbenyapol/plugin-ai-final-boss/actions/workflows/release.yml/badge.svg)](https://github.com/faizbenbenyapol/plugin-ai-final-boss/actions/workflows/release.yml)
-[![plugins](https://img.shields.io/badge/plugins-4-111111)](#ปลั๊กอิน)
+[![plugins](https://img.shields.io/badge/plugins-5-111111)](#ปลั๊กอิน)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-marketplace-5a4fcf)](https://code.claude.com/docs/en/plugins)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
@@ -27,6 +27,7 @@
 | 02 | **[plugin-kill-generic-ui](plugins/plugin-kill-generic-ui)** | ออกแบบหรือเก็บงาน UX/UI ให้มีตัวตน ไม่หน้าตาเหมือนเว็บที่ AI ทำ มี critique, audit และคำสั่งย่อยปรับทีละแกน | [![plugin-kill-generic-ui](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/faizbenbenyapol/plugin-ai-final-boss/main/plugins/plugin-kill-generic-ui/.claude-plugin/plugin.json&query=%24.version&label=&prefix=v&color=0f766e)](https://github.com/faizbenbenyapol/plugin-ai-final-boss/releases?q=plugin-kill-generic-ui&expanded=true) |
 | 03 | **[quota-saver](plugins/quota-saver)** | ประหยัดโควตา Claude ให้ Claude เป็นหัวหน้า ส่งงานโค้ดที่สเปกชัดให้ opencode เป็นลูกน้องทำแทนด้วย API key ของคุณเอง | [![quota-saver](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/faizbenbenyapol/plugin-ai-final-boss/main/plugins/quota-saver/.claude-plugin/plugin.json&query=%24.version&label=&prefix=v&color=b45309)](https://github.com/faizbenbenyapol/plugin-ai-final-boss/releases?q=quota-saver&expanded=true) |
 | 04 | **[no-goldfish-memory](plugins/no-goldfish-memory)** | เลิกมีความจำปลาทอง AI จดสถานะงาน ภาพรวมระบบ การบ้าน และคู่มือส่งมอบลง Obsidian กลับมาวันไหนก็ไม่ต้องถามซ้ำ | [![no-goldfish-memory](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/faizbenbenyapol/plugin-ai-final-boss/main/plugins/no-goldfish-memory/.claude-plugin/plugin.json&query=%24.version&label=&prefix=v&color=7c3aed)](https://github.com/faizbenbenyapol/plugin-ai-final-boss/releases?q=no-goldfish-memory&expanded=true) |
+| 05 | **[thai-comment-police](plugins/thai-comment-police)** | ตำรวจคอมเมนต์ไทย Claude ต้องใส่คอมเมนต์ภาษาไทยให้คลาสและฟังก์ชันที่อ่านชื่อแล้วยังไม่รู้เรื่อง และห้ามแถมฟีเจอร์ ไฟล์ หรือ dependency ที่ไม่ได้ขอ | [![thai-comment-police](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/faizbenbenyapol/plugin-ai-final-boss/main/plugins/thai-comment-police/.claude-plugin/plugin.json&query=%24.version&label=&prefix=v&color=0f766e)](https://github.com/faizbenbenyapol/plugin-ai-final-boss/releases?q=thai-comment-police&expanded=true) |
 
 กดชื่อปลั๊กอินเพื่ออ่านรายละเอียด คำสั่ง และประวัติการเปลี่ยนของตัวนั้น
 
@@ -41,6 +42,7 @@ claude plugin install agentic-engineering@ai-final-boss
 claude plugin install plugin-kill-generic-ui@ai-final-boss
 claude plugin install quota-saver@ai-final-boss
 claude plugin install no-goldfish-memory@ai-final-boss
+claude plugin install thai-comment-police@ai-final-boss
 ```
 
 หรือพิมพ์ใน session: `/plugin marketplace add faizbenbenyapol/plugin-ai-final-boss` แล้วเลือกจากเมนู `/plugin`
@@ -80,7 +82,8 @@ plugin-ai-final-boss/
 │   ├── agentic-engineering/    หนึ่งโฟลเดอร์ต่อหนึ่งปลั๊กอิน
 │   ├── plugin-kill-generic-ui/
 │   ├── quota-saver/
-│   └── no-goldfish-memory/
+│   ├── no-goldfish-memory/
+│   └── thai-comment-police/
 │       ├── .claude-plugin/plugin.json   ชื่อและเวอร์ชันของปลั๊กอินตัวนี้
 │       ├── skills/ hooks/ agents/       ของที่ปลั๊กอินใช้ตอนทำงาน
 │       └── README.md                    คู่มือและประวัติการเปลี่ยน
@@ -113,6 +116,7 @@ plugin-ai-final-boss/
 | [plugin-kill-generic-ui](plugins/plugin-kill-generic-ui) | Designs or cleans up UX/UI so it has its own identity instead of looking AI-generated. |
 | [quota-saver](plugins/quota-saver) | Saves Claude quota: Claude leads, opencode does well-specified coding tasks on your own API key. |
 | [no-goldfish-memory](plugins/no-goldfish-memory) | Cures goldfish memory: the AI keeps project status, system overview, and handoff notes in Obsidian so you never ask twice. |
+| [thai-comment-police](plugins/thai-comment-police) | Comment police: Claude writes Thai comments only where code needs explaining, and never adds features, files, or dependencies you did not ask for. |
 
 ```bash
 claude plugin marketplace add faizbenbenyapol/plugin-ai-final-boss

@@ -62,6 +62,19 @@
         "handoff",
         "thai"
       ]
+    },
+    {
+      "name": "thai-comment-police",
+      "displayName": "Thai Comment Police",
+      "source": "./plugins/thai-comment-police",
+      "description": "ตำรวจคอมเมนต์ไทย: คอมเมนต์ภาษาไทยเฉพาะที่ช่วยให้เข้าใจ และห้ามแถมของที่ไม่ได้ขอ",
+      "category": "productivity",
+      "tags": [
+        "comments",
+        "thai",
+        "code-quality",
+        "scope"
+      ]
     }
   ]
 }
