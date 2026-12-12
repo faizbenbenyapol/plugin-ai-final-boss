@@ -29,19 +29,28 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898183+github-actions[bot]@users.noreply.github.com"
-          grep -v '^#' .github/backfill.txt | while read -r plugin version commit; do
-            [ -n "$plugin" ] || continue
+          failed=""
+          while read -r plugin version commit; do
+            case "$plugin" in ''|'#'*) continue ;; esac
             tag="$plugin-v$version"
-            if ! git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
-              git tag -a "$tag" "$commit" -m "$plugin $version"
-              git push origin "refs/tags/$tag"
-            fi
             if gh release view "$tag" >/dev/null 2>&1; then
               echo "skip $tag"
               continue
             fi
+            # tag แบบ annotated ก่อน ถ้า push ไม่ได้ (เช่น commit เก่ามีไฟล์ workflow ของ repo เดิม)
+            # ให้ gh release create สร้าง tag ที่ commit นั้นแทน
+            target=()
+            if ! git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+              git tag -f -a "$tag" "$commit" -m "$plugin $version"
+              git push origin "refs/tags/$tag" || { git tag -d "$tag"; target=(--target "$commit"); }
+            fi
             asset=$(scripts/backfill-release.sh "$plugin" "$version" "$commit")
             title=$(jq -r --arg p "$plugin" '.plugins[] | select(.name == $p) | .displayName // .name' .claude-plugin/marketplace.json)
-            gh release create "$tag" "$asset" --verify-tag --latest=false \
-              --title "$title v$version" --notes-file "dist/notes-$plugin-$version.md"
-          done
+            gh release create "$tag" "$asset" "${target[@]}" --latest=false \
+              --title "$title v$version" --notes-file "dist/notes-$plugin-$version.md" \
+              || failed="$failed $tag"
+          done < .github/backfill.txt
+          if [ -n "$failed" ]; then
+            echo "::error::ยังสร้างไม่ได้:$failed"
+            exit 1
+          fi
