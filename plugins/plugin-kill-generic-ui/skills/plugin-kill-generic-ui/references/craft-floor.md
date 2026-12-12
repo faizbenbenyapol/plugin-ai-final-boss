@@ -16,6 +16,8 @@ brief ที่ผู้ใช้ปักไว้หรือโลกที�
 - **ตัวอักษร** — ความยาวบรรทัดเนื้อหา 65–75ch (ไทยดู `thai-typography.md`), display ไม่เกิน 6rem, letter-spacing ติดลบไม่เกิน -0.04em (-0.02 ถึง -0.03 มักดีกว่า, ไทยห้ามติดลบ), หัวข้อ `text-wrap: balance` เนื้อหา `text-wrap: pretty` ทดสอบด้วยข้อความจริงทุก breakpoint ห้ามล้น
 - **Motion** — moment ที่ออกแบบเองหนึ่งจุด ไม่ใช่เอฟเฟกต์กระจาย หรือ fade เหมือนกันทุก section ใช้ ease-out แบบ exponential จากสถานะเริ่มที่มองเห็นอยู่แล้ว นอกจาก transform/opacity ใช้ blur, backdrop-filter, clip-path, mask, shadow ได้เมื่อลื่น
 - **สถานะ** — hover, disabled, loading, error, empty + เนื้อหาจริง คอนโทรลที่ทำงานจริง responsive focus จากคีย์บอร์ด
+- **WCAG 2.2 AA** — เป้ากด ≥ 24×24px (มือถือ ≥ 44) header/แบนเนอร์ติดบนไม่บังของที่ focus การลากมีทางเลือกกดครั้งเดียว ช่องรหัสผ่าน paste ได้ ไม่มีปริศนาตอนล็อกอิน ปุ่มไอคอนสำคัญมี label ข้อความ
+- **ขนาดขั้นต่ำ** — เนื้อความ 16px (ไทยดู `thai-typography.md`) input ทุกช่อง ≥ 16px บนมือถือ ไม่มีลิงก์ `href="#"` หรือปุ่มที่กดแล้วไม่เกิดอะไร
 - **พื้นผิวของเบราว์เซอร์** — ปรับสีของ text selection, caret, scrollbar, focus ring, `text-underline-offset`, และใช้ `font-variant-numeric: tabular-nums` กับตัวเลขที่เรียงกัน ให้มาจาก palette ไม่ปล่อยค่า default
 - **Copy** — ใช้ภาษาของโปรดักต์เอง ปุ่มบอก action, error บอกปัญหาและทางแก้ ถามก่อนเปลี่ยนข้อความที่เป็นข้อเท็จจริงหรือเพิ่มคำอ้าง
 - **ครบ brief** — ทุกข้อใน brief มีอยู่และหาเจอภายในไม่กี่วินาที

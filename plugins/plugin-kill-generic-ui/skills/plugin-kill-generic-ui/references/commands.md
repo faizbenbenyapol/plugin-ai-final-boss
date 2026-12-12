@@ -130,7 +130,7 @@ direction 6 บรรทัด (ขั้น 1) ดึงจากไฟล์�
 
 ## animate: ใส่ motion ที่มีหน้าที่
 
-ต่อยอดจาก pass 9 ใน `passes.md` และ `tools/fixing-motion-performance/GUIDE.md`
+ต่อยอดจาก pass 9 ใน `build.md` และ `tools/fixing-motion-performance/GUIDE.md`
 
 - **เขียน thesis ก่อน** — moment หลัก (ถ้ามี) 1 จุดที่มาจากโปรดักต์นี้, continuity (สถานะ/layout/การนำทางที่ต้องอธิบาย), feedback (คอนโทรลที่ต้องตอบรับ), งบ (เอฟเฟกต์แพงตรงไหน บ่อยแค่ไหน) fade-and-rise, hover ลอย, parallax, scroll reveal ทั่วไปไม่ใช่ thesis
 - **เลือกวัสดุตามความหมาย** — ความต่อเนื่อง: shared element, FLIP, View Transitions / โฟกัสและความลึก: blur filter backdrop เงา (มีขอบเขต) / การเผย: mask clip-path / พลังงาน: สี ตำแหน่ง gradient shader เมื่อโลกรองรับ / สถานะ: การเปลี่ยนเล็กที่สุดที่เห็นเหตุและผลชัด ไอเดียเดียวที่แข็งพอ ไม่ซ้อนเทคนิค

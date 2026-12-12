@@ -2,7 +2,7 @@
 
 ดัดแปลงจาก Impeccable (Paul Bakaus, Apache-2.0) ซึ่งกลั่นมาจาก platform-design-skills ของ ehmo (MIT) ดู `licenses/NOTICE-impeccable.md`
 
-ใช้เมื่อเป็นแอป native หรือ cross-platform ที่ส่งขึ้นเครื่องจริง (SwiftUI, UIKit, Jetpack Compose, React Native, Expo, Flutter) บน native แนวทางของแพลตฟอร์มคุมโครงสร้าง การนำทาง และ interaction ในทุกโหมด แบรนด์แสดงออกผ่านชั้นที่แพลตฟอร์มเปิดให้: สี tint, ตัวอักษร, motion, เนื้อหา `tells.md` และ `tokens.md` ใช้กับ native ได้เฉพาะส่วนที่ไม่ขัดไฟล์นี้
+ใช้เมื่อเป็นแอป native หรือ cross-platform ที่ส่งขึ้นเครื่องจริง (SwiftUI, UIKit, Jetpack Compose, React Native, Expo, Flutter) บน native แนวทางของแพลตฟอร์มคุมโครงสร้าง การนำทาง และ interaction ในทุกโหมด แบรนด์แสดงออกผ่านชั้นที่แพลตฟอร์มเปิดให้: สี tint, ตัวอักษร, motion, เนื้อหา `tells.md` และ `build.md` ใช้กับ native ได้เฉพาะส่วนที่ไม่ขัดไฟล์นี้
 
 **บททดสอบ slop ของ native:** คนใช้เครื่องนั้นคล่อง ๆ ไว้ใจแอปได้ไหม หรือต้องสะดุดกับคอนโทรลที่ผิดสเปก? ลายเซ็นที่พบบ่อยที่สุดของ iOS คือ "port มาจากเว็บ" (nav bar ทำเอง, gesture ย้อนกลับทำเอง, ปุ่มหน้าตาเว็บ, affordance ที่ต้อง hover) ของ Android คือ "แอป iOS ใส่ชุด Android" (bottom nav ลอกจาก iPhone, ลูกศรย้อนที่ไม่สนปุ่ม Back ของระบบ, switch ทรง Cupertino)
 

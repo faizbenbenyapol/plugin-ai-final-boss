@@ -30,10 +30,11 @@
 
 ```
 skills/plugin-kill-generic-ui/
-├── SKILL.md              workflow หลัก
-├── references/           modes, craft-floor, critique, commands, native, tells, passes, tokens, ux-flow, thai-typography, variants, visuals
+├── SKILL.md              workflow หลัก (กฎสำคัญอยู่บนสุด ชี้ไปไฟล์ที่ต้องอ่าน)
+├── references/           direction, modes, ux-flow, craft-floor, build, thai-typography, finish-review,
+│                         visuals, effects, variants, native, critique, commands, tells, tools, research
 ├── tools/                เครื่องมือเฉพาะทาง 11 ตัว
-├── scripts/snapshot.mjs  บันทึกหน้าเว็บสดเป็น HTML
+├── scripts/              slop-scan.mjs สแกนลายเซ็นงาน AI, snapshot.mjs บันทึกหน้าเว็บสด
 └── licenses/             สัญญาอนุญาตของต้นทาง
 ```
 
