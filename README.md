@@ -4,7 +4,7 @@
 
 **Trust me bro, I'm the final boss.**
 
-รวมปลั๊กอิน Claude Code ที่ผมทำไว้ในที่เดียว แต่ละตัวช่วยเรื่องต่างกัน เช่น จัดระเบียบงานโค้ด ออกแบบ UI หรือจดความคืบหน้าลง Obsidian เลือกติดตั้งเฉพาะตัวที่ต้องการได้ ไม่ต้องลงทั้งชุด
+ปลั๊กอิน Claude Code ทั้งหมดของผม รวมศูนย์อยู่ที่นี่ แต่ละตัวปลดล็อกความสามารถคนละด้าน ทั้งจัดระเบียบงานโค้ด ออกแบบ UI ไม่ให้ดูเหมือน AI และจดทุกความคืบหน้าลง Obsidian เลือกตัวที่ใช่ เสียบ แล้วไปต่อได้เลย
 
 [![check](https://github.com/faizbenbenyapol/plugin-ai-final-boss/actions/workflows/check.yml/badge.svg)](https://github.com/faizbenbenyapol/plugin-ai-final-boss/actions/workflows/check.yml)
 [![release](https://github.com/faizbenbenyapol/plugin-ai-final-boss/actions/workflows/release.yml/badge.svg)](https://github.com/faizbenbenyapol/plugin-ai-final-boss/actions/workflows/release.yml)
