@@ -4,8 +4,7 @@
 
 **Trust me bro, I'm the final boss.**
 
-ปลั๊กอิน Claude Code ทุกตัวของผมรวมไว้ที่เดียว เสียบแล้ว AI เล่นได้ระดับบอสด่านสุดท้าย
-เลือกติดตั้งทีละตัวได้ ไม่ต้องลากมาทั้งชุด
+ปลั๊กอิน Claude Code ของผมรวมอยู่ที่นี่ทั้งหมด ติดตั้งได้ทีละตัว ไม่ต้องลงทั้งชุด
 
 [![check](https://github.com/faizbenbenyapol/plugin-ai-final-boss/actions/workflows/check.yml/badge.svg)](https://github.com/faizbenbenyapol/plugin-ai-final-boss/actions/workflows/check.yml)
 [![release](https://github.com/faizbenbenyapol/plugin-ai-final-boss/actions/workflows/release.yml/badge.svg)](https://github.com/faizbenbenyapol/plugin-ai-final-boss/actions/workflows/release.yml)
