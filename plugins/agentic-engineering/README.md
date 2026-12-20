@@ -254,6 +254,14 @@ CLAUDE.md                กฎของ repo สำหรับคนและ 
 
 ดาวน์โหลดไฟล์ติดตั้งของแต่ละเวอร์ชันได้ที่ [Releases](https://github.com/faizbenbenyapol/plugin-ai-final-boss/releases?q=agentic-engineering&expanded=true) ข้อความใต้หัวข้อแต่ละเวอร์ชันคือโน้ตของ release นั้น
 
+### 0.23.0
+
+pstack ยังไม่มีรุ่นใหม่หลัง 0.15.51 (เช็กเมื่อ 20 ธ.ค.) รอบนี้จึงนำส่วนที่ยังไม่ได้ยกมาในรอบก่อนมาปรับใช้
+
+- **playbook ใหม่ `skill-authoring` (เขียนหรือแก้สกิล, `CLAUDE.md`, prompt ของ agent และไฟล์กฎที่ AI อ่าน):** รวม playbook Authoring a skill กับ Eval และสกิล `no-prose` ของ pstack แยกทีละประโยคว่าซ้ำกับเครื่องมือ (ลบ) ตัดสินด้วยเครื่องได้ (ย้ายไปเป็น lint หรือ test แล้วลบประโยค) หรือต้องใช้วิจารณญาณ (เก็บ) ไม่ย้ายประโยคที่ซ้ำไปเป็นตาราง และมีวิธีวัดผลแบบไม่รู้รุ่นฉบับประหยัดโควตา: ล็อกเกณฑ์ก่อนรัน รุ่นละ 2 รอบ ตัดสินด้วยเครื่องก่อน กรรมการสลับป้าย และตัดทิ้งเมื่อไม่ผ่านเกณฑ์
+- **วัดผลก่อนออก:** งาน "แก้ CLAUDE.md ให้ AI ทำตามกฎห้าม import ไส้ในของโมดูลได้จริง" ล็อกเช็ก 4 ข้อไว้ก่อนรัน รุ่นละ 2 รอบ ทุกรุ่นเพิ่ม lint ที่จับจุดผิดได้จริง แต่รุ่น 0.22.2 ย้ายกฎเดิมไปเป็นตารางและหัวข้อใหม่ CLAUDE.md โตจาก 901 เป็นราว 3,000 ไบต์ รุ่นนี้ลบกฎที่ lint และ prettier บังคับอยู่แล้วออกครบทั้ง 2 รอบ เหลือราว 1,170 ไบต์ ผ่านเช็ก 6 ข้อ เทียบกับ 2 ข้อของรุ่นเดิม รุ่นกลางที่ยังไม่มีประโยค "ห้ามย้ายไปเป็นตาราง" ผ่าน 4 ข้อ และกรรมการ 2 คนที่ไม่รู้ว่าอันไหนรุ่นไหนและสลับป้ายกันให้รุ่นกลางนั้น 63 คะแนน รุ่นเดิม 46 จาก 80 ไม่มีผลที่กลับข้างเมื่อสลับป้าย
+- ข้อที่กรรมการติทุกรุ่นเท่ากัน: ทุกรุ่นเพิ่มหัวข้อภาษาใน `CLAUDE.md` ตาม `references/project-setup.md` ซึ่งตั้งใจไว้ตั้งแต่ 0.19.0 จึงคงไว้
+
 ### 0.22.2
 
 - **ยกคำที่อ่านได้สองแบบให้ผู้ใช้ตัดสิน:** ในหัวข้อ "เรื่องที่รอคุณ" ถ้าคำในคำขอตีความได้มากกว่าหนึ่งแบบ ให้บอกว่าเลือกแบบไหนและผลถ้าผู้ใช้หมายถึงอีกแบบ แม้โค้ดจะตั้งชื่อตามแบบที่เลือกไปแล้ว
@@ -457,7 +465,7 @@ CLAUDE.md                กฎของ repo สำหรับคนและ 
 
 ## แหล่งที่มา
 
-- pstack โดย Lauren Tan (poteto), Cursor, MIT License, v0.15.51: https://github.com/cursor/plugins/tree/main/pstack (ตัวกระตุ้น, playbook ทั้งหมด, babysit, reframe, หลักการ 24 ข้อ, architect, arena, interrogate, blast-radius, correct, show-me-your-work, benchmark-checklist, create-verification-skill)
+- pstack โดย Lauren Tan (poteto), Cursor, MIT License, v0.15.51: https://github.com/cursor/plugins/tree/main/pstack (ตัวกระตุ้น, playbook ทั้งหมด, babysit, eval, no-prose, reframe, หลักการ 24 ข้อ, architect, arena, interrogate, blast-radius, correct, show-me-your-work, benchmark-checklist, create-verification-skill)
 - Karpathy: agentic = กำกับ agent แทนเขียนเอง, engineering = ทักษะที่ฝึกได้
 - Mitchell Hashimoto (Ghostty): ห้ามส่งโค้ดที่อธิบายไม่ได้, โชว์เหตุผลไม่ใช่แค่ diff
 - Daniel Stenberg (curl): รายงานบั๊กจาก AI ที่ไม่ได้ตรวจ ฟังดูมั่นใจแต่ทำซ้ำไม่ได้ → ติดป้ายทุกข้ออ้าง

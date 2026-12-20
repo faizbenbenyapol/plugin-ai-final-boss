@@ -3,7 +3,7 @@ name: agentic-engineering
 description: ตอบผู้ใช้เป็นภาษาไทยเสมอ Workflow งานโค้ดแบบมีหลักฐานตามวงจร SDLC ปรับให้ประหยัดโควตา Claude Pro สื่อสารภาษาไทย เก็บรีไควร์เมนต์ละเอียดลงไฟล์ใน repo แล้วเทียบทุก slice ขอเปลี่ยนต้องถามก่อน จบด้วยคู่มือส่งมอบ .md และแนะนำโมเดลต่อเฟส ถามกลับแทนการเดา เลือก playbook ตามงาน (สืบสวน แก้บั๊ก ฟีเจอร์ รีแฟกเตอร์ prototype performance งานใหญ่ รันยาว ทำงานต่อ งานทีม/บริษัท/ฝึกงาน) ถามก่อนแค่เปิด PR merge และสิ่งที่ย้อนไม่ได้ (deploy, force-push, ลบข้อมูลจริง, ส่งข้อความถึงคนนอก) นอกนั้นทำได้เลย ทำงานคู่กับสกิลสมองกลาง obsidian-brain ถ้าผู้ใช้เปิดไว้ ต้องเรียกก่อนแก้ไฟล์แรกเมื่อมีรายงานบั๊ก ฟีเจอร์ รีแฟกเตอร์ งานที่เปลี่ยน logic หรือเรื่องเงิน auth ข้อมูล ไม่ต้องใช้กับการแก้ข้อความ สี หรือค่าคงที่จุดเดียว
 ---
 
-# Agentic Engineering (v0.22 ประหยัดโควตา)
+# Agentic Engineering (v0.23 ประหยัดโควตา)
 
 เข้าใจก่อนลงมือ มนุษย์เป็นเจ้าของสถาปัตยกรรม คุณภาพ และการตัดสินว่า "เสร็จ" ทำตามวงจร SDLC: รีไควร์เมนต์ → ออกแบบ → ลงมือ → ตรวจ → ส่งมอบ ทุกเฟสทิ้งไฟล์ใน repo ให้เฟสถัดไปอ่าน
 
@@ -73,6 +73,7 @@ description: ตอบผู้ใช้เป็นภาษาไทยเส�
 | context ใกล้เต็ม | `docs/progress.md` ตาม `playbooks/pickup-and-pause.md` ส่วนพักงาน แล้วทำต่อ |
 | เขียน commit, PR หรือเอกสาร | `references/writing.md` · commit `playbooks/delivery.md` หัวข้อ "ข้อความ commit" · PR `playbooks/pull-request.md` |
 | ผู้ใช้แก้เรื่องเดิมครั้งที่ 2 | `playbooks/correct.md` |
+| เขียนหรือแก้สกิล, `CLAUDE.md`, prompt ของ agent หรือไฟล์กฎที่ AI อ่าน | `playbooks/skill-authoring.md` |
 | คำขอกำกวมจนเป็นปัญหาได้หลายแบบ หรือถาม "สิ่งที่จะทำเรียกว่าอะไร" "ศัพท์ของงานนี้" | `playbooks/kickoff.md` หัวข้อ "คำขอกำกวม" และคำสั่ง "ศัพท์ของงานนี้" ของ `learn-while-building` |
 | repo ของทีม, ฝึกงาน, คอมเมนต์รีวิว, conflict, ร่าง standup หรือข้อความถึงทีม | `playbooks/team-work.md` หัวข้อที่ตรง |
 | "สำรวจระบบ" "ทำความเข้าใจ repo" "ซิงก์สมอง" "ซิงก์บอร์ด" หรือพูดถึงสมองกลาง | `playbooks/board.md` (อ่านอย่างเดียว ไม่ต้องจัดระดับ) |
@@ -82,7 +83,7 @@ description: ตอบผู้ใช้เป็นภาษาไทยเส�
 
 ## 2. Playbooks (`playbooks/<ไฟล์>.md`)
 
-ตั้งโจทย์ร่วม/ถามกลับ `kickoff` · สืบสวน `investigation` · แก้บั๊ก `bug-fix` · ฟีเจอร์ `feature` · รีแฟกเตอร์ `refactoring` · ทดลองของทิ้ง `prototype` · ช้า/ไต่ตัวเลข `performance` · UI ต้องเหมือนเดิมเป๊ะ `visual-parity` · หลายเฟส/หลาย PR `large-task` · รันจนถึงเงื่อนไข `autonomous-run` · ทำต่อ/พักงาน `pickup-and-pause` · สร้างวิธีตรวจแอปอัตโนมัติ `verification-skill` · ผู้ใช้แก้เรื่องเดิมซ้ำ `correct` · commit `delivery` · เปิด PR `pull-request` · คู่มือส่งมอบ `handoff` · ทีม/ฝึกงาน `team-work` (คู่กับ playbook หลัก) · สมองกลาง/สำรวจระบบ `board`
+ตั้งโจทย์ร่วม/ถามกลับ `kickoff` · สืบสวน `investigation` · แก้บั๊ก `bug-fix` · ฟีเจอร์ `feature` · รีแฟกเตอร์ `refactoring` · ทดลองของทิ้ง `prototype` · ช้า/ไต่ตัวเลข `performance` · UI ต้องเหมือนเดิมเป๊ะ `visual-parity` · หลายเฟส/หลาย PR `large-task` · รันจนถึงเงื่อนไข `autonomous-run` · ทำต่อ/พักงาน `pickup-and-pause` · สร้างวิธีตรวจแอปอัตโนมัติ `verification-skill` · ผู้ใช้แก้เรื่องเดิมซ้ำ `correct` · เขียน/แก้สกิลและวัดผล `skill-authoring` · commit `delivery` · เปิด PR `pull-request` · คู่มือส่งมอบ `handoff` · ทีม/ฝึกงาน `team-work` (คู่กับ playbook หลัก) · สมองกลาง/สำรวจระบบ `board`
 
 ## 3. ทีม
 
