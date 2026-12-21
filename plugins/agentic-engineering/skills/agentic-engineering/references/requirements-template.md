@@ -7,7 +7,7 @@ Writing rules (the file is written in Thai, template below verbatim):
 - Every testable item has an ID `REQ-<เลข>` and acceptance criteria verifiable by actually clicking or running. Never write "ทำงานได้ดี" "ใช้งานง่าย".
 - No file paths or code in the requirements sections, since they change fast; allowed only in the "แผน" section.
 - Never silently edit an item the user confirmed. Every change goes through "คำขอเปลี่ยน" and is logged in "ประวัติการเปลี่ยน".
-- **ฉบับย่อ (medium level):** only sections 1, 4, 5, 10, 11, 13, 14, plus 8 if there are screens. Delete the others. About half a page.
+- **ฉบับย่อ (medium level):** only sections 1, 4, 5, 10, 11, 13, 14, plus 8 if there are screens and 12 if assumptions were made. Delete the others. About half a page.
 - **ฉบับเต็ม (large work, new project, full level):** all sections. Write "ไม่มี" in empty sections instead of deleting, to show they were considered.
 
 ```markdown
