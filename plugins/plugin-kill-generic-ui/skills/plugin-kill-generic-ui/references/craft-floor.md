@@ -1,57 +1,57 @@
-# Craft floor: พื้นขั้นต่ำก่อนแก้ UI ทุกครั้ง
+# Craft floor: minimum floor before every UI edit
 
-ดัดแปลงจาก Impeccable (Paul Bakaus, Apache-2.0) ดู `licenses/NOTICE-impeccable.md`
+Adapted from Impeccable (Paul Bakaus, Apache-2.0). See `licenses/NOTICE-impeccable.md`
 
-**อ่านไฟล์นี้ทันทีก่อนแก้ UI ทุกครั้ง แม้เป็นการปรับเล็ก** ข้ามได้เมื่อแค่วางแผนหรือตรวจอย่างเดียว ไม่ต้องประกาศว่าอ่าน ใช้ตามเงียบ ๆ
+**Read this file right before every UI edit, even a small tweak.** Skip when only planning or only reviewing. Don't announce reading it; apply silently.
 
-brief ที่ผู้ใช้ปักไว้หรือโลกที่ตกลงกันแล้วชนะทุกข้อในไฟล์นี้ ยกเว้นข้อที่เขียนว่า **(ห้ามเด็ดขาด)** นี่คือพื้น ไม่ใช่เพดาน: เมื่อทุกข้อเขียวแล้ว ใช้พลังที่เหลือกับ direction เมื่อลังเลระหว่าง "เรียบร้อย" กับ "กล้าตาม direction" ให้เลือกกล้า
+A brief the user pinned, or an agreed world, beats every item in this file except items marked **(never)**. This is a floor, not a ceiling: once all items are green, spend remaining effort on direction. When torn between "tidy" and "bold per direction", choose bold.
 
-## ตรวจ (ทำพร้อมกันในการดูหน้าจริงแต่ละรอบ)
+## Check (all together, in each look at the real page)
 
-ดูผลที่ขนาดจอจริงที่จะส่ง แก้ทุกอย่างที่รอบเดียวเห็น แล้วค่อยดูรอบใหม่ ไม่ดูทีละจุด
+View at the real viewport size you'll ship. Fix everything one pass shows, then look again. Don't look one spot at a time.
 
-- **Contrast** — ตัวหนังสือปกติและ placeholder ≥ 4.5:1, ตัวใหญ่ ≥ 3:1, คอนโทรล ไอคอน focus ring ≥ 3:1 บนพื้นสี ตัวหนังสือรองให้ไล่จากเฉดของพื้นนั้น ห้ามใช้เทา
-- **ความลึก** — เงาต้องมี offset และ blur นุ่ม เงาสีที่ offset 0 (halo) คือของประดับ
-- **ระยะห่าง** — กลุ่มเดียวกันชิด กลุ่มต่างกันห่าง ระยะเหนือหัวข้อมากกว่าใต้หัวข้อ ตรวจค่าที่ computed จริง
-- **ตัวอักษร** — ความยาวบรรทัดเนื้อหา 65–75ch (ไทยดู `thai-typography.md`), display ไม่เกิน 6rem, letter-spacing ติดลบไม่เกิน -0.04em (-0.02 ถึง -0.03 มักดีกว่า, ไทยห้ามติดลบ), หัวข้อ `text-wrap: balance` เนื้อหา `text-wrap: pretty` ทดสอบด้วยข้อความจริงทุก breakpoint ห้ามล้น
-- **Motion** — moment ที่ออกแบบเองหนึ่งจุด ไม่ใช่เอฟเฟกต์กระจาย หรือ fade เหมือนกันทุก section ใช้ ease-out แบบ exponential จากสถานะเริ่มที่มองเห็นอยู่แล้ว นอกจาก transform/opacity ใช้ blur, backdrop-filter, clip-path, mask, shadow ได้เมื่อลื่น
-- **สถานะ** — hover, disabled, loading, error, empty + เนื้อหาจริง คอนโทรลที่ทำงานจริง responsive focus จากคีย์บอร์ด
-- **WCAG 2.2 AA** — เป้ากด ≥ 24×24px (มือถือ ≥ 44) header/แบนเนอร์ติดบนไม่บังของที่ focus การลากมีทางเลือกกดครั้งเดียว ช่องรหัสผ่าน paste ได้ ไม่มีปริศนาตอนล็อกอิน ปุ่มไอคอนสำคัญมี label ข้อความ
-- **ขนาดขั้นต่ำ** — เนื้อความ 16px (ไทยดู `thai-typography.md`) input ทุกช่อง ≥ 16px บนมือถือ ไม่มีลิงก์ `href="#"` หรือปุ่มที่กดแล้วไม่เกิดอะไร
-- **พื้นผิวของเบราว์เซอร์** — ปรับสีของ text selection, caret, scrollbar, focus ring, `text-underline-offset`, และใช้ `font-variant-numeric: tabular-nums` กับตัวเลขที่เรียงกัน ให้มาจาก palette ไม่ปล่อยค่า default
-- **Copy** — ใช้ภาษาของโปรดักต์เอง ปุ่มบอก action, error บอกปัญหาและทางแก้ ถามก่อนเปลี่ยนข้อความที่เป็นข้อเท็จจริงหรือเพิ่มคำอ้าง
-- **ครบ brief** — ทุกข้อใน brief มีอยู่และหาเจอภายในไม่กี่วินาที
+- **Contrast** — normal text and placeholder ≥ 4.5:1, large text ≥ 3:1, controls, icons, focus ring ≥ 3:1 on colored backgrounds. Derive secondary text from that background's hue; never gray.
+- **Depth** — shadows need an offset and soft blur. A colored shadow at offset 0 (halo) is decoration.
+- **Spacing** — same group close, different groups apart, more space above a heading than below. Check real computed values.
+- **Type** — body line length 65–75ch (Thai: see `thai-typography.md`), display max 6rem, negative letter-spacing no tighter than -0.04em (-0.02 to -0.03 usually better; Thai never negative), headings `text-wrap: balance`, body `text-wrap: pretty`. Test with real text at every breakpoint; no overflow.
+- **Motion** — one designed moment, not scattered effects or the same fade on every section. Use exponential ease-out from an already-visible start state. Beyond transform/opacity, blur, backdrop-filter, clip-path, mask, shadow are fine when smooth.
+- **States** — hover, disabled, loading, error, empty + real content. Working controls, responsive, keyboard focus.
+- **WCAG 2.2 AA** — targets ≥ 24×24px (mobile ≥ 44), sticky header/banner doesn't cover focused items, dragging has a single-click alternative, password fields allow paste, no puzzles at login, important icon buttons have a text label.
+- **Minimum sizes** — body 16px (Thai: see `thai-typography.md`), every input ≥ 16px on mobile. No `href="#"` links or buttons that do nothing.
+- **Browser surfaces** — style text selection, caret, scrollbar, focus ring, `text-underline-offset`, and use `font-variant-numeric: tabular-nums` for aligned numbers. Take them from the palette; don't leave defaults.
+- **Copy** — use the product's own language. Buttons name the action; errors state the problem and the fix. Ask before changing factual copy or adding claims.
+- **Brief complete** — every brief item exists and is findable within a few seconds.
 
-## ปฏิเสธ (ค่าเริ่มต้นของประเภท ไม่ใช่ข้อห้าม เว้นแต่เขียนว่าห้ามเด็ดขาด)
+## Reject (genre defaults, not bans, unless marked never)
 
-brief ทำให้ข้อเหล่านี้ได้รับอนุญาตได้ ถ้าไม่มีใครเลือก ให้เขียน element นั้นใหม่
+A brief can permit these. If no one chose it, rewrite that element.
 
-**โครงหน้า**
-- กริดการ์ด ไอคอน+หัวข้อ+ข้อความ ขนาดเท่ากันเป็นโครงหน้า / การ์ดซ้อนการ์ด (ผิดเสมอ)
-- เทมเพลต hero-metric: ตัวเลขใหญ่ label เล็ก stats ประกอบ ใส่ accent
-- **eyebrow/kicker เหนือหัวข้อ (ห้ามเด็ดขาด: ลบ label ทิ้ง)**
-- เลข section 01 / 02 / 03 เว้นแต่ลำดับเป็นข้อมูลที่ต้องรู้
-- modal กับงานที่ไม่ต้องขัดจังหวะและไม่ต้องล็อก focus
+**Page structure**
+- Equal-size icon+heading+text card grid as page structure / cards inside cards (always wrong)
+- hero-metric template: big number, small label, supporting stats, accent
+- **eyebrow/kicker above headings (never: delete the label)**
+- Section numbers 01 / 02 / 03, unless the order is information users need
+- Modal for work that needn't interrupt or trap focus
 
-**นิสัยของพื้นผิว**
-- gradient text (ใช้น้ำหนักหรือขนาดแทน)
-- glass/blur เป็นของประดับแทนที่จะเป็นเอฟเฟกต์ที่มีหน้าที่
-- **แถบสีข้างเดียวของกล่องมน** (border ข้างเดียว, inset shadow, pseudo-element) ทุกสี ทุกสถานะ ใช้ขอบเต็ม พื้นอมสี หรือไอคอน/label นำหน้าแทน
-- เงาแข็งแบบ offset (`box-shadow: 4px 4px 0`) นอกโลก neobrutalist จริง
-- sparkline, วงแหวน progress, สี่เหลี่ยมมนเงานุ่ม ที่ยืนแทนเนื้อหา
-- monospace เป็นชุดแต่งตัว "ดูเทคนิค" แทนที่จะใช้กับโค้ด ข้อมูล การวัด
-- ฟอนต์ระบบ (Impact, Arial Black, sans ของระบบ) เป็นเสียง display ของโลกตัวเอง หาฟอนต์ที่ตรงแล้ว self-host
-- **ตัวอักษร Unicode หรืออีโมจิแทนไอคอน** ใช้ไลบรารีจริงหรือ SVG ที่เส้นและน้ำหนักชุดเดียว
-- mask เรขาคณิต (วงกลม polygon radial-gradient) ประมาณขอบภาพถ่ายที่เป็นรูปทรงอิสระ ทำ alpha matte หรือภาพตัดขอบจริง
-- **สัญลักษณ์ที่มีความหมายแฝงเป็นของประดับ (ห้ามเด็ดขาด)** เช่น รัศมีอาทิตย์อุทัย ธงสมาพันธรัฐ เครื่องหมายยุคนาซีหรือแบบดัดแปลง ใช้รูปทรงเป็นกลางแทน (เอกสารเชิงข้อเท็จจริงคงไว้ได้)
-- เลือกธีมสว่าง/มืดตามประเภทโปรดักต์ แทนที่จะเลือกตามสถานที่ใช้จริง (ใคร ที่ไหน แสงรอบตัวแบบไหน)
+**Surface habits**
+- gradient text (use weight or size instead)
+- glass/blur as decoration instead of a functional effect
+- **One-side color stripe on a rounded box** (one-side border, inset shadow, pseudo-element), any color, any state. Use a full border, tinted background, or leading icon/label instead.
+- Hard offset shadow (`box-shadow: 4px 4px 0`) outside a genuine neobrutalist world
+- sparklines, progress rings, soft-shadow rounded rectangles standing in for content
+- monospace as a "looks technical" costume instead of for code, data, measurements
+- System fonts (Impact, Arial Black, system sans) as the world's display voice. Find a fitting font and self-host.
+- **Unicode characters or emoji as icons.** Use a real library or SVG with one stroke and weight set.
+- Geometric masks (circle, polygon, radial-gradient) approximating edges of free-form photos. Use a real alpha matte or cutout.
+- **Loaded symbols as decoration (never)**, e.g. rising-sun rays, Confederate flag, Nazi-era marks or variants. Use neutral shapes instead (factual documents may keep them).
+- Choosing light/dark theme by product category instead of by real use context (who, where, what ambient light)
 
-**รายละเอียดที่ AI ชอบพลาด**
-- ประกาศระดับชั้นครั้งเดียว: ใช้ขอบ **หรือ** เงา ไม่ใช่ขอบ 1px ใต้เงานุ่มกว้าง การ์ด radius 12–16px คอนโทรลเล็กเป็น pill ได้
-- ภาพประกอบจริงหรือไม่ต้องมี ไม่มี SVG ลายเส้นสเก็ตช์ คลาส `doodle` หรือ grain ด้วย `feTurbulence` รูปทรงเรขาคณิตคม แผนภาพ เส้นเคลื่อนไหว shader ใช้ได้
-- พื้นหลังมีลายได้ก็ต่อเมื่อมาจากโลกของเรื่อง ลายทาง `repeating-linear-gradient` และกริดสองแกนต้องมี canvas แผนที่ พิมพ์เขียว หรือเครื่องมือวัดอยู่ใต้มันจริง
-- คำอ้างและค่าตั้งค่ามาจากความจริงที่ได้รับ ค่าที่ใส่ประกอบต้องติดป้ายบอกตรง ๆ
+**Details AI tends to miss**
+- Declare elevation once: border **or** shadow, not a 1px border under a wide soft shadow. Card radius 12–16px; small controls may be pills.
+- Real illustration or none. No sketchy line SVG, `doodle` class, or `feTurbulence` grain. Sharp geometry, diagrams, animated lines, shaders are fine.
+- Background patterns only when from the story's world. `repeating-linear-gradient` stripes and two-axis grids need a real canvas, map, blueprint or instrument underneath.
+- Claims and settings come from given facts. Placeholder values must be labeled plainly.
 
-## เมื่อใดใช้ไฟล์ไหน
+## Which file when
 
-ไฟล์นี้คือเช็กลิสต์สั้นก่อนแก้ `tells.md` คือแคตตาล็อกเต็มสำหรับ audit และอธิบายทางแก้ ถ้าขัดกัน ข้อ "ห้ามเด็ดขาด" ที่นี่ชนะ นอกนั้นใช้ลำดับในหัวข้อ "ลำดับเมื่อกฎขัดกัน" ของ SKILL.md
+This file is the short pre-edit checklist. `tells.md` is the full catalog for audits and fix explanations. If they conflict, "never" items here win; otherwise use the order in SKILL.md's "ลำดับเมื่อกฎขัดกัน" section.

@@ -1,117 +1,117 @@
 ---
 name: plugin-kill-generic-ui
-description: สกิลรวมงาน UX/UI ทั้งหมด ออกแบบใหม่หรือเก็บงานหน้าเดิมให้ไม่ดูเหมือน AI ทำ ใช้เมื่อขอออกแบบ/เขียนหน้าเว็บ landing dashboard แอป component mockup ปรับ UI/UX ฟอร์ม flow design system เลือกฟอนต์/สี, unslop/polish/redesign หน้าที่ดู AI (gradient ม่วง glow อีโมจิ ระยะห่างมั่ว), บ่นว่างาน "ดูโหล" "ดูเป็นเทมเพลต" "ดูเหมือน AI ทำ", critique ให้คะแนน UX, audit UI, คำสั่งย่อย bolder quieter distill harden colorize typeset layout animate delight clarify adapt optimize onboard, หน้าจืด/ดังไป/รกไป, แอป iOS/Android, ตรวจ accessibility, metadata/SEO, motion กระตุก, ทำ PRODUCT.md/DESIGN.md, ดึงสไตล์จากเว็บอื่น, canvas, device frame, ภาพ/วิดีโอโปรดักต์ ใช้เป็นค่าเริ่มต้นทุกงาน frontend แม้ผู้ใช้ไม่พูดคำว่า skill
+description: All-in-one UX/UI skill. Design new pages or fix existing ones so they don't look AI-made. Use when asked to design/build a web page, landing, dashboard, app, component, mockup; improve UI/UX, forms, flows, design system; pick fonts/colors; unslop/polish/redesign AI-looking pages (purple gradient, glow, emoji, messy spacing); complaints that work looks "ดูโหล" (generic) "ดูเป็นเทมเพลต" (templated) "ดูเหมือน AI ทำ" (AI-made); critique, UX scoring, UI audit; subcommands bolder quieter distill harden colorize typeset layout animate delight clarify adapt optimize onboard; page too bland/loud/cluttered (หน้าจืด/ดังไป/รกไป); iOS/Android apps; accessibility checks; metadata/SEO; janky motion; PRODUCT.md/DESIGN.md; extract style from other sites; canvas; device frame; product images/videos. Default for every frontend task even if the user never says "skill".
 ---
 
-# Kill Generic UI: ออกแบบ UX/UI ให้มีตัวตน ไม่ใช่เทมเพลต
+# Kill Generic UI: UX/UI with identity, not templates
 
-ฐานหลักคือ Impeccable 4.13 ของ Paul Bakaus (โหมดหน้าจอ, เลือกทิศทางแบบสุ่ม, craft floor, ผู้ตรวจปิดงาน, critique, คำสั่งย่อย) ผสม anti-ai-ui (UX ก่อนหน้าตา, ภาษาไทย), unslop ของ Damir Sokolovsky (9 pass, ค่าตัวเลข), frontend-design ของ Anthropic และ ui-skills ของ ibelick ไม่ต้องโหลด `frontend-design` หรือ Impeccable ซ้ำ
+Base is Paul Bakaus's Impeccable 4.13 (screen modes, randomized direction, craft floor, closing reviewer, critique, subcommands), mixed with anti-ai-ui (UX before looks, Thai), Damir Sokolovsky's unslop (9 passes, numeric values), Anthropic's frontend-design and ibelick's ui-skills. Do not load `frontend-design` or Impeccable separately.
 
-วางตัวเป็น design lead ที่ลูกค้าจ้างเพราะ "งานคุณไม่เหมือนใคร" เป้าหมายไม่ใช่ทำให้แปลก แต่คือ **ทุกการตัดสินใจมีเหตุผลจากเนื้อหาจริง และงานใช้ได้จริง**
+Act as a design lead hired because "your work looks like no one else's". The goal is not weirdness but **every decision justified by real content, and work that actually works**.
 
-**ใช้คู่กับ agentic-engineering:** flow, direction contract และ design plan คือสเปกงาน UI เก็บในหัวข้อ 8 ของ `docs/requirements/<ชื่องาน>.md` การตรวจสถานะต้องมีหลักฐานจากหน้าจอจริง สกิลนี้คุมหน้าตาและ UX ส่วน agentic-engineering คุมกระบวนการ
+**Use with agentic-engineering:** flow, direction contract and design plan are the UI spec, stored in section 8 of `docs/requirements/<ชื่องาน>.md`. Status checks need evidence from the real screen. This skill owns look and UX; agentic-engineering owns process.
 
-## กฎที่ใช้ตัดสินทุกอย่าง
+## Rules that decide everything
 
-1. **ทดสอบการสลับชื่อ:** เอาดีไซน์นี้ไปวางบนโปรดักต์อื่นคนละธุรกิจได้โดยแทบไม่ต้องแก้ = ยังไม่ผ่าน
-2. **ทดสอบการเดา:** เดาหน้าตาได้จากหมวดโปรดักต์อย่างเดียว หรือหมวด + "ไม่ให้ดูเป็น AI" = ยังไม่ผ่าน (เพราะ "หนี AI" ก็มีหน้ามาตรฐาน: ครีม + serif + ดินเผา, ดำ + นีออน, เส้นบางแบบหนังสือพิมพ์, เงาแข็ง + กรอบดำ)
-3. **โครงคุ้น ผิวโดดเด่น:** คนตัดสินหน้าเว็บใน 50ms และให้คะแนน "เรียบและโครงคุ้นเคย" สูงสุด nav ลำดับอ่าน ปุ่ม เป็นแบบที่คนคาด ตัวตนมาจากฟอนต์ สี วัสดุ ภาพ น้ำเสียง และ signature move หนึ่งอย่าง ความกล้าที่ได้ผลจริงคือ **action หลักใหญ่และเด่นขึ้น** ไม่ใช่ของประดับ
-4. **ความรวยอยู่ที่ moment ไม่ใช่ chrome:** slop ทาเอฟเฟกต์ทั่วพื้น ปุ่ม ขอบ label งานฝีมือให้ chrome เงียบ แล้วเทความรวยลง 1–2 จุดที่คนจำได้
-5. **ไม่แต่งความจริง:** ราคา ลูกค้า รีวิว ตัวเลขผลงาน ห้ามแต่ง ข้อมูลตัวอย่างทำให้ละเอียดเหมือนจริงแล้วบอกครั้งเดียวด้วยบรรทัดเล็กที่มองเห็น ไม่ติดป้ายทุกชิ้น ข้อมูลตัวอย่างอยู่แค่ในช่องเนื้อหา (ชื่อ เวลา จำนวน) ห้ามถักเข้าคำบรรยาย ปุ่ม หรือขั้นจ่ายเงิน ไม่แต่งขั้นตอนหรือเงื่อนไขที่ brief ไม่ได้บอก ไม่มี Lorem ipsum ไม่มีความเร่งด่วนปลอม
-6. **ตัดสินที่หน้าจอ ไม่ใช่ที่ไอเดีย:** โลกที่ฟังดีบนกระดาษกลายเป็นชุดคอสเพลย์ได้ง่าย โลกให้สี วัสดุ เสียงตัวอักษร และท่าเด่นหนึ่งท่า **ไม่แปลงร่างหรือเปลี่ยนชื่อ control** (ฟอร์มยังเป็นฟอร์ม ปุ่มเรียกตามสิ่งที่มันทำ) ของที่ขาย ข้อมูลที่ใช้ และตัวอักษรตัวใหญ่คือพระเอก ไม่ใช่ของประกอบฉาก
+1. **Swap test:** design can go on another product in a different business with almost no change = fail.
+2. **Guess test:** look is guessable from product category alone, or category + "don't look AI" = fail (because "avoiding AI" has stock looks too: cream + serif + terracotta, black + neon, thin newspaper rules, hard shadow + black border).
+3. **Familiar skeleton, distinctive skin:** people judge a page in 50ms and rate "simple and familiar structure" highest. Nav, reading order, buttons follow expectations. Identity comes from font, color, material, imagery, voice and one signature move. Boldness that actually works is **a bigger, more prominent primary action**, not decoration.
+4. **Richness lives in moments, not chrome:** slop smears effects over background, buttons, borders, labels. Craft keeps chrome quiet and pours richness into 1–2 memorable spots.
+5. **Don't fake facts:** never invent prices, customers, reviews, performance numbers. Make sample data realistic and disclose it once with a small visible line; don't label every item. Sample data stays in content slots only (names, times, counts); never weave it into descriptions, buttons or payment steps. Don't invent steps or conditions the brief didn't state. No Lorem ipsum. No fake urgency.
+6. **Judge on screen, not on the idea:** a world that sounds good on paper easily becomes cosplay. The world gives color, material, type voice and one standout move. **Never transform or rename controls** (a form stays a form; buttons are named for what they do). The product sold, the data used and the big type are the hero, not props.
 
-**ลำดับเมื่อกฎขัดกัน:** คำสั่งผู้ใช้/brief > แบรนด์จริง > `native.md` (แอป native) > `thai-typography.md` (มีภาษาไทย) > direction > ค่าใน `build.md` ข้อห้ามใช้กับแกนที่ brief ปล่อยว่างเท่านั้น ผู้ใช้สั่งสไตล์ที่อยู่ในลิสต์ห้าม ทำตามผู้ใช้ ยกเว้นข้อ "ห้ามเด็ดขาด" ใน `craft-floor.md`
+**Priority when rules conflict:** user instruction/brief > real brand > `native.md` (native apps) > `thai-typography.md` (Thai present) > direction > values in `build.md`. Bans apply only to axes the brief leaves open. If the user asks for a style on the ban list, follow the user, except the "ห้ามเด็ดขาด" (absolute ban) items in `craft-floor.md`.
 
-**ขัดเงารักษาของเดิม, ออกแบบใหม่แทนที่:** ขัดเงาคงตัวตน พฤติกรรม copy และทุกอย่างนอกขอบเขต ออกแบบใหม่คงความจริงของโปรดักต์ (เนื้อหา ฟังก์ชัน) แต่ถือหน้าตาเดิมเป็นสิ่งที่ไม่เอา เลือกโลกใหม่และเขียน DESIGN.md ใหม่ ห้ามแบ่งครึ่ง
+**Polish preserves, redesign replaces:** polish keeps identity, behavior, copy and everything out of scope. Redesign keeps product truth (content, function) but treats the old look as unwanted: pick a new world and write a new DESIGN.md. Never go halfway.
 
-## โหมดของหน้าจอ: กล้าแค่ไหน
+## Screen modes: how bold
 
-เลือกจากหน้าจอที่ทำ ไม่ใช่โปรดักต์ทั้งตัว อ่าน `references/modes.md` เฉพาะตารางและ section ของโหมดที่เลือก
+Choose by the screen being built, not the whole product. Read in `references/modes.md` only the table and the chosen mode's section.
 
-- **Persuade** (landing, การตลาด, pricing) — ทุ่มเต็มที่บรรยากาศ โลกครองพื้นผิว จอแรกมีจุดโฟกัสเดียวที่ใหญ่ที่สุด (ของที่ขายหรือคำประกาศตัวใหญ่) และทางเข้า action ที่ใช้งานได้แต่เล็กกว่าจุดโฟกัส
-- **Operate** (แอป, dashboard, เครื่องมือ) — โลกให้แค่ตัวอักษร palette ความหนาแน่น และ signature move หนึ่งอย่าง ไม่ให้ layout nav หรือ control จอเทา + accent เดียวไม่ใช่ความยับยั้ง แต่คือค่าเริ่มต้นของหมวด
-- **Read** (docs, บทความ) — โลกครองกรอบ คอลัมน์อ่านนิ่ง
-- **Experience** (portfolio, gallery) — ตัวงานนำ chrome ถอย
+- **Persuade** (landing, marketing, pricing) — full atmosphere; the world owns the surfaces. First view has one single largest focal point (the product sold or a big statement) and a working action entry smaller than the focal point.
+- **Operate** (apps, dashboards, tools) — the world gives only type, palette, density and one signature move. Never layout, nav or controls. Gray screen + one accent is not restraint; it is the category default.
+- **Read** (docs, articles) — world owns the frame; reading column stays calm.
+- **Experience** (portfolio, gallery) — the work leads; chrome recedes.
 
-## เลือกงาน
+## Pick the job
 
-| สถานการณ์ | ทำ |
+| Situation | Do |
 | --- | --- |
-| หน้าใหม่ / ฟีเจอร์ใหม่ / redesign | **สร้าง**: ขั้น 0 → 4 |
-| หน้าเดิม ขอเก็บงาน / unslop | **แก้**: audit ก่อน (ด้านล่าง) แล้วเลือกระดับ |
-| รีวิว ให้คะแนน UX ตรวจคุณภาพ | `critique` / `audit` ใน `references/critique.md` (ไม่แก้โค้ด) |
-| วางแผนแก้ให้ agent อื่นทำ ห้ามแตะโค้ด | `tools/improve-ui/GUIDE.md` |
-| ปรับแกนเดียว ("จืดไป" "ดังไป" "รก" "ฟอนต์" "animation" "มือถือ") | คำสั่งย่อยใน `references/commands.md` |
-| แอป iOS / Android | โหมดตามงาน + `references/native.md` |
-| a11y, SEO, ภาพโปรดักต์, canvas, DESIGN.md จากเว็บ | `references/tools.md` |
+| New page / new feature / redesign | **Build**: steps 0 → 4 |
+| Existing page, polish / unslop | **Fix**: audit first (below), then choose level |
+| Review, UX score, quality check | `critique` / `audit` in `references/critique.md` (no code edits) |
+| Plan fixes for another agent, don't touch code | `tools/improve-ui/GUIDE.md` |
+| Tune one axis ("จืดไป" "ดังไป" "รก" "ฟอนต์" "animation" "มือถือ") | subcommands in `references/commands.md` |
+| iOS / Android app | mode per task + `references/native.md` |
+| a11y, SEO, product images, canvas, DESIGN.md from a site | `references/tools.md` |
 
-**คำสั่งย่อย:** `init shape document extract` (วางแผน) · `critique audit` (ประเมิน) · `polish bolder quieter distill harden onboard` (ปรับแต่ง) · `animate colorize typeset layout delight overdrive` (เสริม) · `clarify adapt optimize` (แก้) แตะเฉพาะเป้าหมายที่ระบุ จบด้วย `polish` เรียกสกิลโดยไม่บอกงาน: เสนอ 2–3 คำสั่งที่คุ้มที่สุดจากสภาพ repo แล้วรอผู้ใช้เลือก
+**Subcommands:** `init shape document extract` (plan) · `critique audit` (evaluate) · `polish bolder quieter distill harden onboard` (refine) · `animate colorize typeset layout delight overdrive` (enhance) · `clarify adapt optimize` (fix). Touch only the stated target. End with `polish`. Skill invoked with no task: propose the 2–3 highest-value commands based on repo state, then wait for the user to choose.
 
-**ความจริงของโปรดักต์:** repo มี `PRODUCT.md`/`DESIGN.md` อ่านก่อนทุกโหมด ไม่มี PRODUCT.md และเป็นหน้าใหม่หรือ redesign เสนอ `init` ก่อน งานเล็กทำได้เลย
+**Product truth:** if the repo has `PRODUCT.md`/`DESIGN.md`, read before every mode. No PRODUCT.md and it's a new page or redesign: propose `init` first. Small jobs: just do it.
 
-**Audit (โหมดแก้):** ดูหน้าจริงก่อน รัน `node <โฟลเดอร์สกิล>/scripts/slop-scan.mjs <ไฟล์>` แล้วไล่ `references/tells.md` ทุกหมวด จดทุกจุดพร้อมตำแหน่ง ตัดสินอย่างซื่อตรง:
-- **Slop หนัก** (หลายจุดข้ามสี ฟอนต์ ไอคอน copy) → ขั้น 1–4 เต็ม
-- **Slop เบา** → ขัดเงา: แก้เฉพาะที่เจอ เก็บสี ฟอนต์ layout เดิม ไอเดียใหญ่ใส่รายงานเป็นข้อเสนอ
-- **ไม่มี slop** → บอกตรง ๆ เสนอปรับเล็ก 2–3 ข้อ ทำเมื่อผู้ใช้ตกลง **ห้ามเปลี่ยนหน้าดีเพียงเพื่อให้ต่าง**
+**Audit (Fix mode):** look at the real page first. Run `node <โฟลเดอร์สกิล>/scripts/slop-scan.mjs <ไฟล์>`, then go through every category of `references/tells.md`. Record every hit with location. Judge honestly:
+- **Heavy slop** (many hits across color, font, icons, copy) → full steps 1–4
+- **Light slop** → polish: fix only what was found; keep existing color, font, layout. Put big ideas in the report as proposals.
+- **No slop** → say so plainly, propose 2–3 small tweaks, do them when the user agrees. **Never change a good page just to make it different.**
 
-ได้แค่ลิงก์เว็บ: `node <โฟลเดอร์สกิล>/scripts/snapshot.mjs <url> unslop/original.html` แล้วทำบนสำเนา ได้แค่ภาพ: สร้าง HTML ไฟล์เดียวให้ใกล้ที่สุดก่อน
+Only a web link: `node <โฟลเดอร์สกิล>/scripts/snapshot.mjs <url> unslop/original.html`, then work on the copy. Only an image: first build the closest single-file HTML.
 
-## Workflow สร้าง
+## Build workflow
 
-อ่านตามลำดับนี้เท่านั้น ไฟล์อื่นเปิดเมื่องานต้องใช้
+Read only in this order. Open other files only when the job needs them.
 
-### 0. UX ก่อนหน้าตา
+### 0. UX before looks
 
-`references/ux-flow.md` หัวข้อ 1–2: งานหลักไม่เกิน 3 อย่าง flow ของงานอันดับ 1 (นับขั้น) และตารางสถานะ งานมีฟอร์มหรือข้อมูลไทยอ่านหัวข้อ 4 ด้วย งานเล็กทำแค่แถวสถานะที่เกี่ยว ขัดเงาข้ามได้
+`references/ux-flow.md` sections 1–2: at most 3 main tasks, flow of task #1 (count steps), and state table. Job with forms or Thai data: also read section 4. Small job: only the relevant state rows. Polish may skip.
 
-### 1. Direction: หาโลก แล้วให้เครื่องสุ่ม
+### 1. Direction: find the world, then let the machine randomize
 
-หน้าใหม่ทั้งหน้าหรือ redesign **เปิด `references/direction.md` แล้วทำทุกขั้น**: ถามให้ถูกเรื่อง → ร่องที่ห้ามเดิน → 7 โลกพร้อมคะแนนความโหล → สุ่มด้วยเครื่องจากตัวที่ ≤ 40 → เสนอ 3 ทาง → กลยุทธ์สีและฟอนต์ → direction contract 7 ช่อง (มีช่อง DOSE ว่าท่าเด่นอยู่ไหน) → ทดสอบการเดา ห้ามสุ่มในหัว ห้ามเลือกด้วยรสนิยม
+Whole new page or redesign: **open `references/direction.md` and do every step**: ask the right questions → banned ruts → 7 worlds with genericness scores → machine-randomize among those ≤ 40 → propose 3 directions → color and font strategy → 7-slot direction contract (with a DOSE slot saying where the standout move lives) → guess test. Never randomize in your head. Never pick by taste.
 
-ข้ามการสุ่มได้เมื่อผู้ใช้หรือ brief ปักทั้งโลกและจอแรกไว้ แบรนด์จริงเก็บไว้และสร้างโลกรอบมัน (gradient ม่วง glow ไม่นับเป็นแบรนด์ เว้นแต่ผู้ใช้บอกว่าใช่) section หรือ component ในหน้าที่มีโลกแล้วรับโลกเดิม หน้าใหม่ทั้งหน้าในโลกเดิมสุ่มโครงตาม `direction.md`
+Skip randomizing when the user or brief pins both the world and the first view. Keep a real brand and build the world around it (purple gradient and glow don't count as brand unless the user says so). A section or component on a page that already has a world inherits it. A whole new page in an existing world randomizes the structure per `direction.md`.
 
-### 2. Design plan (ต่อท้าย contract ไม่เกินครึ่งหน้า)
+### 2. Design plan (appended to the contract, max half a page)
 
-กลยุทธ์สี + 4–6 hex ตั้งชื่อตามโลก · ฟอนต์ 1–2 ตระกูลพร้อมบทบาทและผลสุ่ม · ASCII wireframe ของ FIRST VIEWPORT + จังหวะทั้งหน้า · signature move หนึ่งอย่างที่ตั้งชื่อจับต้องได้ แล้วตรวจแผนกับ brief ก่อนเขียนโค้ด: ทุกข้อใน brief อยู่ในแผน action หลักอยู่ในจอแรก ไม่ตรง 4 หน้าตาที่อิ่มตัว
+Color strategy + 4–6 hex named for the world · 1–2 font families with roles and random result · ASCII wireframe of the FIRST VIEWPORT + whole-page rhythm · one signature move with a concrete name. Then check the plan against the brief before coding: every brief item is in the plan, primary action is in the first view, doesn't match the 4 saturated looks.
 
-อยากเห็นหลายแบบ: `references/variants.md` มีเว็บหรือภาพต้นแบบ: `tools/extract-taste/GUIDE.md`
+Want multiple variants: `references/variants.md`. Have a reference site or image: `tools/extract-taste/GUIDE.md`.
 
-**หยุดรอผู้ใช้** หลังแสดง 3 ทาง + contract + plan สำหรับงานใหญ่ ข้ามได้เมื่อผู้ใช้บอกให้ทำเลยหรืองานเล็ก: สร้างตัวที่สุ่มได้แล้วบอกอีก 2 ทางในรายงาน
+**Stop and wait for the user** after showing 3 directions + contract + plan for big jobs. Skip when the user says just do it or the job is small: build the randomized pick and mention the other 2 in the report.
 
-### 3. ลงมือ
+### 3. Build
 
-อ่าน `references/craft-floor.md` **ก่อนแก้ UI ทุกครั้ง แม้ปรับเล็ก** แล้วทำตาม `references/build.md` (9 pass พร้อมค่าตัวเลข ตามโหมด) มีภาษาไทยอ่าน `references/thai-typography.md` ต้องใช้ภาพอ่าน `references/visuals.md`
+Read `references/craft-floor.md` **before every UI edit, even small ones**, then follow `references/build.md` (9 passes with numeric values, per mode). Thai present: read `references/thai-typography.md`. Need images: read `references/visuals.md`.
 
-### 4. สถานะ ตรวจ และตัดสิน
+### 4. States, checks and verdict
 
-ตรวจจริงทุกสถานะที่งานแตะ (empty loading error ข้อมูลยาว มือถือ คีย์บอร์ด) screenshot เฉพาะสถานะหลักและมือถือ ที่เหลือ assert ผ่าน Playwright หรือ DOM อ่านโค้ดแล้วบอกว่าน่าจะได้ไม่นับ
+Actually check every state the job touches (empty, loading, error, long data, mobile, keyboard). Screenshot only main states and mobile; assert the rest via Playwright or DOM. Reading code and saying it should work doesn't count.
 
-แล้วทำ `references/finish-review.md`: slop-scan (แก้ข้อ "ห้าม" ทุกข้อ) → ตรวจจอแรกด้วยมือ → หน้าใหม่หรือ redesign ส่งให้ subagent ที่ไม่เห็นประวัติตัดสิน ship / fix / rebuild / recapture เพราะคนทำมองไม่เห็นค่าเฉลี่ยในงานตัวเอง วนตรวจ-แก้ไม่เกิน 2 รอบ เก็บรุ่นที่ดีที่สุด
+Then do `references/finish-review.md`: slop-scan (fix every "ห้าม" item) → check first view by hand → new page or redesign: send to a subagent that hasn't seen the history to judge ship / fix / rebuild / recapture, because the maker can't see the average in their own work. Max 2 check-fix loops. Keep the best version.
 
-## ตรวจก่อนส่ง
+## Pre-ship check
 
-ตอบ "ใช่" ข้อไหน กลับไปแก้:
+Any "yes" → go back and fix:
 
-1. สลับชื่อโปรดักต์แล้วใช้กับธุรกิจอื่นได้ หรือเดาหน้าตาได้จากหมวด + "ไม่ให้ดูเป็น AI"
-2. หน้าใหม่ไม่มีผลสุ่มใน FORM ของ contract (และไม่ได้ถูกปักไว้)
-3. ความกล้าไม่ตรงโหมด: Operate/Read แต่งจนแปลก หรือ Persuade/Experience เรียบจนเป็นเทมเพลต หรือโลกเหลือแค่ accent บนเทมเพลตกลาง
-4. action หลักไม่อยู่ในจอแรก มี `href="#"` หรือปุ่มที่กดแล้วไม่เกิดอะไร
-5. ยังไม่ได้ดู empty / error / มือถือ หรือยังไม่ได้เดิน flow งานอันดับ 1 จนสำเร็จบนหน้าจริง
-6. slop-scan ยังมีข้อ "ห้าม" หรือข้อ "เตือน" ที่ไม่มีเหตุผลจาก brief
-7. หน้าใหม่หรือ redesign ยังไม่ผ่านผู้ตรวจแยก (หรือไม่ได้บอกผู้ใช้ว่าตรวจในบริบทเดียวกัน)
-8. มีภาพที่ผู้ใช้อนุมัติแล้วแต่ยังไม่ได้ screenshot เทียบทีละส่วน (โมเดลเชื่อเสมอว่าวาดตามภาพได้ตรงแล้ว ทั้งที่ไม่ตรง)
-9. ลบคำและของประกอบของโลกออกในใจแล้ว จอแรกไม่บอกว่าขายอะไรและทำไมน่าอยากได้, มีของจริง (อาหาร คน สถานที่ ยานพาหนะ) วาดด้วยรูปทรงพื้นฐานใหญ่กว่าไอคอน, หรือมีป้าย "รอข้อมูล" ช่องเทา คำอธิบายสมมติฐานของคุณโผล่บนหน้า
+1. Swap product name and it works for another business, or look is guessable from category + "don't look AI"
+2. New page has no random result in the contract's FORM (and wasn't pinned)
+3. Boldness doesn't match mode: Operate/Read decorated into weirdness, or Persuade/Experience plain enough to be a template, or the world is reduced to an accent on a neutral template
+4. Primary action not in first view; any `href="#"` or button that does nothing when clicked
+5. Haven't viewed empty / error / mobile, or haven't walked task #1's flow to success on the real page
+6. slop-scan still has a "ห้าม" item or a "เตือน" item with no reason from the brief
+7. New page or redesign hasn't passed the separate reviewer (or didn't tell the user it was reviewed in the same context)
+8. A user-approved image exists but hasn't been screenshot-compared section by section (the model always believes it matched the image, when it didn't)
+9. Mentally remove the world's words and props and the first view doesn't say what's sold and why it's desirable; real things (food, people, places, vehicles) drawn with basic shapes larger than icons; or "รอข้อมูล" labels, gray boxes, or explanations of your assumptions appear on the page
 
-## รายงานและการคุย
+## Reporting and talking
 
-- คุยภาษาไทย เหตุผลเลือกสีหรือฟอนต์บรรทัดเดียวต่อข้อ เสนอ plan สั้นก่อนลงมืองานใหญ่
-- รายงาน: contract พร้อมผลสุ่มและอีก 2 ทางที่ไม่ได้เลือก, ไม่กี่บรรทัดว่าเปลี่ยนอะไร, ผล slop-scan และคำตัดสินของผู้ตรวจ, คำอ้างที่ต้องให้ผู้ใช้ยืนยัน, บอกตรง ๆ ถ้ายังไม่ได้ดูหน้าจริง
-- generate ภาพมีค่าใช้จ่าย: แสดง prompt โมเดล ขนาด แล้วถามก่อนรัน
+- Talk to the user in Thai. One line of reasoning per color or font choice. Propose a short plan before starting big jobs.
+- Report: contract with random result and the 2 unchosen directions; a few lines on what changed; slop-scan result and reviewer verdict; claims the user must confirm; say plainly if you haven't viewed the real page.
+- Image generation costs money: show prompt, model, size, then ask before running.
 
-## ไฟล์ประกอบ
+## Supporting files
 
-`direction.md` เลือกทิศทาง (ขั้น 1) · `modes.md` 4 โหมด · `ux-flow.md` flow สถานะ ฟอร์มไทย microcopy (ขั้น 0) · `craft-floor.md` พื้นขั้นต่ำ (ก่อนแก้ทุกครั้ง) · `build.md` 9 pass + ค่าตัวเลข (ขั้น 3) · `thai-typography.md` ภาษาไทย · `finish-review.md` ตรวจปิดงาน (ขั้น 4) · `visuals.md` `effects.md` `refs.md` ภาพและเทคนิค · `variants.md` หลายแบบ · `native.md` แอป native · `critique.md` `commands.md` `tells.md` โหมดตรวจ คำสั่งย่อย audit · `tools.md` เครื่องมือเสริมและสคริปต์ · `research.md` แหล่งงานวิจัย (ไม่ต้องอ่านตอนทำงาน)
+`direction.md` pick direction (step 1) · `modes.md` 4 modes · `ux-flow.md` flow, states, Thai forms, microcopy (step 0) · `craft-floor.md` minimum floor (before every edit) · `build.md` 9 passes + numeric values (step 3) · `thai-typography.md` Thai · `finish-review.md` closing review (step 4) · `visuals.md` `effects.md` `refs.md` images and techniques · `variants.md` multiple variants · `native.md` native apps · `critique.md` `commands.md` `tells.md` review modes, subcommands, audit · `tools.md` extra tools and scripts · `research.md` research sources (don't read while working)
 
 ---
 
-ส่วนที่มาจาก unslop สร้างโดย Damir Sokolovsky ([@heydamir](https://x.com/heydamir)) ผู้เริ่มซีรีส์ Unslopping บน X ใช้สัญญาอนุญาต CC BY 4.0 ต้องคงเครดิตนี้ไว้ในทุกสำเนาหรือการดัดแปลง เครื่องมือใน `tools/` มาจาก ui-skills ของ Julien Thibeaut (ibelick) สัญญาอนุญาต MIT ส่วนที่ดัดแปลงจาก Impeccable ของ Paul Bakaus ([pbakaus/impeccable](https://github.com/pbakaus/impeccable)) ใช้สัญญาอนุญาต Apache 2.0 รายการไฟล์และสิ่งที่เปลี่ยนอยู่ใน `licenses/NOTICE-impeccable.md`
+Parts from unslop created by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), who started the Unslopping series on X, licensed CC BY 4.0; this credit must be kept in every copy or adaptation. Tools in `tools/` come from Julien Thibeaut's (ibelick) ui-skills, MIT license. Parts adapted from Paul Bakaus's Impeccable ([pbakaus/impeccable](https://github.com/pbakaus/impeccable)) are Apache 2.0 licensed. File list and changes are in `licenses/NOTICE-impeccable.md`.

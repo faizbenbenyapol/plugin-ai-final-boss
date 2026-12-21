@@ -1,61 +1,61 @@
-# ตรวจปิดงาน: ให้ตาคู่ใหม่ตัดสิน
+# Finish review: let fresh eyes judge
 
-ดัดแปลงจากขั้น finish review ของ Impeccable 4.13 (Paul Bakaus, Apache-2.0) ดู `licenses/NOTICE-impeccable.md`
+Adapted from the finish review step of Impeccable 4.13 (Paul Bakaus, Apache-2.0). See `licenses/NOTICE-impeccable.md`
 
-คนที่เพิ่งสร้างงานเสร็จมองไม่เห็นค่าเฉลี่ยในงานตัวเอง เพราะบริบทเต็มไปด้วยเหตุผลที่ตัวเองเขียน งานจึง "ดูโอเค" ในสายตาคนทำเสมอ ขั้นนี้ให้คนที่ไม่เห็นกระบวนการเป็นคนตัดสิน
+Whoever just built the work can't see the average in it, because their context is full of their own reasons. The work always "looks OK" to its maker. This step lets someone who didn't see the process judge.
 
-ใช้ทุกครั้งที่สร้างหน้าใหม่หรือ redesign (โหมดสร้าง และโหมดแก้แบบ slop หนัก) งานปรับเล็กและคำสั่งย่อยข้ามได้ แต่ยังต้องรัน slop-scan
+Use every time you build a new page or redesign (build mode, and edit mode with heavy slop). Small tweaks and subcommands may skip it but must still run slop-scan.
 
-## 1. สแกนเชิงกลไก (ทุกงาน)
+## 1. Mechanical scan (every job)
 
 ```bash
 node <โฟลเดอร์สกิล>/scripts/slop-scan.mjs <ไฟล์หรือโฟลเดอร์ที่แก้>
 ```
 
-สคริปต์ไม่มี dependency อ่านไฟล์ html css jsx tsx vue svelte astro แล้วรายงานลายเซ็นที่จับได้ด้วยโค้ด (gradient text, glow, eyebrow, แถบสีข้างเดียว, เงาแข็ง, อีโมจิ, ฟอนต์ติดปาก, ชุดสีที่อิ่มตัว ฯลฯ) ระดับ `ห้าม` ต้องแก้ทุกข้อ ระดับ `เตือน` แก้ หรือเขียนเหตุผลจาก brief/direction ว่าทำไมคงไว้ `--json` ได้ผลเป็น JSON
+The script has no dependencies. It reads html css jsx tsx vue svelte astro files and reports code-detectable signatures (gradient text, glow, eyebrow, one-side color stripe, hard shadow, emoji, stock fonts, saturated palettes, etc.). Level `ห้าม`: fix every item. Level `เตือน`: fix, or write a reason from the brief/direction for keeping it. `--json` gives JSON output.
 
-แก้ทุกข้อในรอบเดียว แล้วรันซ้ำครั้งเดียว ห้ามวนรอบทีละข้อ
+Fix everything in one pass, then rerun once. Never loop item by item.
 
-## 2. เก็บหลักฐาน
+## 2. Collect evidence
 
-screenshot จอแรกที่ desktop (1440×900) และมือถือ (390×844) ถ้ามีหน้าที่โต้ตอบ เก็บสถานะ empty / error / ข้อมูลยาวด้วย รอ animation จบก่อนถ่าย เปิดดูทุกภาพหนึ่งครั้งว่าไม่ว่าง ไม่ครึ่ง ๆ กลาง ๆ
+Screenshot the first viewport at desktop (1440×900) and mobile (390×844). For interactive pages, also capture empty / error / long-data states. Wait for animations to finish before capturing. Open every image once to confirm it isn't blank or half-rendered.
 
-**ตรวจจอแรกด้วยมือ** (แทน CLI ของ impeccable): ที่ 1440×900 และ 390×844 action หลักมองเห็นโดยไม่ต้องเลื่อน ไม่มีช่องว่างตาย ไม่มี `href="#"` หรือปุ่มที่กดแล้วไม่เกิดอะไร ไม่มี label "ตัวอย่าง" หรือ placeholder หลงเหลือที่ไม่ได้ตั้งใจ header ติดบนไม่บัง focus
+**Check the first viewport by hand** (instead of impeccable's CLI): at 1440×900 and 390×844 the main action is visible without scrolling, no dead space, no `href="#"` or buttons that do nothing, no leftover unintended "ตัวอย่าง" label or placeholder, sticky header doesn't cover focus.
 
-ถ่ายภาพไม่ได้ (ไม่มีเบราว์เซอร์): บอกตรง ๆ แล้วส่งโค้ดพร้อมผล slop-scan ให้ผู้ตรวจแทน ผู้ตรวจต้องรู้ว่าไม่มีภาพ
+Can't capture (no browser): say so plainly and give the reviewer the code plus slop-scan output instead. The reviewer must know there are no images.
 
-## 3. ส่งให้ผู้ตรวจแยก
+## 3. Send to a separate reviewer
 
-มีเครื่องมือ subagent: เริ่ม subagent ใหม่ **ที่ไม่เห็นประวัติแชท** ส่งให้แค่นี้:
+With a subagent tool: start a new subagent **that can't see the chat history**. Send only:
 
-- คำขอของผู้ใช้ และคำตอบที่ผู้ใช้ยืนยันแล้ว
-- direction contract (7 ช่อง)
-- path ของไฟล์ที่สร้าง และ screenshot
-- ผล slop-scan รอบล่าสุด
-- path ของ `references/craft-floor.md` และ `references/direction.md` ขั้น 7
+- the user's request and the answers the user confirmed
+- the direction contract (7 fields)
+- paths of the built files, and screenshots
+- latest slop-scan output
+- paths of `references/craft-floor.md` and `references/direction.md` step 7
 
-สั่งผู้ตรวจว่า:
+Instruct the reviewer:
 
-> คุณเป็น design director ที่ไม่ได้ทำงานนี้ หน้าที่คือหาว่างานนี้ตกลงไปในค่าเฉลี่ยตรงไหน ไม่ใช่ชม
-> 1. ทดสอบการเดา: ถ้าบอกแค่หมวดโปรดักต์ คุณเดาหน้าตานี้ได้ไหม ถ้าบอกหมวด + "ไม่ให้ดูเป็น AI" เดาได้ไหม
-> 2. ลบชื่อและโลโก้ออกในใจ งานนี้ยังเป็นของโปรดักต์นี้ไหม หรือวางบนธุรกิจอื่นได้
-> 3. เทียบกับ contract ทีละช่อง: OWN-WORLD จำได้แม้ไม่มีเนื้อหาไหม FIRST VIEWPORT ตรงตามที่เขียนไหม ทุก action ใน STORY ทำได้จริงไหม ท่าเด่นอยู่แค่ที่ DOSE บอก หรือสีอิ่มและลวดลายลามไปทุก section
-> 4. Persuade/Experience: ลบคำและของประกอบของโลกออกในใจ จอแรกยังบอกว่าขายอะไรและทำไมน่าอยากได้ไหม มองแบบตาพร่ามีจุดโฟกัสเดียวไหม control ถูกแปลงร่างเป็นของประกอบไหม มีของจริงที่วาดด้วยรูปทรงพื้นฐาน ป้ายรอข้อมูล หรือช่องเทาไหม section เปิดแบบเดียวกันซ้ำ เส้นกรอบหนาเท่ากันทุกชิ้นไหม และโลกครองพื้นผิวหลักหรือเหลือแค่ accent บนเทมเพลต / Operate: ปิดชื่อแล้วยังอ่านเป็นโปรดักต์ในหมวดนี้ไหม ทำงานหลักได้จริงไหม โลกให้แค่ตัวอักษร palette ความหนาแน่น และ signature move หนึ่งอย่าง หรือแต่งเป็นชุดเครื่องมือ มีข้อมูลจริงพร้อมหน่วยและสถานะที่น่าดูหนึ่งอย่างไหม ทุกโหมด: ข้อมูลตัวอย่างหลุดเข้าคำบรรยายหรือขั้นจ่ายเงินไหม ฟอร์มเต็มถามซ้ำค่าที่เลือกแล้วไหม มีข้อความถึงนักพัฒนาหรือลิงก์ทดสอบเหลือบนหน้าไหม
-> 5. ไล่ craft-floor หัวข้อ "ตรวจ" และ "ปฏิเสธ" (อ่านจากไฟล์ ไม่ต้องจำ)
-> 6. หน้า Persuade / Experience: เขียนคำวิจารณ์แบบกรรมการประกวด 2 ประโยค: จุดแข็งที่สุด และ **จุดอ่อนที่สุด** ของหน้า ถ้าจุดอ่อนที่สุดเป็นข้อใดต่อไปนี้ ห้ามตัดสิน `ship`: section หลังจอแรกกลับเป็นบล็อกหัวข้อ + ลิสต์ + ฟอร์มธรรมดา / จอแรกเป็นแค่ชื่อบนพื้นสีหรือแถบลาย หรือเป็นตารางข้อมูลในกรอบ / โลกไม่บอกอะไรเกี่ยวกับของที่ขายหรือตัวงาน (ป้ายทางหลวงให้งานดนตรี) / ตัวเลือกเดียวกันโผล่สองครั้งในจอแรก / ตัวประดิษฐ์หรือสีอิ่มจัดทั้งจอจนอ่านเป็นของเชยสำหรับกลุ่มคนใน brief / ของตกแต่งตามตัว (หมุด เชือก ตาไก่ ม่านระย้า) แทนความคิด ข้อเหล่านี้คือสิ่งที่กรรมการคนจริงหักคะแนนบ่อยที่สุดในการทดสอบของเรา
-> ตอบด้วยคำตัดสินคำเดียว: `ship` / `fix` / `rebuild` / `recapture` แล้วตามด้วยข้อที่ต้องแก้ไม่เกิน 10 ข้อ แต่ละข้อมีตำแหน่ง (ไฟล์, selector) และสิ่งที่ควรเป็น
+> You are a design director who didn't make this. Your job is to find where it fell into the average, not to praise.
+> 1. Guess test: given only the product category, could you guess this look? Given category + "don't look AI-made"?
+> 2. Mentally remove the name and logo. Does it still belong to this product, or could it sit on another business?
+> 3. Check against the contract field by field: is OWN-WORLD recognizable even without content? Does FIRST VIEWPORT match what's written? Does every action in STORY actually work? Is the signature move only where DOSE says, or do saturated color and patterns spread to every section?
+> 4. Persuade/Experience: mentally remove the world's words and props. Does the first viewport still say what's sold and why it's desirable? Blurred-eye view: is there one focal point? Are controls disguised as props? Are real objects drawn with basic shapes, waiting-for-data labels, or gray boxes? Do sections open the same way repeatedly, with equal-weight borders on everything? Does the world own the main surfaces or is it just an accent on a template? / Operate: with the name hidden, does it still read as a product in this category? Does the main task really work? Does the world supply only type, palette, density and one signature move, or is it dressed as a tool kit? Is there real data with units and one state worth looking at? All modes: does sample data leak into descriptions or the payment step? Does the full form re-ask values already chosen? Are developer notes or test links left on the page?
+> 5. Walk craft-floor's "Check" and "Reject" sections (read from the file, don't recall).
+> 6. Persuade / Experience pages: write a 2-sentence competition-judge critique: the page's strongest point and **weakest point**. If the weakest point is any of these, do not rule `ship`: sections after the first viewport revert to plain heading + list + form blocks / first viewport is just a name on a color field or striped band, or a boxed data table / the world says nothing about what's sold or the work itself (highway signs for a music event) / the same choice appears twice in the first viewport / full-screen novelty type or saturated color reads as dated to the brief's audience / literal decor (pins, string, grommets, tassel curtains) instead of an idea. These are what real human judges docked most often in our tests.
+> Answer with one verdict word: `ship` / `fix` / `rebuild` / `recapture`, then up to 10 fixes, each with a location (file, selector) and what it should be.
 
-ไม่มีเครื่องมือ subagent: ทำข้อ 1–6 เองหลังจบการสร้าง โดยอ่านแค่ contract, ไฟล์ และภาพ เหมือนเพิ่งเห็นครั้งแรก แล้วบอกผู้ใช้บรรทัดเดียวว่าตรวจในบริบทเดียวกัน
+No subagent tool: do steps 1–6 yourself after building, reading only the contract, files and images as if seeing them for the first time. Then tell the user in one line that you reviewed in the same context.
 
-## 4. ทำตามคำตัดสิน
+## 4. Act on the verdict
 
-- **ship** — รายงานผลแล้วไปขั้นบันทึก (DESIGN.md)
-รอบตรวจ-แก้ทั้งหมดไม่เกิน 2 รอบ และ **เก็บรุ่นที่ดีที่สุด ไม่ใช่รุ่นล่าสุด** (งานวิจัย ReLook พบว่าการแก้วนซ้ำทำให้แย่ลงได้) ถ้ารอบแก้ไม่ดีขึ้น หยุดและใช้รุ่นก่อน
+- **ship** — report results, then go to the record step (DESIGN.md)
+Total review-fix rounds max 2, and **keep the best version, not the latest** (ReLook research found iterative fixing can make things worse). If a fix round doesn't improve, stop and use the previous version.
 
-- **fix** — แก้ตามข้อที่ผู้ตรวจให้เท่านั้น ในรอบเดียว ถ่ายภาพชุดเดิมใหม่ ส่งให้ผู้ตรวจคนเดิมดูรอบสุดท้าย ห้ามหาจุดใหม่เองเพิ่ม
-- **rebuild** — งานหลุดจาก direction ทั้งก้อน สร้างส่วนที่ระบุใหม่จาก contract แล้วส่งตรวจเต็มรอบใหม่ บอกผู้ใช้ ถ้าเป็น rebuild ครั้งที่สองให้ถามผู้ใช้ก่อน
-- **recapture** — หลักฐานใช้ไม่ได้ (ภาพว่าง โหลดไม่ครบ) ถ่ายใหม่แล้วตรวจเต็มรอบใหม่
+- **fix** — fix only the reviewer's items, in one pass. Recapture the same set of shots and send to the same reviewer for a final look. Don't hunt for new issues yourself.
+- **rebuild** — the work left the direction wholesale. Rebuild the named parts from the contract, then send for a full new review. Tell the user. On a second rebuild, ask the user first.
+- **recapture** — evidence unusable (blank images, incomplete load). Recapture, then do a full new review.
 
-## 5. บันทึก
+## 5. Record
 
-หน้าใหม่หรือโลกใหม่: เขียน/อัปเดต DESIGN.md จากสิ่งที่สร้างจริง (ใช้ `tools/create-design-md/GUIDE.md`) ไม่ใช่จากแผน งานต่อเติมในโลกเดิมไม่ต้องเขียน DESIGN.md ใหม่
+New page or new world: write/update DESIGN.md from what was actually built (use `tools/create-design-md/GUIDE.md`), not from the plan. Extensions within an existing world don't need a new DESIGN.md.

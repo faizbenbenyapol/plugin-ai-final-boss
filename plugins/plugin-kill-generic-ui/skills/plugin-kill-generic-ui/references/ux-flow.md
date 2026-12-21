@@ -1,68 +1,68 @@
-# UX ก่อนหน้าตา: flow, สถานะ และคำบนหน้าจอ
+# UX before looks: flow, states and on-screen copy
 
-หน้าที่สวยแต่ใช้ยากคือหน้าที่ล้มเหลว นักออกแบบตัวจริงเริ่มจาก "ผู้ใช้จะทำงานอะไรให้สำเร็จ" ก่อนเลือกสี ทำขั้นนี้เป็นข้อความหรือ ASCII ล้วน ไม่ต้องเขียนโค้ด (ถูกกว่าแก้หน้าจอที่สร้างไปแล้วมาก) แล้วเก็บผลไว้ในหัวข้อ 8 ของไฟล์รีไควร์เมนต์
+A beautiful page that's hard to use has failed. Real designers start from "what task will the user complete" before picking colors. Do this step in plain text or ASCII, no code (far cheaper than fixing built screens), then store the result in section 8 of the requirements file.
 
-## 1. งานหลักและ flow
+## 1. Main tasks and flow
 
-1. **งานหลักไม่เกิน 3 อย่าง** ที่ผู้ใช้มาหน้าจอนี้เพื่อทำ เรียงตามความถี่ งานอันดับ 1 ต้องทำได้เร็วที่สุด
-2. **เขียน flow ของงานอันดับ 1** จากจุดเข้า (ลิงก์ แจ้งเตือน หน้าแรก) จนสำเร็จ ทีละขั้น: ผู้ใช้เห็นอะไร → ทำอะไร → ระบบตอบอะไร นับจำนวนขั้นและจำนวนครั้งที่ต้องพิมพ์ แล้วถามว่าขั้นไหนตัดหรือรวมได้
-3. **หาทางแยก** ที่ flow พัง: ยังไม่ล็อกอิน ไม่มีสิทธิ์ ข้อมูลไม่ครบ ยกเลิกกลางทาง เน็ตหลุด กดย้อน
-4. **หนึ่งหน้าจอ หนึ่งการกระทำหลัก** ปุ่มหลักมีปุ่มเดียว ที่เหลือเป็นรอง ถ้าเลือกไม่ได้ แปลว่าหน้าจอทำหลายงานเกินไป
+1. **Max 3 main tasks** users come to this screen for, ordered by frequency. Task #1 must be the fastest.
+2. **Write the flow of task #1** from entry point (link, notification, home) to success, step by step: what the user sees → does → how the system responds. Count steps and typing instances, then ask which steps can be cut or merged.
+3. **Find branches** where the flow breaks: not logged in, no permission, incomplete data, cancel midway, network drop, back button.
+4. **One screen, one primary action.** One primary button; the rest secondary. If you can't choose, the screen does too many tasks.
 
 ```
-ตัวอย่าง flow: จองคิวตัดผม (มือถือ)
-[ลิงก์ LINE] → เลือกสาขา (จำสาขาล่าสุด) → เลือกช่าง/ใครก็ได้ → เลือกเวลาว่าง
-→ กรอกชื่อ+เบอร์ (จำจากครั้งก่อน) → ยืนยัน → หน้าสำเร็จ + เพิ่มลงปฏิทิน
-ขั้น: 5 · พิมพ์: 0 ครั้งถ้าเคยจอง · ทางแยก: เวลาถูกจองไปก่อนกดยืนยัน → เสนอเวลาใกล้สุด
+Example flow: book a haircut (mobile)
+[LINE link] → choose branch (remember last branch) → choose barber/anyone → choose free time
+→ enter name+phone (remembered from last time) → confirm → success page + add to calendar
+Steps: 5 · Typing: 0 if booked before · Branch: slot taken before confirm → offer nearest time
 ```
 
-## 2. ตารางสถานะ (state matrix)
+## 2. State matrix
 
-ทุกหน้าจอหรือ component ที่โหลดข้อมูล ให้ระบุว่าแต่ละสถานะแสดงอะไร ช่องที่ตอบไม่ได้คือคำถามสำหรับผู้ใช้ ไม่ใช่สิ่งที่เดาเอง
+For every screen or component that loads data, specify what each state shows. Cells you can't answer are questions for the user, not guesses.
 
-| หน้าจอ | ปกติ | ว่าง (ครั้งแรก / ค้นไม่เจอ) | กำลังโหลด | error | บางส่วน | ไม่มีสิทธิ์ | ข้อมูลยาว/มาก |
+| Screen | Normal | Empty (first time / no results) | Loading | error | Partial | No permission | Long/many data |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 
-"ว่างครั้งแรก" กับ "ค้นไม่เจอ" ต่างกัน ครั้งแรกชวนเริ่มใช้ ค้นไม่เจอบอกวิธีปรับคำค้น
+"Empty first time" and "no results" differ: first time invites getting started; no results explains how to adjust the search.
 
-## 3. เช็กลิสต์การใช้งาน (ย่อจาก heuristics ของ Nielsen)
+## 3. Usability checklist (condensed from Nielsen's heuristics)
 
-ใช้ตรวจทั้งตอนวางแผนและตอนดูหน้าจอจริง รายงานเฉพาะข้อที่ไม่ผ่าน พร้อมจุดที่เห็น
+Use both when planning and when viewing the real screen. Report only failing items, with where you saw them.
 
-1. **เห็นสถานะระบบ** กดแล้วรู้ทันทีว่ารับคำสั่งแล้ว งานที่นานเกิน 1 วินาทีมีสิ่งบอกความคืบหน้า
-2. **ภาษาของผู้ใช้** เรียกสิ่งต่าง ๆ ด้วยคำที่ผู้ใช้ใช้ ไม่ใช่คำของระบบ ("การแจ้งเตือน" ไม่ใช่ "webhook")
-3. **ย้อนและยกเลิกได้** การกระทำที่ทำลายข้อมูล ทำ "เลิกทำ" ได้ดีกว่ากล่องยืนยัน ถ้าต้องยืนยัน ให้ระบุชื่อสิ่งที่จะลบ
-4. **สม่ำเสมอ** สิ่งเดียวกันชื่อเดียวกัน หน้าตาเดียวกัน อยู่ที่เดียวกันทุกหน้า
-5. **กันผิดก่อนแก้ผิด** ปิดตัวเลือกที่ใช้ไม่ได้พร้อมบอกเหตุผล ใช้ input ที่ถูกชนิด
-6. **เห็นดีกว่าจำ** ไม่บังคับให้ผู้ใช้จำค่าจากหน้าก่อน แสดงตัวเลือกให้เห็น
-7. **เร็วสำหรับคนใช้บ่อย** จำค่าล่าสุด ค่าเริ่มต้นที่ฉลาด ทางลัดคีย์บอร์ดในงานจอใหญ่
-8. **เรียบ** ทุกองค์ประกอบต้องช่วยงานหลัก ไม่งั้นตัด
-9. **error ช่วยแก้** บอกว่าเกิดอะไร ที่ช่องไหน และแก้ยังไง เก็บค่าที่ผู้ใช้กรอกไว้
-10. **ช่วยเหลือตรงจุด** คำอธิบายสั้นข้างช่องที่งง ดีกว่าหน้าคู่มือแยก
+1. **System status visible.** A press is acknowledged immediately. Work over 1 second shows progress.
+2. **User's language.** Name things with the user's words, not system terms ("การแจ้งเตือน" not "webhook").
+3. **Undo and cancel.** For destructive actions, "เลิกทำ" beats a confirm dialog. If confirming, name the item to be deleted.
+4. **Consistent.** Same thing, same name, same look, same place on every page.
+5. **Prevent errors before fixing them.** Disable unusable options with a reason. Use the right input type.
+6. **Recognition over recall.** Don't force users to remember values from a previous page; show options.
+7. **Fast for frequent users.** Remember last values, smart defaults, keyboard shortcuts on large-screen work.
+8. **Minimal.** Every element must serve the main task, or cut it.
+9. **Errors help fix.** Say what happened, which field, and how to fix. Keep what the user entered.
+10. **Help in place.** A short hint next to a confusing field beats a separate manual page.
 
-## 4. ฟอร์ม และรูปแบบข้อมูลไทย
+## 4. Forms and Thai data formats
 
-- label อยู่เหนือช่อง ไม่ใช้ placeholder แทน label ช่องไม่บังคับเขียนว่า "(ไม่บังคับ)" แทนการติดดอกจันทุกช่อง
-- ตรวจค่าตอนออกจากช่อง ไม่ใช่ทุกตัวอักษร แสดง error ใต้ช่องนั้น ห้ามล้างค่าที่กรอกเมื่อส่งไม่ผ่าน
-- ใช้ `inputmode`/`type` ให้ตรง: เบอร์โทร `tel`, ตัวเลข `numeric`, อีเมล `email` มือถือจะขึ้นแป้นที่ถูก
-- **เบอร์มือถือไทย** 10 หลัก รับทั้งแบบมีขีดและไม่มี เก็บแบบไม่มีขีด แสดง `081-234-5678`
-- **เลขบัตรประชาชน** 13 หลัก ตรวจ checksum แสดง `1-2345-67890-12-3`
-- **ที่อยู่** เรียงแบบไทย: บ้านเลขที่ ถนน ตำบล/แขวง อำเภอ/เขต จังหวัด รหัสไปรษณีย์ กรอกรหัสไปรษณีย์แล้วเสนอตำบล/อำเภอให้เลือก ประหยัดการพิมพ์มาก
-- **วันที่** ตกลงในรีไควร์เมนต์ว่าแสดง พ.ศ. หรือ ค.ศ. เก็บในระบบเป็น ค.ศ./ISO เสมอ เขตเวลา Asia/Bangkok
-- **เงินบาท** `฿1,250.00` หรือ `1,250 บาท` เลือกแบบเดียวทั้งแอป ตัวเลขในตารางชิดขวาและใช้ตัวเลขความกว้างเท่ากัน (`font-variant-numeric: tabular-nums`)
-- **ชื่อ** ถ้าต้องมีคำนำหน้า ให้เป็นตัวเลือก ไม่บังคับ ช่องชื่อยาวพอสำหรับชื่อไทยที่ยาว
+- Label above the field; never placeholder as label. Mark optional fields "(ไม่บังคับ)" instead of asterisks on every field.
+- Validate on field exit, not every keystroke. Show the error under that field. Never clear entered values on failed submit.
+- Set `inputmode`/`type` correctly: phone `tel`, numbers `numeric`, email `email`, so mobile shows the right keypad.
+- **Thai mobile numbers** 10 digits. Accept with or without dashes, store without, display `081-234-5678`
+- **National ID number** 13 digits, validate checksum, display `1-2345-67890-12-3`
+- **Address** in Thai order: บ้านเลขที่ ถนน ตำบล/แขวง อำเภอ/เขต จังหวัด รหัสไปรษณีย์. After postcode entry, offer ตำบล/อำเภอ to pick; saves much typing.
+- **Dates** agree in requirements whether to display พ.ศ. or ค.ศ. Always store as ค.ศ./ISO. Time zone Asia/Bangkok.
+- **Baht** `฿1,250.00` or `1,250 บาท`; pick one format for the whole app. Table numbers right-aligned with equal-width digits (`font-variant-numeric: tabular-nums`)
+- **Names** if a title prefix is needed, make it a choice, not required. Name fields long enough for long Thai names.
 
-## 5. คำบนหน้าจอ (microcopy)
+## 5. On-screen copy (microcopy)
 
-- คำมีไว้ทำให้ใช้ง่ายขึ้น ไม่ใช่ตกแต่ง แต่ละข้อความทำหน้าที่เดียว
-- **ปุ่มบอกสิ่งที่จะเกิด** "บันทึกการแก้ไข" ไม่ใช่ "ตกลง" หรือ "Submit" "ส่งใบเสนอราคา" ไม่ใช่ "ดำเนินการต่อ"
-- **ชื่อการกระทำเดียวกันตลอด flow** ปุ่ม "เผยแพร่" → แจ้งเตือน "เผยแพร่แล้ว" → ตัวกรอง "ที่เผยแพร่"
-- **error** ไม่ขอโทษ ไม่กำกวม: "เบอร์โทรต้องมี 10 หลัก" ไม่ใช่ "ขออภัย เกิดข้อผิดพลาด"
-- **empty state** คือคำชวนให้ทำ พร้อมปุ่มทำได้เลย ไม่ใช่การบรรยายความว่างเปล่า
-- น้ำเสียงสุภาพเป็นกลาง ไม่ใส่ "ค่ะ/ครับ" ในข้อความระบบ เว้นแต่แบรนด์ต้องการ ไม่ใช้คำอังกฤษปนเมื่อมีคำไทยที่คนใช้จริง
+- Words make use easier, not decoration. Each message does one job.
+- **Buttons say what will happen.** "บันทึกการแก้ไข" not "ตกลง" or "Submit"; "ส่งใบเสนอราคา" not "ดำเนินการต่อ"
+- **Same action name through the flow.** Button "เผยแพร่" → notice "เผยแพร่แล้ว" → filter "ที่เผยแพร่"
+- **error** no apologies, no vagueness: "เบอร์โทรต้องมี 10 หลัก" not "ขออภัย เกิดข้อผิดพลาด"
+- **empty state** is an invitation to act with a button to do it now, not a description of emptiness.
+- Polite neutral tone. No "ค่ะ/ครับ" in system messages unless the brand wants it. Don't mix in English when a Thai word people actually use exists.
 
-## 6. ตรวจบนหน้าจอจริง
+## 6. Check on the real screen
 
-- เดิน flow งานอันดับ 1 บนหน้าจอจริงตั้งแต่จุดเข้าจนสำเร็จ (Playwright หรือ browser) นับขั้นเทียบกับที่วางไว้
-- ผู้ใช้อนุมัติ mock หรือภาพอ้างอิงแล้ว: screenshot หน้าจริงเทียบกับภาพนั้นทุกรอบที่แก้ จนต่างเฉพาะจุดที่ตั้งใจ
-- เดินเช็กลิสต์หัวข้อ 3 แล้วรายงานเฉพาะข้อที่ไม่ผ่าน
+- Walk task #1's flow on the real screen from entry to success (Playwright or browser). Count steps against the plan.
+- If the user approved a mock or reference image: screenshot the real page against it every fix round, until only intended differences remain.
+- Walk the section 3 checklist and report only failing items.

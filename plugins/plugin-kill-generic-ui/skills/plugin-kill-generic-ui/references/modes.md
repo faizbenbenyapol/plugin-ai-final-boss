@@ -1,62 +1,63 @@
-# โหมดของหน้าจอ: ความกล้าต้องพอดีกับงานของคนดู
+# Screen modes: boldness must fit the viewer's task
 
-ดัดแปลงจาก Impeccable (Paul Bakaus, Apache-2.0) ดูหมายเหตุใน `licenses/NOTICE-impeccable.md`
+Adapted from Impeccable (Paul Bakaus, Apache-2.0). See notes in `licenses/NOTICE-impeccable.md`.
 
-**อ่านแค่ตารางนี้กับ section ของโหมดที่เลือก** ไม่ต้องอ่านทั้งไฟล์
+**Read only this table and the chosen mode's section.** Don't read the whole file.
 
-เลือกโหมดจาก **หน้าจอที่กำลังทำ** ไม่ใช่จากโปรดักต์ทั้งตัว: หน้า landing ของเครื่องมือ dev ก็ยังเป็น Persuade, หน้า docs ของแบรนด์แฟชั่นก็ยังเป็น Read เขียนโหมดไว้ใน direction บรรทัดที่ 1 (ต่อท้าย "หน้าที่หลักของจอ")
+Pick the mode from **the screen being built**, not the whole product: a dev tool's landing page is still Persuade; a fashion brand's docs page is still Read. Write the mode in direction line 1 (after "screen's main job").
 
-| โหมด | คนดูมาเพื่อ | ตัวอย่าง | ความกล้าแสดงออกผ่าน |
+| Mode | Viewer comes to | Examples | Boldness shows through |
 | --- | --- | --- | --- |
-| **Persuade** | ตัดสินใจแล้วลงมือ | landing, การตลาด, pricing, หน้าสมัคร | ทิศทางชัด โลกของแบรนด์ครองพื้นที่ ใช้ภาพจริงเมื่อ brief ต้องการ |
-| **Operate** | ทำงานให้เสร็จ | แอป, dashboard, admin, settings, ตาราง, เครื่องมือ | ความแม่นยำและความนิ่ง แพตเทิร์นที่คนคุ้นคือข้อดี |
-| **Read** | เข้าใจอะไรบางอย่าง | docs, บทความ, guide, changelog | โครงเพื่อความเข้าใจมาก่อน โลกของแบรนด์อยู่ที่กรอบ ไม่ใช่คอลัมน์อ่าน |
-| **Experience** | อยู่กับตัวงาน | portfolio, gallery, showcase | ตัวงานนำตั้งแต่จอแรก chrome ถอยออก |
+| **Persuade** | decide and act | landing, marketing, pricing, sign-up | clear direction; brand world owns the space; real images when the brief needs them |
+| **Operate** | get work done | apps, dashboard, admin, settings, tables, tools | precision and calm; familiar patterns are a plus |
+| **Read** | understand something | docs, articles, guides, changelog | structure for understanding first; brand world lives in the frame, not the reading column |
+| **Experience** | be with the work | portfolio, gallery, showcase | the work leads from the first view; chrome recedes |
 
-Persuade กับ Experience: ทุ่มเต็มที่ งานกล้า มีมุมมอง ใช้กลยุทธ์สี Committed / Full palette / Drenched ได้ (`direction.md` ขั้น 5)
-Operate กับ Read: ความกล้าคือความแม่น ความยับยั้ง และความคุ้นเคยที่ตั้งใจเลือก
+Persuade and Experience: go all in, bold, with a point of view. Committed / Full palette / Drenched color strategies allowed (`direction.md` step 5).
+Operate and Read: boldness is precision, restraint and deliberately chosen familiarity.
 
 ## Persuade
 
-- จอแรกต้องทำให้ข้อเสนอเข้าใจและน่าอยากได้ มี action ที่มองเห็น และพิสูจน์สิ่งที่มีแค่โปรดักต์นี้ทำได้
-- Action ต้องเป็นตัวจริงในรูปที่ใช้งานได้ แต่เป็น **ทางเข้า** ที่เล็กกว่าจุดโฟกัส: สายการบินคือช่องค้นเส้นทางและวันที่, คลินิกคือช่องเวลาว่าง, ร้านค้าคือปุ่มใส่ตะกร้า หรือปุ่มเด่นหนึ่งปุ่มที่พาไปฟอร์มเต็มในหน้าเดียวกัน ลิงก์ตกแต่งที่ชี้ไปที่อื่นไม่นับ ฟอร์มหลายช่องที่ยึดจอแรกกลบสิ่งที่ขาย ค่าที่เลือกในทางเข้าต้องติดไปฟอร์มเต็มเป็นค่าที่แก้ได้ ไม่ถามซ้ำเป็นช่องใหม่ และฟอร์มเต็มอยู่ไม่เกินหนึ่งจอถัดไป ทำงานหลักจนจบได้ในหน้าเดียว ทางเข้าต้องมีชีวิต: เปลี่ยนวัน ขนาด หรือตัวเลือกแล้ว จุดโฟกัสหรือราคาข้าง ๆ เปลี่ยนตามทันทีในจอเดียวกัน
-- โลกของแบรนด์เป็น "โครง" ของหน้าได้ แต่ห้ามเป็น "ภาพวาด" หรือ "ชุดคอสเพลย์" ของหน้า: control ไม่แปลงร่างเป็นของประกอบ, เมนูที่ฝังในหน้าร้านต้องยังอ่านเป็นลิงก์, ข้อความบนวัสดุต้องยังเป็นตัวหนังสือที่อ่านได้, ปุ่มหลักต้องกดได้ชัด, section ถัดไปต้องเริ่มเป็น section ไม่ใช่ภาพวาดต่อ
-- **ความครอบคลุมของวัสดุ:** วัสดุของโลกคือพื้นและพื้นผิวหลัก ฟอนต์ของโลกตั้งหัวข้อ โลกที่เหลือแค่ accent บนเทมเพลตกลาง = ค่าเริ่มต้นของหมวดที่ติดสติกเกอร์ แต่ครอบคลุมไม่ใช่แสดงทุกที่: **ท่าเด่นหนึ่งท่า** ส่วนอื่นอยู่ในวัสดุของโลกเฉย ๆ ไม่ต้องแสดงละคร ยิ่งรกยิ่งดัง ไม่ได้ยิ่งกล้า
-- สองขั้วที่ฆ่า direction: หน้าเป็นโปสเตอร์ทั้งจอไม่มีส่วนที่ใช้งาน กับหน้าสินค้าทั่วไป (หัวข้อ + คำโปรย + ปุ่ม แล้วแถวการ์ดเท่ากัน) split hero (ข้อความซ้าย โปรดักต์ขวา แถว badge ใต้) คือเทมเพลตไม่ว่าจะทาสีอะไร
-- โลกที่เป็นวัตถุ (หนังสือ ร้าน ป้าย) ให้เห็นวัตถุชิ้นเดียว มุมเดียว สเกลเดียว และคงรูปจริง หนังสือเปิดได้สองหน้า ไม่มีหน้าที่สาม
+- First view must make the offer understood and desirable, have a visible action, and prove what only this product can do.
+- The action must be real and usable, but an **entry point** smaller than the focal point: airline = route and date search fields; clinic = open time slots; shop = add-to-cart button; or one prominent button leading to the full form on the same page. Decorative links pointing elsewhere don't count. A multi-field form that takes over the first view and buries what's sold is wrong. Values chosen in the entry carry into the full form as editable values, not re-asked as new fields; the full form sits no more than one screen below. The main task completes on one page. The entry must be alive: changing date, size or option instantly updates the focal point or nearby price on the same screen.
+- The brand world may be the page's "structure" but never its "painting" or "cosplay costume": controls don't turn into props; menus embedded in a storefront still read as links; text on materials stays readable text; the primary button is clearly clickable; the next section starts as a section, not a continuing painting.
+- **Material coverage:** the world's material is the background and main surfaces; the world's font sets headings. A world reduced to an accent on a neutral template = the category default with a sticker. But coverage isn't performing everywhere: **one standout move**; everything else just sits in the world's material, no theater. More clutter is louder, not bolder.
+- Two extremes that kill direction: the page is a full-screen poster with nothing usable, or a generic product page (heading + tagline + button, then a row of equal cards). Split hero (text left, product right, badge row below) is a template whatever color it's painted.
+- Object worlds (book, shop, sign): show one object, one angle, one scale, true to real form. A book opens to two pages; no third page.
 
 ## Experience
 
-ตัวงานนำตั้งแต่ viewport แรก ทุกอย่างที่ไม่ใช่ตัวงาน (เมนู ชื่อ ข้อมูลติดต่อ) เงียบและเล็ก ใช้กฎ "โครง ไม่ใช่ภาพวาด" เหมือน Persuade
+The work leads from the first viewport. Everything that isn't the work (menu, name, contact) is quiet and small. Apply the "structure, not painting" rule as in Persuade.
 
 ## Read
 
-- คำถามของคนอ่านนำ ทางไปและความเข้าใจต้องไม่เสียทุกขั้น docs ต้องอ่านเป็น docs, บทความเป็นบทความ
-- **โลกครองกรอบ คอลัมน์อ่านต้องนิ่ง** กรอบคือ masthead, แถบนำทาง, พื้น, หัวเรื่องและหัว section, วิธีจัดโค้ด ตาราง callout ตรงนั้นใช้สี ฟอนต์ signature เต็มที่ ส่วนคอลัมน์อ่าน: ฟอนต์สำหรับอ่าน contrast จริง ความยาวบรรทัด 60–75 ตัวอักษร (ไทย ดู `thai-typography.md`) ไม่มีอะไรเคลื่อนไหวข้างหลังตัวหนังสือ
-- ต้นแบบที่ย้ายมาได้ดี: หนังสืออ้างอิง ตารางเดินรถ คู่มือภาคสนาม คู่มือเทคนิค การนำทางของหนังสือพิมพ์ เครื่องมือหรือ UI จากโลกของผู้ใช้มักกลายเป็นชุดแต่งตัว เอามาแค่ type สี ความหนาแน่น และ signature เดียว
-- monospace สำหรับโค้ด พารามิเตอร์ label เล็ก ไม่ใช่เนื้อหาหรือหัวข้อ
-- ตรวจ: คนอ่านรู้ไหมว่าอยู่ตรงไหน ไปต่อทางไหน อ่านเนื้อหาสบายไหม แล้วปิดชื่อโปรดักต์ดู ถ้าเป็น docs ของใครก็ได้ = กรอบยังไม่ได้รับโลก ถ้าอ่านเป็นงานศิลปะก่อนอ่านเป็นเอกสาร = โลกล้นเข้าคอลัมน์ ดึงกลับ
+- The reader's question leads. Wayfinding and comprehension must never suffer at any step. Docs read as docs, articles as articles.
+- **World owns the frame; reading column stays calm.** Frame = masthead, nav bar, background, title and section heads, code/table/callout styling. Use full color and signature font there. Reading column: reading font, real contrast, line length 60–75 characters (Thai: see `thai-typography.md`), nothing moving behind text.
+- Models that transfer well: reference books, transit timetables, field guides, technical manuals, newspaper navigation. Tools or UI from the user's world usually become costumes; take only type, color, density and one signature.
+- Monospace for code, parameters, small labels; not body or headings.
+- Check: does the reader know where they are and where to go next? Is the content comfortable to read? Then cover the product name: if it could be anyone's docs = frame hasn't taken the world. If it reads as art before document = world spilled into the column; pull back.
 
-## Operate (เจาะลึก)
+## Operate (deep dive)
 
-**บททดสอบ slop ของโปรดักต์:** คนที่คุ้นกับประเภทโปรดักต์นี้ไว้ใจหน้าจอได้ทันที หรือต้องหยุดคิดทุก component ที่เพี้ยนนิด ๆ? ความล้มเหลวของ UI โปรดักต์ไม่ใช่ความจืด แต่คือ **ความแปลกที่ไม่มีเหตุผล**: ปุ่มแต่งเกิน ฟอร์มคอนโทรลไม่เข้าชุด motion เกินจำเป็น ฟอนต์ display ใน label affordance ที่คิดขึ้นใหม่สำหรับงานมาตรฐาน เครื่องมือที่ดีหายไปในงาน
+**Product slop test:** does someone familiar with this product type trust the screen instantly, or stop to think at every slightly-off component? Product UI fails not by blandness but by **unjustified strangeness**: over-styled buttons, mismatched form controls, excess motion, display fonts in labels, reinvented affordances for standard tasks. Good tools disappear into the work.
 
-**โลกให้ 4 อย่างและแค่นี้:** ตัวอักษร palette ความหนาแน่น และ signature move หนึ่งอย่าง **ไม่เคยให้ layout, รูปแบบการนำทาง หรือ control** โลกที่มาจากเครื่องมือที่คนใช้ทำงาน (terminal, ห้องควบคุม, cockpit) หรือ UI ในหนัง ถ้าเอามาทั้งตัวจะกลายเป็นชุดแต่งตัวบนจอทำงาน: แถบปุ่ม F ของ terminal, ขอบเครื่องมือวัด, กระดาษบัญชีแทนตาราง ห้ามทั้งหมด
+**The world gives 4 things, only these:** type, palette, density and one signature move. **Never layout, navigation pattern or controls.** Worlds from work tools (terminal, control room, cockpit) or movie UI, taken whole, become costumes on a work screen: terminal F-key bars, gauge bezels, ledger paper instead of tables. All banned.
 
-- **จอแรกเขียน shell ก่อน:** nav, พื้นที่งานแต่ละส่วนมีไว้ทำอะไร, ข้อมูลที่อ่านก่อนและสถานะของมัน แล้วค่อยบอกว่า signature move อยู่ตรงไหน **ตั้งชื่อ move ให้จับต้องได้ และ move ต้องเป็นวิธีแสดงข้อมูล** ("ฝนรายชั่วโมงวาดเป็นแถบเรดาร์ใต้หัววัน" "สุขภาพบริการวาดเป็นแผนที่รถไฟฟ้า") โลกที่โผล่มาแค่เป็นชุดสียังหา move ไม่เจอ ถ้า move คือการทำให้หัวแถว การ์ด หรือคอลัมน์หน้าตาเหมือนวัตถุ (ป้ายทางหลวง แผ่นปฏิทินฉีก ลายผ้า ตั๋ว) ตัดทิ้ง ในการทดสอบของเรากรรมการอ่านแบบนี้เป็นชุดแต่งตัวบนจอทำงานทุกครั้ง แล้วให้ move นั้นเป็นสิ่งที่เห็นก่อนในจอ: กินพื้นที่ชัด (แถบเต็มความกว้างของพื้นที่งาน ไม่ใช่จุดเล็กในการ์ด) และเป็นที่เดียวที่ใช้สีอิ่ม ส่วนอื่นเงียบ จอทำงานที่สะอาดแต่ไม่มีจุดไหนเด่นกรรมการให้ว้าวต่ำ
-- **จุดโฟกัสของจอทำงาน:** หัวพื้นที่งานเป็นประโยคเดียวที่บอกปัญหาของตอนนี้เป็นคำพูด ขนาดหัวข้อ ("ยังไม่มีทีม 3 งาน · พฤหัสเสี่ยงฝน 2 งาน") คู่กับปุ่มงานถัดไปหนึ่งปุ่มข้างกัน ไม่มีปัญหาก็บอกว่าเรียบร้อย ห้ามทำเป็นแถวการ์ดตัวเลข การกระทำที่ทิ้งงานค้างให้คน (ย้ายวันแล้วต้องแจ้งลูกค้า) ติดป้ายค้างที่รายการนั้นจนกว่าจะทำ และมีสถานะโหลดกับดึงข้อมูลไม่ได้ของข้อมูลจากภายนอกทุกก้อน
-- **ข้อมูลจริงในจอ:** ชื่อโปรดักต์ ค่าที่เป็นไปได้จริงพร้อมหน่วย label จริง และ **สถานะหนึ่งอย่างที่น่าดู** (แจ้งเตือน บริการเสื่อม ผลกรองว่าง) ไม่มีกล่อง placeholder ตัวเลขหลักที่เปลี่ยนตามเวลาแสดงประวัติล่าสุดพร้อมจุดที่เริ่มเปลี่ยน
-- **มาตรฐานความเนี้ยบคือโปรดักต์ที่ดีที่สุดในหมวด:** กริดตรง ระยะสม่ำเสมอ สเกลตัวอักษรจริง ลำดับชั้นชัด signature move เติมบนจอที่สะอาดแล้ว ไม่เคยแทนความสะอาด
-- **ตรวจตัวเอง:** ปิดชื่อแล้วยังอ่านเป็นโปรดักต์ในหมวดนี้ไหม คนใช้ทำงานจากจอนี้ได้ไหม สะอาดอย่างน้อยเท่ามาตรฐานหมวดและมีตัวตนกว่าไหม ถ้าอ่านเป็นวัตถุของโลกก่อน = แต่งเกิน ดึงกลับเหลือ 4 อย่าง
+- **First view: write the shell first:** nav, what each work area is for, data read first and its state. Then say where the signature move lives. **Name the move concretely, and the move must be a way of showing data** ("hourly rain drawn as a radar strip under the day header", "service health drawn as a metro map"). A world that shows up only as a color set hasn't found its move. If the move makes row heads, cards or columns look like objects (highway signs, tear-off calendar pages, fabric patterns, tickets), cut it; in our tests judges read these as costumes on a work screen every time. Then make the move the first thing seen on screen: clearly sized (full width of the work area, not a dot in a card) and the only place with saturated color; everything else quiet. A clean work screen with nothing standing out gets low wow from judges.
+- **Work screen focal point:** the work-area header is one sentence stating the current problem in words, heading size ("ยังไม่มีทีม 3 งาน · พฤหัสเสี่ยงฝน 2 งาน"), paired with one next-task button beside it. No problems: say all clear. Never a row of number cards. Actions that leave pending work for someone (moved a date, must notify customer) get a pending tag on that item until done. Every external data block has loading and fetch-failed states.
+- **Real data on screen:** product name, plausible values with units, real labels, and **one interesting state** (alert, degraded service, empty filter result). No placeholder boxes. Key numbers that change over time show recent history with the point where change began.
+- **Numbers and charts:** between hierarchy levels change only one or two of size, weight, color; labels always quieter than values (dark value, gray label). Bars start at zero, no dual Y axes, label lines/bars directly instead of a legend, at most 5–7 category colors. With color removed, status and hierarchy must still read from lightness differences.
+- **Polish bar is the best product in the category:** straight grid, consistent spacing, real type scale, clear hierarchy. The signature move is added on an already clean screen, never replaces cleanliness.
+- **Self-check:** cover the name — does it still read as a product in this category? Can a user work from this screen? Is it at least as clean as the category standard and more distinctive? If it reads as a world object first = over-styled; pull back to the 4 things.
 
-- **ตัวอักษร** — ตระกูลเดียวมักพอ สเกลเป็น rem คงที่ ไม่ใช่ fluid (หัวข้อ clamp ที่หดในแถบข้างดูแย่ลง) อัตราส่วนระหว่างขั้น 1.125–1.2 ตารางข้อมูลยาว 120 ตัวอักษรได้
-- **สี** — palette ของโลกทำงานจริง: shell มีสี (rail หรือ header สี พื้นย้อม) สีสถานะ สีชุดข้อมูล สีการเลือก และ signature move **จอเทาที่มี accent สีเดียวคือค่าเริ่มต้นของหมวดที่ไม่มีความเนี้ยบของหมวด ไม่ใช่ความยับยั้ง** สีสถานะ (แดงวิกฤต ส้มเสื่อม) วางบน palette เฉพาะที่มีความหมาย มีชุดสถานะครบ (hover focus active disabled selected loading error warning success info) มีชั้น neutral ที่สองสำหรับ sidebar/toolbar (อุ่นหรือเย็นกว่าพื้นเนื้อหานิด) จอเดียวอาจได้สีเต็มเมื่อมีเหตุ เช่น หน้าต้อนรับ onboarding
-- **Layout** — responsive เชิงโครงสร้าง (พับ sidebar, ตาราง responsive, คอลัมน์ตาม breakpoint) ไม่ใช่ตัวอักษร fluid
-- **Component** — ทุกตัวที่กดได้มีครบ default hover focus active disabled loading error, loading ใช้ skeleton, empty state สอนการใช้งาน, รูปทรงปุ่ม ฟอร์ม ไอคอนชุดเดียวทั้งระบบ, dropdown ต้องหลุดออกจาก container ที่ `overflow: hidden` ได้ (ใช้ `<dialog>`, popover API, `position: fixed` หรือ portal)
-- **Motion** — 150–250ms สื่อสถานะเท่านั้น ไม่มีลำดับ animation ตอนโหลดหน้า
-- **ห้าม** — ปุ่ม "บันทึก" หน้าตาต่างกันสองที่ (ที่หนึ่งผิด), ฟอนต์ display ใน label/ปุ่ม/ข้อมูล, คิด scrollbar ฟอร์ม modal แบบใหม่เพื่อความเท่, สีอิ่มจัดกับสถานะที่ไม่ active, modal เป็นความคิดแรก (ลอง inline หรือค่อยเปิดก่อน)
-- **ได้รับอนุญาต** — ฟอนต์ระบบ, เมนูมาตรฐาน (top bar + side nav, breadcrumb, tab, command palette), ความหนาแน่นสูงเมื่อผู้ใช้ต้องการ, ความสม่ำเสมอเหนือความแปลกใหม่ (delight เก็บไว้ที่ moment ไม่ใช่ทั้งหน้า)
+- **Type** — one family is usually enough. Fixed rem scale, not fluid (clamp headings that shrink in sidebars look worse). Step ratio 1.125–1.2. Data tables may run 120 characters.
+- **Color** — the world's palette does real work: colored shell (colored rail or header, tinted background), status colors, data series colors, selection color, and the signature move. **A gray screen with one accent is the category default without the category's polish, not restraint.** Status colors (red critical, orange degraded) sit on the palette only where meaningful. Full status set (hover focus active disabled selected loading error warning success info). A second neutral layer for sidebar/toolbar (slightly warmer or cooler than content background). One screen may go full color with reason, e.g. onboarding welcome.
+- **Layout** — structural responsiveness (collapsing sidebar, responsive tables, columns per breakpoint), not fluid type.
+- **Component** — every clickable has default hover focus active disabled loading error; loading uses skeleton; empty state teaches usage; one shape set for buttons, forms, icons system-wide; dropdowns must escape `overflow: hidden` containers (use `<dialog>`, popover API, `position: fixed` or portal).
+- **Motion** — 150–250ms, state communication only. No page-load animation sequences.
+- **Banned** — "บันทึก" buttons looking different in two places (one is wrong); display fonts in labels/buttons/data; reinvented scrollbars, forms, modals for coolness; saturated color on inactive states; modal as first idea (try inline or progressive disclosure first).
+- **Allowed** — system fonts; standard menus (top bar + side nav, breadcrumb, tab, command palette); high density when users need it; consistency over novelty (keep delight for moments, not the whole page).
 
-## โหมดกับคำสั่งย่อย
+## Modes and subcommands
 
-คำสั่งใน `commands.md` แปลความหมายตามโหมด เช่น `quieter` บน Persuade = สีสงบลง พื้นที่ว่างมากขึ้น แต่มุมมองยังอยู่ ส่วนบน Operate = ลดเสียงรบกวน การ์ดแบนลง สีและ motion น้อยลง ให้เครื่องมือหายไปในงาน
+Commands in `commands.md` are interpreted per mode, e.g. `quieter` on Persuade = calmer color, more whitespace, point of view intact; on Operate = less noise, flatter cards, less color and motion, so the tool disappears into the work.

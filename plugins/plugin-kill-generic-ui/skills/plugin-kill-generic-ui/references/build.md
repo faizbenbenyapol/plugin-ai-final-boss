@@ -1,107 +1,107 @@
-# Build: ลงมือทีละ pass พร้อมค่าตัวเลข
+# Build: one pass at a time, with numbers
 
-ไฟล์นี้แทน `passes.md` + `tokens.md` เดิม ใช้หลังมี direction contract แล้ว ค่าตัวเลขเป็นจุดตั้งต้น **ไม่ใช่ house style**: โปรเจกต์มีระบบดีอยู่แล้วใช้ของมัน, direction ดึงไปทางอื่นให้ direction ชนะ, ภาษาไทยให้ `thai-typography.md` ชนะเรื่องตัวอักษร, แอป native ให้ `native.md` ชนะ
+This file replaces the old `passes.md` + `tokens.md`. Use it once the direction contract exists. Numbers are starting points, **not house style**: if the project already has a good system, use it; if the direction pulls elsewhere, direction wins; for Thai text, `thai-typography.md` wins on type; for native apps, `native.md` wins.
 
-ทำทีละ pass ให้ครบทั้งจอ: **ระยะ → สี → ไอคอน → copy → ตัวอักษร → layout → รายละเอียด → ภาพ → motion** (ระยะก่อนเพราะจังหวะเปลี่ยนการอ่านทุกอย่าง, copy ก่อน type/layout เพราะความยาวกำหนดขนาด, ภาพและ motion ท้ายสุดเพราะจอต้องใช้ได้โดยไม่มีมัน) แก้หน้าเดิมที่ต้องเปลี่ยนแทบทุกบรรทัด วางแผนตามลำดับนี้แล้วเขียนใหม่ทีเดียวได้
+Do one pass at a time across the whole screen: **spacing → color → icons → copy → type → layout → details → imagery → motion** (spacing first because rhythm changes all reading; copy before type/layout because length sets size; imagery and motion last because the screen must work without them). When editing an existing page that needs almost every line changed, plan in this order, then rewrite in one go.
 
-**หลักที่คุมทุก pass (จากงานวิจัย first impression ของ Tuch et al. 2012 และ Material 3 Expressive):** โครงสร้างให้คุ้นเคย ความโดดเด่นไปอยู่ที่ผิว คนให้คะแนนหน้าที่ "เรียบและคุ้นโครง" สูงสุดใน 50ms แรก nav อยู่ที่คนคาด ลำดับอ่านชัด ปุ่มเป็นปุ่ม ส่วนตัวตนมาจากฟอนต์ สี วัสดุ ภาพ น้ำเสียง และ signature move หนึ่งอย่าง ความ expressive ที่ได้ผลจริงคือทำให้ **action หลักใหญ่และเด่นขึ้น** (หาเจอเร็วขึ้น 33% งานเสร็จเร็วขึ้น 20%) ไม่ใช่ประดับเพิ่ม และห้ามเอา label ออกจากปุ่มไอคอน (ทำให้ใช้ยากขึ้นในงานวิจัยเดียวกัน)
+**Principle governing every pass (from first-impression research by Tuch et al. 2012 and Material 3 Expressive):** keep structure familiar, put distinctiveness in the surface. People rate "simple and familiar-structured" pages highest in the first 50ms. Nav where people expect it, clear reading order, buttons look like buttons. Identity comes from font, color, material, imagery, voice, and one signature move. Expressiveness that actually works makes the **main action bigger and more prominent** (found 33% faster, tasks done 20% faster), not added ornament. Never remove labels from icon buttons (it made use harder in the same research).
 
-## ทุ่มเต็มกับทิศทางที่ได้ (สิ่งที่ทำให้งานไม่จืดเป็นหน้ามาตรฐาน)
+## Commit fully to the chosen direction (what keeps work from being a bland standard page)
 
-- **โลกอยู่ในผิว ไม่ใช่ในรูปร่าง control** nav ปุ่ม input ตาราง คงรูปมาตรฐาน แต่งด้วยสี ฟอนต์ มุม เส้น ความหนาแน่นของโลก ห้ามแปลงร่างหรือตั้งชื่อตามของประกอบ ทดสอบ: ลบคำและของประกอบของโลกออกหมด ถ้าจอแรกไม่บอกว่าขายอะไรและทำไมน่าอยากได้ ลดโลกลงแล้วขยายของจริง (Operate: โลกให้แค่ 4 อย่างตาม `modes.md`)
-- **จอแรกคือ thesis ไม่ใช่ header** จุดโฟกัสเดียวที่ใหญ่ชัด (ของที่ขาย ตัวเลขที่สำคัญ หรือคำประกาศตัวใหญ่) กิน ≥ 40% ของจอ ทุกอย่างอื่นเล็กลงจนมองตาพร่าแล้วเห็นแค่มัน ทางเข้า action ชัดแต่เล็กกว่า (Operate: ภาพรวมที่บอกปัญหาก่อนรายละเอียด) แสดงกลไกของโปรดักต์ในสเกลจริง ทดสอบความจำ: คนดูจอแรกแล้วปิด อีกชั่วโมงเล่าได้ว่าเห็นอะไร ถ้าตอบได้แค่ "อารมณ์" ยังไม่ผ่าน
-- **พิสูจน์ ไม่อ้าง** ให้เห็นโปรดักต์ทำงาน ข้อมูลตัวอย่างคือวัสดุออกแบบ ทำให้ละเอียดเหมือนจริง บอกว่าเป็นตัวอย่างครั้งเดียวด้วยบรรทัดเล็กที่มองเห็นใกล้ส่วนที่ใช้ข้อมูลตัวอย่างมากที่สุด และในรายงาน ห้ามติดป้ายทุกชิ้น ห้ามเว้นช่องเทาหรือแถบว่างแทนเนื้อหา ห้ามเขียนคำอธิบายสมมติฐานหรือสูตรคำนวณของคุณบนหน้า ข้อมูลที่ขาด (ราคา เบอร์) เขียน copy ที่ใช้ได้โดยไม่ต้องมีตัวเลขนั้น ชื่อตัวอย่าง (วง ลูกค้า สินค้า) ให้ดูจริงตามภาษาและท้องถิ่นของ brief ไม่ใช่ชื่อตลกหรือชื่ออังกฤษล้อเลียน ชื่อและเวลาตัวอย่างอยู่แค่ในช่องของมัน ห้ามถักเข้าคำบรรยาย ปุ่ม หรือสรุปตอนจ่ายเงิน บรรทัดบอกว่าเป็นตัวอย่างอยู่ต้น section ที่ใช้ ไม่ใช่ท้าย วันที่ตัวอย่างของเครื่องมือคำนวณจากวันนี้ ยังไม่มีปลายทางรับข้อมูลจริง: สถานะหลังส่งบอกบรรทัดเดียวว่ายังไม่ได้เชื่อมระบบ ห้ามขึ้นว่าส่งสำเร็จหรืออีกฝ่ายได้รับแล้ว เขียนด้วยเสียงของแบรนด์ถึงผู้ใช้ พร้อมทางไปต่อที่ทำได้จริง (คัดลอกรายการ) ไม่ใช่ข้อความถึงนักพัฒนา และห้ามเหลือลิงก์ดูสถานะหรือปุ่มทดสอบบนหน้า **ห้ามแต่งขั้นตอน เงื่อนไข หรือคำสัญญาที่ brief ไม่ได้บอก** (ร้านโทรกลับภายในกี่ชั่วโมง จำกัดจำนวนต่อคน คืนเงินได้) ให้เป็นนโยบายจริงบนหน้า ถ้าหน้าต้องมี เขียนแบบไม่ผูกมัดแล้วใส่ในรายงานว่าต้องยืนยัน
-- **สร้างเนื้อหา อย่าเอา chrome ปิดช่องว่าง** gradient glass กล่องไอคอน ตรงที่ควรเป็นชื่อ รายการ ปก ภาพย่อจริง คือช่องว่างที่ใส่ชุด
-- **ความรวยอยู่ที่ 1–2 moment** chrome เงียบ ท่าเด่นท่าเดียว ส่วนอื่นอยู่ในวัสดุของโลกเฉย ๆ
-- **สีจัดต้องมีที่พักตา** (Committed / Full palette / Drenched) ทุก section ทาสีอิ่มขอบถึงขอบ = หน้าดัง ไม่ใช่หน้ากล้า ให้สีจัดครองพื้นผิวหลักแต่มีโซนเงียบในโทนอ่อนของโลกเดียวกันให้อ่านเนื้อหา ผู้ตรวจในการทดสอบของเราติงหน้าที่ "แดงทุกเส้น" และ "น้ำเงินทั้งหน้า" ว่าหนัก
-- **ลวดลายของโลกไม่ล้างความผิดของกริดเท่ากัน** แสตมป์ 8 ดวงเท่ากัน ป้าย 4 ใบเท่ากัน ยังเป็นแถวการ์ดเท่ากันในชุดแต่งตัว ให้ขนาดหรือความสำคัญต่างกันจริง หรือใช้ลิสต์ ตาราง
-- **ตอนจบไม่ใช่แถบ CTA เต็มจอ** แถบสีเต็มขอบ + หัวข้อ + ปุ่ม ท้ายหน้าคือตอนจบของเทมเพลต จบด้วยสิ่งที่เป็นของโลกนี้ (ฟอร์มจริง ข้อมูลติดต่อจริง ตอนจบของเรื่อง)
-- **จังหวะการเลื่อนแบบสตูดิโอ** วางแต่ละ section เป็นจังหวะที่ต่างกันจริง (สเกล ความแน่น ความกว้าง พื้น) มีอย่างน้อย 1 จังหวะเต็มขอบจอ และ 1 จังหวะที่หลุดกริดหรือสเกลโตผิดคาด การเปิด section แบบเดียวกัน (หัวข้อ + คำโปรยเทา + ลิสต์) ไม่เกิน 2 ครั้ง ห้ามข้อเท็จจริง 3 คอลัมน์เท่ากัน จบหน้าด้วยตอนจบจริง
-- รอบแก้มีไว้ทำให้ชัดขึ้น **ไม่ใช่เจือจาง** ลังเลระหว่าง "เรียบร้อย" กับ "ตามทิศทาง" เลือกตามทิศทาง ก่อนส่งถอดของประดับบน chrome ออก 1 ชิ้น แต่ห้ามถอดจากโลกหรือ moment
-- **ห้าม** เปลี่ยนชื่อหรือสิ่งที่โปรดักต์เป็นโดยไม่ได้ขอ แต่งฟีเจอร์ คำอ้าง ข้อมูล เอาของประดับใหม่มาแทนของเก่า (glass grain noise neon bento)
+- **The world lives in the surface, not in control shapes.** Nav, buttons, inputs, tables keep standard shapes; dress them with the world's color, font, corners, lines, density. Never morph them or name them after props. Test: strip all world words and props; if the first screen doesn't say what's sold and why it's desirable, reduce the world and enlarge the real thing. (Operate: the world gives only 4 things, per `modes.md`.)
+- **The first screen is a thesis, not a header.** One big clear focal point (the thing sold, the key number, or a large statement) takes ≥ 40% of the screen. Everything else shrinks until, squinting, you see only it. The action entry is clear but smaller. (Operate: an overview that shows problems before details.) Show the product's mechanism at real scale. Memory test: someone views the first screen, closes it, and an hour later can say what they saw. If they can only answer "a mood", it fails.
+- **Prove, don't claim.** Show the product working. Sample data is design material; make it as detailed as real. Mark it as sample once, with a small visible line near the section using the most sample data, and in the report. Never label every item. Never leave gray boxes or empty bars in place of content. Never write your assumptions or formulas on the page. For missing data (prices, phone numbers), write copy that works without that number. Sample names (bands, customers, products) look real for the brief's language and locale, not joke names or parody English names. Sample names and times stay in their own slots; never weave them into captions, buttons, or checkout summaries. The sample-notice line goes at the start of the section using it, not the end. Tool sample dates are computed from today. No real data endpoint yet: the post-submit state says in one line that the system isn't connected yet. Never show that sending succeeded or the other side received it. Write it in the brand voice to the user, with a real next step (copy the list), not a message to developers. Leave no status-check links or test buttons on the page. **Never invent steps, conditions, or promises the brief didn't give** (shop calls back within X hours, per-person limits, refunds) as real policy on the page. If the page needs one, write it non-committally and note in the report that it needs confirming.
+- **Build content; don't cover gaps with chrome.** Gradient, glass, icon boxes where names, lists, covers, real thumbnails belong are empty space wearing a costume.
+- **Richness lives in 1–2 moments.** Quiet chrome, one standout move; everything else just sits in the world's materials.
+- **Strong color needs resting places** (Committed / Full palette / Drenched). Every section painted saturated edge to edge = a loud page, not a bold one. Let strong color own the main surfaces but keep quiet zones in light tones of the same world for reading content. Reviewers in our tests flagged pages "red on every line" and "blue all over" as heavy.
+- **World patterns don't excuse an equal grid.** 8 equal stamps, 4 equal tags are still a row of equal cards in costume. Give real differences in size or importance, or use lists, tables.
+- **The ending is not a full-width CTA band.** Full-bleed color band + heading + button at page end is a template ending. End with something of this world (a real form, real contact info, the story's ending).
+- **Studio scroll rhythm.** Make each section a truly different beat (scale, density, width, background). At least 1 full-bleed beat and 1 beat that breaks the grid or is surprisingly oversized. Same section opening (heading + gray blurb + list) at most 2 times. Never 3 equal fact columns. End the page with a real ending.
+- Revision rounds exist to sharpen, **not dilute**. Torn between "tidy" and "on-direction", choose on-direction. Before shipping, remove 1 ornament from chrome, but never from the world or the moment.
+- **Never** rename or change what the product is unasked, invent features, claims, data, or swap old ornament for new (glass grain noise neon bento).
 
-## 1. ระยะห่าง
+## 1. Spacing
 
-- สเกล 4 8 12 16 20 24 32 40 48 64 80 96 128 (ค่าที่หาร 4 ลงตัวใช้ได้, 2 สำหรับขยับใน control เล็ก) ลบค่าสุ่มอย่าง `mt-[13px]`
-- ใน control 4–12 · ของที่เกี่ยวกัน 2–8 · ระหว่างกลุ่ม 12–24 · ระหว่าง section 32–64 (Persuade 80–128) · ระยะเหนือหัวข้อมากกว่าใต้หัวข้อ
-- ของเหมือนกันขนาดเท่ากัน ของต้องตรงแนว (ไอคอนคอลัมน์เดียว ตัวเลขชิดขวา) ไม่มี translate หรือ margin แปลกดันออกแนว
-- แถว 32 แน่น / 36 ปกติ / 40–44 ใช้นิ้ว · padding panel ~16 การ์ด 20–24 ขอบหน้า 24–32
-- แอป: sidebar 240–280, topbar 56–64, แถวเมนู 32–36 ห่าง 2–4 (เมนูคือส่วนที่พังบ่อยที่สุด วัดหลังจบ pass)
+- Scale 4 8 12 16 20 24 32 40 48 64 80 96 128 (multiples of 4 allowed, 2 for nudges inside small controls). Remove arbitrary values like `mt-[13px]`.
+- Inside controls 4–12 · related items 2–8 · between groups 12–24 · between sections 32–64 (Persuade 80–128) · more space above headings than below.
+- Like items same size. Items must align (icons in one column, numbers right-aligned). No translate or odd margins pushing things off-line.
+- Rows 32 dense / 36 normal / 40–44 touch · panel padding ~16, cards 20–24, page edge 24–32.
+- Apps: sidebar 240–280, topbar 56–64, menu rows 32–36 with 2–4 gaps (menus break most often; measure after the pass).
 
-## 2. สี (ตามกลยุทธ์สีใน contract)
+## 2. Color (per the contract's color strategy)
 
-- **Restrained** (Read, เครื่องมือที่คนจ้องเป็นชั่วโมงและ brief ต้องการความนิ่ง): สีกลางย้อมจากโลก ทำเองจาก hue ของโลก ความอิ่มต่ำมาก (OKLCH chroma ≤ 0.02) ไล่ 4 ขั้นพื้น (ลึก, หน้า, การ์ด, ยก) + เส้นขอบ = ตัวหนังสือหลัก 8% + ตัวหนังสือ 3 บทบาท (หลัก รอง จาง; จางใช้กับ meta เท่านั้น) accent ตั้งชื่อตามเรื่อง (`ink`, `receipt`) ไม่ใช่ `primary`
-- **Operate:** โลกให้ palette ที่ทำงานจริง: shell ที่มีสี (rail หรือ header สี พื้นย้อม) สีสถานะ สีชุดข้อมูล สีการเลือก **จอเทาที่มี accent สีเดียวคือค่าเริ่มต้นของหมวดที่ไม่มีความเนี้ยบของหมวด ไม่ใช่ความยับยั้ง** สีสถานะ (แดงวิกฤต ส้มเสื่อม) วางบน palette เฉพาะที่มีความหมาย ไม่ใช้สีอิ่มกับของที่ไม่ active
-- **Committed / Full palette / Drenched** (Persuade, Experience): สีของโลกครองพื้นและพื้นผิวหลัก หัวข้อใช้ฟอนต์ของโลก โลกที่เหลือแค่ accent บนเทมเพลตกลาง = เทมเพลตติดสติกเกอร์
-- ข้อความ ≥ 4.5:1, ตัวใหญ่และ UI/focus ring ≥ 3:1 (ใช้สูตร WCAG 2; APCA ยังไม่อยู่ใน WCAG 3 ใช้ได้แค่ตรวจเสริมโหมดมืดและตัวบาง) ตัวหนังสือรองบนพื้นสีให้ไล่จากเฉดของพื้น ห้ามเทาลอย
-- สีไม่ใช่ช่องทางเดียวในการสื่อ (คู่กับไอคอน/ข้อความเสมอ) สีความหมายลดความจัดให้อยู่ในชุด
-- พื้นมืด: ปุ่มหลักขาวนวลตัวมืดมักดูตั้งใจกว่าปุ่มสี ให้ accent อยู่ที่ selection หรือตัวเลขสำคัญ
-- **สีมีตัวนำ:** สีหลักราว 60–70% ของพื้นผิว สีรอง 1 สี accent ไม่เกินราว 5% ของพื้นที่ ใช้กับปุ่มหลักและสัญญาณสำคัญที่สุดเท่านั้น palette 4–8 สีน้ำหนักเท่ากันคือไม่มีใครนำ Operate: สีอิ่มเฉพาะสิ่งที่เป็นปัญหา
-- ลบ gradient ข้ามเฉด, gradient text, glow, เงาสี, blob, ขอบนีออน, ม่วง-น้ำเงิน, ดินเผาบนครีม
+- **Restrained** (Read, tools people stare at for hours and briefs wanting calm): neutrals tinted from the world, built from the world's hue, very low chroma (OKLCH chroma ≤ 0.02). 4 background steps (deep, page, card, raised) + border = primary text at 8% + 3 text roles (primary, secondary, faint; faint for meta only). Name accents by story (`ink`, `receipt`), not `primary`.
+- **Operate:** the world gives a working palette: a colored shell (colored rail or header, tinted ground), status colors, data-series colors, selection color. **A gray screen with one accent is the category default lacking category craft, not restraint.** Status colors (critical red, degraded orange) sit on a palette only where they mean something. No saturated color on inactive things.
+- **Committed / Full palette / Drenched** (Persuade, Experience): the world's color owns the ground and main surfaces; headings use the world's font. A world reduced to an accent on a neutral template = a template with stickers.
+- Text ≥ 4.5:1, large text and UI/focus ring ≥ 3:1 (use the WCAG 2 formula; APCA isn't in WCAG 3 yet, use only as an extra check for dark mode and thin type). Secondary text on colored ground is shaded from the ground's hue; never floating gray.
+- Color is never the only channel (always pair with icon/text). Tone down semantic colors to fit the set.
+- Dark ground: a soft-white primary button with dark text often looks more intentional than a colored one; put accent on selection or key numbers.
+- **Color has a lead:** main color ~60–70% of surface, 1 secondary color, accent no more than ~5% of area, only on the primary button and the most important signals. A 4–8 color palette at equal weight means nothing leads. Operate: saturate only what's a problem.
+- Remove cross-hue gradients, gradient text, glow, colored shadows, blobs, neon borders, purple-blue, terracotta on cream.
 
-## 3. ไอคอน
+## 3. Icons
 
-ชุดเดียวทั้งงาน (ของโปรเจกต์ก่อน ไม่มีค่อยเลือก) 16 หรือ 18px stroke เดียว สีตามบทบาทตัวหนังสือ ห่าง label 8–10 อีโมจิหรือ Unicode แทนไอคอนออกหมด ตัดไอคอนที่ไม่เพิ่มอะไร **ปุ่มไอคอนสำคัญมี label ข้อความ** ปุ่มไอคอนล้วนต้องมี `aria-label` และ tooltip
+One set for the whole job (the project's first; pick one only if none). 16 or 18px, single stroke, colored by text role, 8–10 from label. Remove all emoji or Unicode used as icons. Cut icons that add nothing. **Important icon buttons have a text label.** Icon-only buttons need `aria-label` and a tooltip.
 
 ## 4. Copy
 
-หัวข้อบอกว่าทำอะไรให้ใคร ภายใน 10 วินาที (คนออกจากหน้าใน 10–20 วินาที) ภาษาระดับง่าย ประโยคสั้น · หัวข้อและหัว section บรรยายตรง ใส่คำสำคัญต้นประโยค (คนสแกนแบบ layer-cake อ่านแค่หัวข้อ) · ปุ่มบอกสิ่งที่จะเกิด ชื่อ action เดียวกันตลอด flow · ไม่มี `!` คำทักทาย คำโฆษณาลอย จุดท้าย label · การเปลี่ยนแปลงบอกฐาน ("+12% จากเดือนก่อน") · ปุ่มกำลังโหลดคง label และใช้ "…" ("กำลังบันทึก…") · หน่วยติดตัวเลขด้วย `&nbsp;` · คำอ้าง ราคา ลูกค้า ตัวเลขผลงาน ห้ามแต่ง ถามผู้ใช้ ข้อมูลตัวอย่างดูจริงแต่ติดป้าย รายละเอียดใน `ux-flow.md` หัวข้อ 5
+Headline says what it does for whom within 10 seconds (people leave in 10–20 seconds). Plain language, short sentences · headlines and section heads are literal, key words first (layer-cake scanners read only headings) · buttons say what will happen; same action name throughout the flow · no `!`, greetings, floating ad-speak, trailing periods on labels · changes state their baseline ("+12% จากเดือนก่อน") · loading buttons keep the label and use "…" ("กำลังบันทึก…") · bind units to numbers with `&nbsp;` · never invent claims, prices, customers, results numbers; ask the user. Sample data looks real but is labeled. Details in `ux-flow.md` section 5.
 
-## 5. ตัวอักษร
+## 5. Type
 
-- เลือกจาก direction (ไม่ใช่ลิสต์ติดปาก AI) ตระกูลเดียวสำหรับ interface + คู่ไม่เกิน 1 mono ใช้กับโค้ด เลขอ้างอิง เวลา จริงเท่านั้น display serif ใช้กับหัวข้อใหญ่เท่านั้น
-- **ลำดับชั้นใช้ขนาด น้ำหนัก ระยะ และสี ร่วมกันอย่างตั้งใจ** ไม่ใช่ขนาดอย่างเดียว น้ำหนักไม่ต่ำกว่า 400 หัวข้อ 500–600 ได้ ไม่เปลี่ยนน้ำหนักตอน hover (layout กระโดด)
-- **มือถือ 390px:** ไม่มีเนื้อหาถูกตัดด้วย overflow hidden แถบที่ยาวกว่าจอเลื่อนได้และเลื่อนไปที่ค่าที่เลือกให้เอง หรือขึ้นบรรทัดใหม่ ไม่หน่วงเวลาปลอมก่อนแสดงผล
-- **เนื้อความ 16px เป็นพื้น** (ไทย ดู `thai-typography.md`) **input ทุกช่อง ≥ 16px บนมือถือ** (iOS ซูมเองเมื่อต่ำกว่า) Operate ใช้ 13–14 ได้กับ meta ตารางแน่น label เล็ก ไม่ต่ำกว่า 12 (ไทย 14)
-- อัตราส่วนสเกล: Operate 1.125–1.2 เป็น rem คงที่ ไม่ fluid · Persuade/Experience คอนทราสต์กว้าง: จอแรกที่ตัวอักษรเป็นพระเอก หัวข้อ ≥ 5 เท่าของเนื้อความ (ราว 80–128px บนจอใหญ่ มือถือ 40–56) มีภาพเป็นพระเอก 56–80px ขนาดที่ใช้ห่างกันชัด ไม่ใช่ 1.5 เท่าทุกขั้น **สเกลยักษ์ใช้ครั้งเดียวต่อหน้า** section อื่นหัวข้อราว 2–3 เท่าของเนื้อความ ตัวยักษ์ที่กลับมาทุก section กลายเป็นท่าซ้ำของเทมเพลต · Operate: ตัวเลขที่ต้องเห็นก่อน 2–3 เท่าของตัวในแถว · Read หัวข้อ 1.2–1.25 · ฟอนต์ display ใช้ที่ ≥ 32px เท่านั้น
-- บรรทัดเนื้อหา 65–70ch (ตารางข้อมูลยาวได้ถึง 120) line-height เนื้อความ 1.5–1.6 หัวข้อใหญ่ 1.02–1.15 หัวข้อ `text-wrap: balance` เนื้อหา `text-wrap: pretty`
-- letter-spacing: ต่ำกว่า 16px = 0 · ละติน ≥ 40px −0.02em ≥ 56px −0.03em ไม่เกิน −0.04em · **ไทยเป็น 0 เสมอ** · sentence case ไม่ใช้ ALL CAPS ไม่ใช้ตัวเอียงเน้น
-- ตัวเลขเรียงกัน `font-variant-numeric: tabular-nums` รูปแบบเดียว
+- Choose from the direction (not the AI go-to list). One family for the interface + at most 1 pair. Mono only for real code, reference numbers, times. Display serif only for big headings.
+- **Hierarchy uses size, weight, spacing, and color together, deliberately**, not size alone. Weight never below 400; headings 500–600 okay. No weight change on hover (layout jumps).
+- **Mobile 390px:** no content clipped by overflow hidden. Bars longer than the screen scroll and auto-scroll to the selected value, or wrap. No fake delay before showing results.
+- **Body 16px as baseline** (Thai: see `thai-typography.md`). **Every input ≥ 16px on mobile** (iOS auto-zooms below that). Operate may use 13–14 for meta, dense tables, small labels; never below 12 (Thai 14).
+- Scale ratio: Operate 1.125–1.2 in fixed rem, not fluid · Persuade/Experience wide contrast: type-led first screen, headline ≥ 5× body (about 80–128px on large screens, mobile 40–56); image-led 56–80px. Sizes clearly apart, not 1.5× every step. **Giant scale once per page.** Other section headings about 2–3× body. Giant type recurring every section becomes a template tic · Operate: must-see numbers 2–3× row text · Read headings 1.2–1.25 · display fonts only at ≥ 32px.
+- Content lines 65–70ch (data tables up to 120). Body line-height 1.5–1.6, big headings 1.02–1.15. Headings `text-wrap: balance`, body `text-wrap: pretty`.
+- letter-spacing: below 16px = 0 · Latin ≥ 40px −0.02em, ≥ 56px −0.03em, never beyond −0.04em · **Thai always 0** · sentence case, no ALL CAPS, no italics for emphasis.
+- Numbers in columns `font-variant-numeric: tabular-nums`, one format.
 
 ## 6. Layout
 
-- **จอแรกมาจาก FIRST VIEWPORT ใน contract** ไม่ใช่สูตร ห้าม split hero (ข้อความซ้าย โปรดักต์ขวา แถว badge ใต้) และหัวข้อกลาง + แถวการ์ด ไม่ว่าจะทาสีอะไร
-- ข้อความหลักและ action หลักอยู่ในจอแรก (เวลาดู 57% อยู่เหนือ fold, 74% ใน 2 จอแรก) ห้าม hero ว่างสูงเต็มจอ ให้มีเนื้อหาโผล่ขอบล่างชวนเลื่อน กัน "พื้นหลอก" ที่คนคิดว่าหมดหน้าแล้ว
-- ปุ่มหลัก 1 + รองไม่เกิน 1 ปุ่มหลักใหญ่และเด่นที่สุดในจอ nav เงียบ ทางเลือกเท่าเทียม (ยอมรับ/ปฏิเสธ หนักเท่ากัน)
-- Operate: **เขียน shell ก่อน** (nav, พื้นที่งานแต่ละส่วนมีไว้ทำอะไร, ข้อมูลที่อ่านก่อนและสถานะของมัน) แล้วค่อยวาง signature move nav และ control เป็นของมาตรฐานของแพลตฟอร์ม ใช้สัดส่วนจริงเต็ม viewport จำกัด 1440–1600 responsive เชิงโครงสร้าง (พับ sidebar, ตาราง responsive) ไม่ใช่ตัวอักษร fluid
-- Dashboard: กราฟหลักกว้าง ≥ 2/3 สูง 280–360 ใช้แท่ง เส้น ตารางเรียงลำดับ (ตำแหน่งและความยาวอ่านแม่นสุด) ห้าม pie/donut/3D เกือบทุกกรณี สีใช้กับหมวดหรือสถานะ ไม่ใช่ขนาด ตัวเลขที่เปลี่ยนตามเวลาแสดงประวัติล่าสุดและจุดที่เริ่มเปลี่ยน การ์ดสถิติในแถวสูงเท่ากัน ข้อมูลชุดที่สองเป็นลิสต์หรือตาราง ไม่ใช่กราฟอีกอัน
-- หัวข้อยาวชิดซ้าย จัดกลางแค่ 1–2 บรรทัดสั้น ห้ามการ์ดกว้างเท่ากันเนื้อหาแบบเดียวกันเรียงแถว
-- มือถือ: เรียงตามลำดับอ่าน ภาพมาหลังปุ่ม ลดแถวลดคอลัมน์ ไม่ใช่ย่อทั้งก้อน ใช้ `100dvh`/`h-dvh` ไม่ใช่ `100vh` เคารพ safe-area
-- header ติดบนต้องไม่บัง focus (`scroll-padding-top` เท่าความสูง header) แบนเนอร์คุกกี้ไม่บังของที่ focus อยู่
+- **The first screen comes from FIRST VIEWPORT in the contract**, not a formula. No split hero (text left, product right, badge row below) and no centered headline + card row, whatever the paint.
+- Main message and main action sit in the first screen (57% of viewing time is above the fold, 74% in the first 2 screens). No empty full-height hero; let content peek at the bottom edge to invite scrolling, preventing a "false floor" where people think the page ended.
+- 1 primary button + at most 1 secondary. The primary is the biggest, most prominent in the screen. Quiet nav. Equal choices (accept/reject) weigh the same.
+- Operate: **write the shell first** (nav, what each work area is for, data read first and its states), then place the signature move. Nav and controls are platform standards. Use real proportions, full viewport, capped at 1440–1600. Responsive is structural (collapse sidebar, responsive tables), not fluid type.
+- Dashboard: main chart ≥ 2/3 wide, 280–360 tall. Use bars, lines, sorted tables (position and length read most accurately). No pie/donut/3D in almost all cases. Color for category or status, not magnitude. Time-varying numbers show recent history and where the change began. Stat cards in a row are equal height. A second data set is a list or table, not another chart.
+- Long headings left-aligned; center only 1–2 short lines. No equal-width cards of the same content type in a row.
+- Mobile: stack in reading order, images after buttons, fewer rows and columns, not a shrunk whole. Use `100dvh`/`h-dvh`, not `100vh`. Respect safe-area.
+- Sticky headers must not cover focus (`scroll-padding-top` = header height). Cookie banners don't cover the focused element.
 
-## 7. รายละเอียด
+## 7. Details
 
-- radius: keycap/tag 4–6 · แถว/input/ปุ่ม 8–10 · การ์ด 12–16 · panel 14–20 มุมซ้อน ด้านใน = ด้านนอก − padding (ไม่ต่ำกว่า 4) หรือ 0 ทั้งหน้าถ้า direction ต้องการ ไม่ใช่ทุกอย่างเป็น pill
-- **จัดกลุ่มด้วยระยะและพื้นก่อนเส้น** ทั้งหน้ามีความหนาเส้นไม่เกิน 2 แบบ radius ตระกูลเดียว เส้นประไม่เกิน 1 จุดต่อจอ ห้ามการ์ดในการ์ด ห้ามทุก control เป็นกรอบหนาเท่ากัน (หน้าดูเป็นชุด UI kit) ของสำคัญต่างจากของรองด้วยน้ำหนักจริง
-- ประกาศระดับชั้นครั้งเดียว: ขอบ **หรือ** เงา สว่าง `0 1px 2px rgb(0 0 0/.05)` ของเล็ก / `0 8px 24px rgb(0 0 0/.06)` ของที่ลอยจริง มืดใช้ขั้นพื้น + `inset 0 1px 0 rgb(255 255 255/.12)`
-- ปุ่ม: hero 48–56 สูง, nav 32–36, padding ข้าง 16–24 รองเป็นพื้นยกหรือลิงก์ข้อความ ไม่ใช่กรอบทุกตัว
-- **เป้ากด ≥ 24×24px ทุกตัว (WCAG 2.2 AA) ≥ 44px บนมือถือ** การลากต้องมีทางเลือกกดครั้งเดียว ช่องรหัสผ่านต้อง paste ได้ ไม่มีปริศนาตอนล็อกอิน
-- ปุ่มที่ยืนยันอะไรสักอย่างเขียนเป็นเส้นเดียว: ว่าง → กำลังทำ (ปิดปุ่มกันกดซ้ำ คง label ใส่ "…") → สำเร็จ (บอกว่าเกิดอะไร ไปอยู่ที่ไหน) หรือผิดพลาด (เก็บที่กรอกไว้ บอกช่อง ให้ลองใหม่) ผลประกาศใน `role="status"` ส่วน error ใน `role="alert"`
-- ทุกตัวที่กดได้มี default hover focus active disabled loading error ครบ focus ring ทำด้วย box-shadow ให้ตามมุม hover ใส่ใน `@media (hover:hover)` ของประดับใส่ `pointer-events:none`
-- ฟอร์ม: label อยู่เหนือช่อง ไม่ปิดปุ่ม submit ไว้ก่อน ส่งไม่ผ่านให้ focus ช่อง error แรก ตัดช่องที่ไม่จำเป็นให้หมด (รายละเอียด `ux-flow.md` หัวข้อ 4)
-- สถานะอยู่ใน URL (filter, tab, หน้า) ให้ลิงก์และกดย้อนได้ การกระทำเร็วใช้ optimistic update + rollback
-- ข้อมูลผิดปกติ: ชื่อยาว 60 ตัว ตัวเลข 8 หลัก 200 แถว ต้องไม่พัง
-- โลโก้ = ชื่อในฟอนต์หลัก + เครื่องหมายแบน signature จาก direction อยู่ตรงที่ควร ไม่ที่อื่น
+- radius: keycap/tag 4–6 · rows/inputs/buttons 8–10 · cards 12–16 · panels 14–20. Nested corners: inner = outer − padding (min 4), or 0 site-wide if the direction wants it. Not everything is a pill.
+- **Group with spacing and background before lines.** At most 2 line weights per page, one radius family, dashed lines at most 1 spot per screen. No cards in cards. Not every control in an equally thick frame (page looks like a UI kit). Important vs secondary differ by real weight.
+- Declare elevation once: border **or** shadow. Light: `0 1px 2px rgb(0 0 0/.05)` small things / `0 8px 24px rgb(0 0 0/.06)` truly floating things. Dark: background steps + `inset 0 1px 0 rgb(255 255 255/.12)`.
+- Buttons: hero 48–56 tall, nav 32–36, side padding 16–24. Secondary is raised ground or text link, not outlined every time.
+- **Every target ≥ 24×24px (WCAG 2.2 AA), ≥ 44px on mobile.** Drag needs a single-tap alternative. Password fields allow paste. No login puzzles.
+- Any confirming button is one line of states: idle → working (disable against double press, keep label, add "…") → success (say what happened, where it went) or error (keep input, name the field, allow retry). Announce results in `role="status"`, errors in `role="alert"`.
+- Every interactive element has default hover focus active disabled loading error. Focus ring via box-shadow so it follows corners. Hover inside `@media (hover:hover)`. Ornaments get `pointer-events:none`.
+- Forms: labels above fields, don't pre-disable submit, on failed submit focus the first error field, cut every unnecessary field (details `ux-flow.md` section 4).
+- State lives in the URL (filter, tab, page) so it's linkable and back works. Fast actions use optimistic update + rollback.
+- Edge data: 60-char names, 8-digit numbers, 200 rows must not break.
+- Logo = name in the main font + a flat mark. The signature from the direction sits where it belongs, nowhere else.
 
-## 8. ภาพ
+## 8. Imagery
 
-**ห้ามวาดของจริง (อาหาร คน สถานที่ ยานพาหนะ ต้นไม้ อาคาร ฝูงชน) ด้วยรูปทรงพื้นฐานที่ใหญ่กว่าไอคอน** ดาวแทนขนม วงกลมแทนคน กล่องแทนเวที ดูเป็นงานสมัครเล่นทันที ไม่มีภาพจริงเลือกทางเดียว: ตัวอักษรเป็นภาพ (ตัวใหญ่ ตัดขอบจอ ซ้อนสี), ลวดลายนามธรรมจากโลก (เรขาคณิต เส้น จุด ที่ไม่พยายามเหมือนของจริง) หรือเนื้อหาจริงจัดสวย (ชื่อ ราคา เวลา รายการ) แผนภาพไม่ใช่ภาพ hero
+**Never draw real things (food, people, places, vehicles, trees, buildings, crowds) with basic shapes larger than an icon.** Stars for pastries, circles for people, boxes for stages look amateur instantly. With no real imagery, pick one route: type as image (large, cropped at screen edge, layered color), abstract patterns from the world (geometry, lines, dots that don't try to look real), or real content arranged well (names, prices, times, lists). Diagrams are not hero images.
 
-ของประดับออก (blob ลูกแก้ว เนบิวลา กริดเรืองแสง หุ่นยนต์) hero Persuade ใช้ภาพที่บอกความจริง: ค้นจากวัตถุจริงของเรื่อง ไม่ใช่ชื่อหมวด ภาพเด็ดภาพเดียวดีกว่าธรรมดาห้าภาพ dashboard/แอป moment มาจากโปรดักต์ (กราฟที่ตั้งใจ ตัวเลขจัดสวย เนื้อหาจริง) ไม่มีเครื่องมือสร้างภาพ: ออกแบบให้หน้าไม่ต้องพึ่งรูปถ่าย เขียนรายการภาพที่ควรถ่ายหรือ prompt ลงรายงาน ไม่เว้นช่องว่างบนหน้า รายละเอียดใน `visuals.md`, เทคนิคโค้ดใน `effects.md`
+Ornaments out (blobs, glass orbs, nebulae, glowing grids, robots). Persuade heroes use truthful imagery: search the story's real objects, not the category name. One great image beats five ordinary ones. Dashboard/app moments come from the product (intentional charts, well-set numbers, real content). No image tool: design the page not to need photos; write a shot list or prompts in the report. Leave no empty slots on the page. Details in `visuals.md`, code techniques in `effects.md`.
 
 ## 9. Motion
 
-- motion มีไว้อธิบาย ไม่ใช่ประดับ **fade-and-rise ทั่วไป, hover lift, parallax, scroll reveal ไม่ใช่ thesis** moment ที่ออกแบบเองหนึ่งจุด **คือตอนงานหลักสำเร็จ** (ใส่ตะกร้า สรุปใบจอง จัดทีมเสร็จ): ตัวที่ถูกกดเปลี่ยนสถานะตรงที่มันอยู่ และผลงอกออกจากตัวนั้นไปยังที่ของมัน (แถวใหม่ขึ้นจากปุ่ม ยอดรวมหมุนเป็นค่าใหม่) ไม่เกินราว 600ms ไม่ขวางการกดต่อ ไม่ใช่ toast มุมจอ และฉลองแค่ผลที่เกิดจริงในหน้า ไม่ใช่ "ส่งแล้ว" ถ้าไม่ได้ส่ง Operate ไม่มีลำดับ animation ตอนโหลดหน้า
-- ระยะเวลา: กด/toggle 100–150ms · tooltip/dropdown 150–250ms · modal/sheet 200–300ms · ของใหญ่เคลื่อน ≤ 400ms · ออกเร็วกว่าเข้าราว 20% · ยิ่งเห็นบ่อยยิ่งสั้น ของที่ใช้บ่อย (เมนูคลิกขวา เพิ่ม/ลบแถว) ไม่ต้องมี
-- easing: เข้า/ออก ease-out · เคลื่อนบนจอ ease-in-out · ห้าม linear (ยกเว้นของหมุนคงที่) เส้นโค้งเดียวทั้งงาน เช่น `cubic-bezier(0.22,1,0.36,1)`
-- dialog/popover เริ่มจาก scale 0.95 ไม่ใช่ 0 กดย่อ 0.97 `transform-origin` ที่ตัวเปิด เลื่อนเข้า 6–12px stagger 40–60ms ไม่เกิน 6 ชิ้น
-- animate แค่ transform/opacity (ห้าม width height top left margin, ห้าม `transition: all`) `will-change` เฉพาะตอน animate เปลี่ยนธีมไม่มี transition เคารพ `prefers-reduced-motion` (แทนด้วย opacity หรือตัดทิ้ง)
-- โหลด: < 1 วินาทีไม่ต้องแสดงอะไร · ทั้งหน้าใช้ skeleton · ส่วนเดียวใช้ spinner ที่หน่วงแสดง 150–300ms และค้างอย่างน้อย 300–500ms · > 10 วินาทีใช้แถบความคืบหน้าพร้อมเวลาโดยประมาณ
+- Motion explains; it isn't ornament. **Generic fade-and-rise, hover lift, parallax, scroll reveal are not a thesis.** The one custom moment **is when the main task succeeds** (add to cart, booking summary, team set): the pressed element changes state in place and the result grows from it to its destination (new row rises from the button, total rolls to the new value). About 600ms max, doesn't block further presses, not a corner toast, and celebrates only results that really happened on the page, not "ส่งแล้ว" if nothing was sent. Operate has no page-load animation sequence.
+- Durations: press/toggle 100–150ms · tooltip/dropdown 150–250ms · modal/sheet 200–300ms · large moves ≤ 400ms · exit ~20% faster than enter · the more often seen, the shorter. Very frequent things (context menu, add/remove row) need none.
+- easing: enter/exit ease-out · on-screen moves ease-in-out · no linear (except constant spinners). One curve for the whole job, e.g. `cubic-bezier(0.22,1,0.36,1)`.
+- dialog/popover start at scale 0.95, not 0. Press shrinks to 0.97. `transform-origin` at the trigger. Slide in 6–12px. Stagger 40–60ms, at most 6 items.
+- Animate only transform/opacity (no width height top left margin, no `transition: all`). `will-change` only while animating. Theme switch has no transition. Respect `prefers-reduced-motion` (replace with opacity or drop).
+- Loading: < 1 second show nothing · whole page uses skeleton · single part uses a spinner delayed 150–300ms and held at least 300–500ms · > 10 seconds use a progress bar with estimated time.
 
-## ความซื่อตรง (Persuade)
+## Honesty (Persuade)
 
-ไม่มีความเร่งด่วนปลอม ตัวนับถอยหลังปลอม ของใกล้หมดปลอม ราคาเต็มแสดงตั้งแต่แรก ยกเลิกง่ายเท่าสมัคร ปุ่มปฏิเสธหนักเท่าปุ่มยอมรับ ค่าเริ่มต้นเป็นมิตรต่อความเป็นส่วนตัว (EU DSA มาตรา 25, FTC) social proof ต้องจริงและเจาะจง (คะแนน 4.2–4.5 ดาวน่าเชื่อกว่า 5.0) ไม่มีของจริงให้ตัด section นั้นออก ห้ามแต่งรีวิว โลโก้ลูกค้า ตัวเลข และห้ามโชว์ป้าย "รอข้อมูล" แทน
+No fake urgency, fake countdowns, fake low stock. Show full price from the start. Cancel as easy as sign-up. Decline button weighs the same as accept. Privacy-friendly defaults (EU DSA Article 25, FTC). Social proof must be real and specific (4.2–4.5 stars is more credible than 5.0). No real proof: cut that section. Never invent reviews, client logos, numbers, and never show a "รอข้อมูล" placeholder instead.
 
 ---
 
-ค่าตัวเลขส่วนใหญ่ดัดแปลงจาก unslop โดย Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0 กฎ Operate/Persuade ดัดแปลงจาก Impeccable (Apache-2.0) แหล่งงานวิจัยอยู่ใน `research.md`
+Most numbers adapted from unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. Operate/Persuade rules adapted from Impeccable (Apache-2.0). Research sources are in `research.md`.

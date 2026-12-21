@@ -1,133 +1,133 @@
-# เลือกทิศทาง: ทำไมงานยังหลุด และขั้นที่กันไม่ให้หลุด
+# Choosing a direction: why work still slips, and the steps that stop it
 
-ดัดแปลงจาก Impeccable 4.13 (`new-work.md`, `new-work-world.md`) ของ Paul Bakaus (Apache-2.0) ดู `licenses/NOTICE-impeccable.md`
+Adapted from Impeccable 4.13 (`new-work.md`, `new-work-world.md`) by Paul Bakaus (Apache-2.0). See `licenses/NOTICE-impeccable.md`.
 
-ใช้ไฟล์นี้ในขั้น 1–2 ของ SKILL.md เมื่อสร้าง **หน้าใหม่ทั้งหน้า** หรือ **ออกแบบใหม่ (redesign)** ที่ยังไม่มีโลกที่ตกลงกันแล้ว งานเพิ่ม section, component หรือสถานะในหน้าที่มีโลกอยู่แล้ว ให้รับโลกเดิมไปเลย ไม่ต้องเลือกทิศทางใหม่ และห้ามเปลี่ยนส่วนเล็กให้เป็นการหาตัวตนใหม่
+Use this file in steps 1–2 of SKILL.md when building a **whole new page** or a **redesign** with no agreed world yet. For adding a section, component or state to a page that already has a world, inherit that world. Do not pick a new direction, and do not turn a small part into a search for a new identity.
 
-## ทำไมต้องสุ่ม
+## Why randomize
 
-คำตอบแรกของโมเดลคือค่าเฉลี่ยของหมวด (Anthropic: distributional convergence) ห้ามทีละข้อก็แค่ย้ายค่าเฉลี่ย (ห้าม Inter ไปลง Space Grotesk) และ "หนี AI" ก็มีหน้ามาตรฐานของมัน (ครีม + serif + ดินเผา) งานวิจัย Verbalized Sampling (arXiv 2510.01171) พบว่าให้เขียนหลายคำตอบพร้อมความน่าจะเป็นแทนคำตอบเดียว เพิ่มความหลากหลาย 1.6–2.1 เท่าโดยคุณภาพไม่ลด จึง **เขียนค่าเฉลี่ยออกมาให้เห็นก่อน แล้วเลือกด้วยการสุ่มจริง ไม่ใช่รสนิยมของโมเดล** (รสนิยมของโมเดลคือค่าเฉลี่ยนั่นเอง)
+A model's first answer is the category average (Anthropic: distributional convergence). Banning items one by one only moves the average (ban Inter, land on Space Grotesk), and "escaping AI" has its own standard look (cream + serif + terracotta). Verbalized Sampling research (arXiv 2510.01171) found that writing several answers with probabilities instead of one raises diversity 1.6–2.1× with no quality loss. So **write the average out first, then choose by real randomness, not model taste** (model taste is the average).
 
-## ขั้นที่ 0: ถามให้ถูกเรื่อง (ก่อนขั้น 1 เมื่อมีคนตอบได้)
+## Step 0: Ask the right questions (before step 1, when someone can answer)
 
-ถาม 2–3 ข้อตามโหมด ข้อที่ตอบจาก brief/repo ได้แล้วไม่ต้องถาม
-- **Persuade:** ใครเป็นคนลงมือ เขาต้องเชื่ออะไรก่อน หลักฐานจริงที่มีคืออะไร (ตัวเลข ลูกค้า ภาพ)
-- **Operate:** งานหลักคืออะไร ข้อมูลอะไรที่ต้องเห็นก่อน มีสถานะอะไรบ้าง ใช้บ่อยแค่ไหน
-- ทุกโหมด: "อะไรที่ทำให้ผลงานเนี้ยบแต่รู้สึกผิด" (ได้ข้อห้ามของเขาเอง)
+Ask 2–3 questions by mode. Skip any the brief/repo already answers.
+- **Persuade:** who acts, what must they believe first, what real evidence exists (numbers, customers, images).
+- **Operate:** what is the main job, what data must be seen first, what states exist, how often is it used.
+- All modes: "What would make the result polished but feel wrong?" (yields their own bans).
 
-**ห้ามเสนอหน้าตาในคำถาม** ทิศทางที่เอ่ยชื่อในคำถามคือทิศทางที่คำตอบจะยืนยัน งานที่ไม่มีคนตอบข้ามขั้นนี้
+**Never propose a look in a question.** A direction named in a question is the direction the answer will confirm. With no one to answer, skip this step.
 
-## หน้าใหม่ในโลกที่มีอยู่แล้ว: สุ่มโครง ไม่ใช่สุ่มโลก
+## New page in an existing world: randomize the structure, not the world
 
-หน้าใหม่ทั้งหน้าในแอปหรือเว็บที่มีโลกแล้ว (เช่นหน้า pricing ใหม่ หน้า settings ใหม่) รับโลกเดิม แต่ **โครงต้องไม่ใช่เทมเพลตของชนิดเนื้อหา**: เขียนโครงที่ต่างกันจริง 5–7 แบบ (อะไรนำ จัดพื้นที่อย่างไร อ่านลำดับไหน) ให้คะแนนความโหลแต่ละแบบ แล้วสุ่มด้วยเครื่องจากตัวที่ ≤ 40 แบบเดียวกับขั้น 3 ชนิดเนื้อหา (ตารางราคา รายการวันที่ ฟอร์ม) ไม่ได้ตัดสินโครง
+A whole new page in an app or site that already has a world (e.g. a new pricing page, a new settings page) inherits the world, but **the structure must not be the content type's template**: write 5–7 truly different structures (what leads, how space is divided, reading order), score each for genericness, then machine-randomize among those ≤ 40, as in step 3. Content type (price table, date list, form) does not decide structure.
 
-## ขั้นที่ 1: เขียนร่องที่ห้ามเดิน (rut)
+## Step 1: Write the rut to avoid
 
-ก่อนคิดทิศทาง เขียนสามบรรทัดนี้ให้ชัด แล้ว **ห้ามนำไปเป็นตัวเลือก**:
+Before thinking of directions, write these three lines clearly, then **never use them as options**:
 
-- **หน้าที่หมวดนี้ส่งเสมอ** เช่น SaaS: hero กลาง + การ์ด 3 ใบ, คลินิก: ฟ้าขาว + รูปหมอยิ้ม, ร้านกาแฟ: น้ำตาลครีม + เมล็ดกาแฟ
-- **ด้านตรงข้ามที่เดาได้** คือสิ่งที่คนคิดว่า "แหวกแนว" สำหรับหมวดนี้ (SaaS ที่ทำเป็นหนังสือพิมพ์, ร้านกาแฟที่ทำเป็น brutalist ดำเหลือง)
-- **เวอร์ชัน "หนี AI"** ของหมวดนี้ (ดู 4 หน้าตาด้านล่าง)
+- **The page this category always ships**, e.g. SaaS: centered hero + 3 cards; clinic: blue-white + smiling doctor photo; coffee shop: brown-cream + coffee beans.
+- **The predictable opposite**: what people think is "unconventional" for this category (SaaS as a newspaper, coffee shop as black-yellow brutalist).
+- **The "escape AI" version** of this category (see the 4 looks below).
 
-ถ้า brief หรือชื่อโปรดักต์มีภาพในตัว (ชื่อ "Lighthouse", โปรดักต์เกี่ยวกับหนังสือ) การตีความตรงตัวนับเป็นร่องด้วย ใช้ได้ไม่เกิน 1 ตัวเลือก
+If the brief or product name carries a built-in image (name "Lighthouse", a product about books), the literal reading also counts as a rut. Allow it as at most 1 option.
 
-## ขั้นที่ 2: ไล่ 7 โลกจากวัฒนธรรมของคนใช้
+## Step 2: List 7 worlds from the users' culture
 
-จากโลกของ **คนใช้** (ไม่ใช่ของหมวดโปรดักต์) ลิสต์ 7 ระบบภาพ สิ่งของ สถานที่ หรือพิธีที่คนกลุ่มนี้คุ้นจนหลับตาเห็น แต่ละตัวมี:
+From the world of the **users** (not of the product category), list 7 visual systems, objects, places or rituals this group knows with eyes closed. Each has:
 
-- **ทำไม** มันสื่อถึงคนกลุ่มนี้ และ **โลกนี้ทำให้ของที่ขายหรืองานหลักดูน่าอยากได้หรืออ่านง่ายขึ้นอย่างไร** (สีและวัสดุที่ทำให้ขนมดูอร่อย, ตัวอักษรที่ทำให้ตารางอ่านไกลได้) ชี้ไม่ได้ = โลกนั้นเป็นแค่ฉาก ตัดออก โลกที่ต้องแปลงร่าง control ให้เป็นของประกอบ (checkbox เป็นชั้นปิ่นโต ตัวเลือกบัตรเป็นหน้าเทป) ถึงจะเข้ากัน = ชุดคอสเพลย์ ให้ความโหลเพิ่ม 20
-- **ระยะจากที่เกิดเหตุ** 0 = ของที่ลูกค้าหรือคนใช้เห็นในที่และเวลาของงานนี้จริง (ป้ายหน้าร้าน ใบสั่งงานของออฟฟิศนี้ แม่น้ำที่งานจัด) 1 = วัฒนธรรมเดียวกันแต่คนละที่ 2 = ยืมจากอาชีพหรือสถานที่อื่น (ป้ายทางหลวงให้ทีมช่างโซลาร์ ป้ายท่าเรือให้งานดนตรี) ระยะ 1 ให้ความโหลเพิ่ม 10 ระยะ 2 เพิ่ม 25 กรรมการคนจริงอ่านของยืมว่า "ฝืน" ทันที
-- **หน้าตา** พื้นและสีหลัก เสียงของตัวอักษร และลายเซ็นที่ทำให้จำได้ (1 บรรทัด)
-- **ภาพใหญ่ในจอแรก** เขียนเป็นภาพที่วาดได้ 1 บรรทัด: วัตถุหรือมวลสีอะไร ใหญ่แค่ไหน (≥ 40% ของจอ) ทำจากอะไรใน CSS (บล็อกสีเต็มจอ ตัวเลขหรือคำยักษ์ ภาพสินค้าจริง แผนที่ ตาราง) ให้คะแนน 1–3: 3 = คนที่ไม่เคยเห็นหน้านี้จำภาพนั้นได้หลังปิดจอ 2 = สวยแต่เป็นแถบหรือลวดลายรอบเนื้อหา 1 = ต้องอธิบายถึงจะเห็น โลกที่ใกล้ที่เกิดเหตุมักได้แค่ 2 ถ้าตีความเป็นลวดลาย ให้หาส่วนของมันที่ใหญ่ที่สุดในชีวิตจริง (ป้ายผ้าหน้างานทั้งผืน ไม่ใช่มุมป้าย) ก่อนให้คะแนน
-- **ความโหล (0–100)** ประเมินว่า AI ตัวอื่นที่ได้ brief นี้จะเลือกโลกนี้กี่เปอร์เซ็นต์ ให้ตัวเลขตรง ๆ ไม่ต้องสุภาพ
+- **Why** it speaks to this group, and **how this world makes the product or main job more desirable or more readable** (colors and materials that make sweets look tasty; type that makes a timetable readable from afar). Can't point to it = the world is just scenery; cut it. A world that only fits by turning controls into props (checkboxes as ปิ่นโต (stacked tiffin) tiers, card options as cassette sides) = costume; add 20 to genericness.
+- **Distance from the scene**: 0 = things customers or users actually see at the place and time of this work (the shopfront sign, this office's work orders, the river the event is on); 1 = same culture, different place; 2 = borrowed from another trade or place (highway signs for a solar crew, port signage for a music event). Distance 1 adds 10 to genericness, distance 2 adds 25. Real judges read borrowings as "forced" at once.
+- **Look**: ground and main colors, voice of the type, and the recognizable signature (1 line).
+- **Big first-viewport image**: write it as a drawable image in 1 line: what object or color mass, how big (≥ 40% of the viewport), made of what in CSS (full-screen color block, giant number or word, real product photo, map, table). Score 1–3: 3 = someone who never saw the page remembers the image after closing it; 2 = pretty but a strip or pattern around content; 1 = needs explaining to be seen. Worlds near the scene often get only 2 when read as pattern; find their largest real-life part (the whole event banner, not its corner) before scoring.
+- **Genericness (0–100)**: estimate what percent of other AIs given this brief would pick this world. Give a blunt number, no politeness.
 
-ที่มาของโลกที่ดี: **ของที่บอกค่าหรือเวลาจริงของเรื่องนี้** (เสาวัดระดับน้ำ แผนที่ ปฏิทิน ใบสั่ง ตารางเวลา หน้าตัดของตัวสินค้า) ในการทดสอบของเรา โลกแบบนี้ได้คะแนนสูงสุดเพราะภาพใหญ่กับข้อมูลเป็นชิ้นเดียวกัน ส่วนป้าย แบนเนอร์ และฉากเวที มักออกมาเป็นกล่องตัวหนังสือหรือชุดแต่งตัว ได้ต่ำสุด, ประเพณีกราฟิกและสิ่งพิมพ์ที่คนกลุ่มนี้อ่านทุกวัน (ฉลาก ตั๋ว ใบเสร็จ แบบฟอร์ม สูจิบัตร ปกเทป ระบบอัตลักษณ์ ข้อมูลกราฟิก), สถานที่และพิธี, หน้าตาของเรื่องนี้ก่อนมีเว็บ, และ "ถ้าโปรดักต์นี้เป็นวัตถุที่จับได้ มันคืออะไร" ระบบนามธรรมที่ตั้งชื่อได้ (โปสเตอร์สวิส, มาตรฐานเอกสารราชการ) ก็นับเป็นโลกได้
+Sources of good worlds: **things that show real values or time for this subject** (water-level gauges, maps, calendars, order slips, timetables, product cross-sections). In our tests these scored highest because the big image and the data are one piece; signs, banners and stage sets tend to come out as text boxes or costumes and score lowest. Also: graphic and print traditions this group reads daily (labels, tickets, receipts, forms, programs, cassette covers, identity systems, infographics), places and rituals, how this subject looked before the web, and "if this product were a physical object, what would it be". Nameable abstract systems (Swiss poster, government document standards) count as worlds too.
 
-กติกา:
-- **ต้องข้ามอย่างน้อย 3 ตระกูลวัสดุ** (เช่น กระดาษพิมพ์ / โลหะและป้าย / ผ้าและงานฝีมือ / แสงและจอ / พื้นที่และสถาปัตยกรรม / ธรรมชาติ) ถ้าเกิน 3 จาก 7 อยู่ตระกูลเดียว แปลว่ายังติดอยู่กับสิ่งของที่เห็นชัดที่สุดของเรื่อง ขุดต่อ
-- **หน้า Operate / Read:** ห้ามเอาโลกมาจากเครื่องมือที่คนใช้ทำงานอยู่ (terminal ให้ dev, ออสซิลโลสโคปให้วิศวกร) เพราะได้ "ชุดคอสเพลย์" ของเครื่องมือ
-- **หน้า Persuade / Experience:** เครื่องมือที่คนใช้นับเป็นร่อง ใช้ได้ไม่เกิน 1 ตัว
-- ตัวที่ซ้ำกันเกือบหมดนับเป็นตัวเดียว
-- ตัดตัวที่แบกความจริงของโปรดักต์ไม่ได้ (คำอ้าง ฟีเจอร์ ข้อมูลที่ไม่มีจริง) ก่อนสุ่ม ไม่ใช่หลังสุ่ม
+Rules:
+- **Span at least 3 material families** (e.g. printed paper / metal and signage / fabric and craft / light and screens / space and architecture / nature). If more than 3 of 7 share one family, you are still stuck on the subject's most obvious object; dig further.
+- **Operate / Read pages:** never take a world from the tools users already work in (terminal for devs, oscilloscope for engineers); it yields a "costume" of the tool.
+- **Persuade / Experience pages:** the users' tools count as a rut; allow at most 1.
+- Near-duplicates count as one.
+- Cut any that can't carry the product's truth (claims, features, data that don't exist) before randomizing, not after.
 
-## ขั้นที่ 3: สุ่มจริง ไม่ใช่เลือกเอง
+## Step 3: Randomize for real, don't choose
 
-นี่คือขั้นที่สำคัญที่สุด ห้ามข้ามแม้รีบ:
+This is the most important step. Never skip it, even in a hurry:
 
-1. คัดตัวที่ผ่านขั้น 2 มี **ความโหล ≤ 40** และ หน้า Persuade / Experience ต้องได้ **ภาพใหญ่ในจอแรก = 3** (ถ้าเหลือน้อยกว่า 3 ตัว ใช้ครึ่งล่างของรายการตามความโหลที่ได้ภาพใหญ่ ≥ 2) หน้า Operate / Read ไม่ใช้เกณฑ์ภาพใหญ่ จุดโฟกัสของมันอยู่ใน `modes.md` โลกที่เป็นธรรมชาติแต่ไม่มีภาพใหญ่ได้หน้าที่ดูเรียบร้อยแต่ไม่มีใครจำ
-2. **สุ่มด้วยเครื่อง** ห้ามสุ่มในหัว เพราะโมเดล "สุ่ม" ได้เลขเดิมซ้ำ:
+1. Shortlist step-2 survivors with **genericness ≤ 40**; Persuade / Experience pages also need **big first-viewport image = 3** (if fewer than 3 remain, use the lower half of the list by genericness among those with big image ≥ 2). Operate / Read pages skip the big-image criterion; their focal point is in `modes.md`. A natural world with no big image gives a tidy page nobody remembers.
+2. **Randomize by machine**, never in your head; a model "randomizing" repeats the same number:
    ```bash
-   node -e "console.log(1 + require('crypto').randomInt(N))"   # N = จำนวนตัวที่คัดไว้
+   node -e "console.log(1 + require('crypto').randomInt(N))"   # N = number shortlisted
    ```
-   ไม่มี node: `shuf -i 1-N -n 1` หรือ `python3 -c "import secrets;print(1+secrets.randbelow(N))"` ไม่มีเครื่องมือเลย: ใช้หลักวินาทีของเวลาปัจจุบัน mod N แล้วบอกในรายงาน
-3. ตัวที่ได้คือ **ทิศทางที่ได้รับมอบหมาย (assigned)** จดผลสุ่มไว้ใน FORM ของ contract
-4. **ยกระดับ** — เอาตัวเลือกอันดับ 1 ของคุณเอง (ตัวที่ "รู้สึกใช่ที่สุด") มาเทียบ 2 แกน: คนใช้รู้สึกว่าเป็นของเขาไหม และโปรดักต์เข้าใจง่ายไหม แล้วหา **วินัย 1 ข้อ** ที่ตัวนั้นมีแต่ assigned ยังไม่มี (ความกล้าของสี ความแน่นของกริด ความซื่อตรงของโครง) ใส่เพิ่มให้ assigned เขียนเป็นบรรทัดของมันเอง ยืมวินัย ห้ามยืมเสื้อผ้า (ฟอนต์ เงาปุ่ม ลวดลายของอีกตัว ไม่นับเป็นวินัย)
+   No node: `shuf -i 1-N -n 1` or `python3 -c "import secrets;print(1+secrets.randbelow(N))"`. No tools at all: use the current time's seconds mod N and say so in the report.
+3. The result is the **assigned direction**. Record the draw in the contract's FORM.
+4. **Elevate**: compare your own #1 pick (the one that "feels most right") on 2 axes: do users feel it is theirs, and is the product easy to understand. Find **1 discipline** it has that assigned lacks (color boldness, grid tightness, structural honesty) and add it to assigned, written as its own line. Borrow discipline, never clothes (the other's fonts, button shadows, patterns do not count as discipline).
 
-ข้ามการสุ่มได้กรณีเดียว: ผู้ใช้หรือ brief ปักทิศทางไว้ครบทั้ง "โลก" และ "จอแรก" ด้วยคำที่ยกมาอ้างได้ จด `สุ่ม: ไม่ได้สุ่ม (ปักไว้: "<คำของผู้ใช้>")` ปักแค่บางส่วน (เช่นบอกแค่สี) ยังต้องสุ่มในแกนที่ว่าง **โลกที่ปักไว้ ปักแค่โลก ไม่ได้ปักเวอร์ชันที่นุ่มที่สุดของมัน** ทำให้เต็มความเข้มที่โลกนั้นมี
+Skip randomizing in one case only: the user or brief pins both "world" and "first viewport" in quotable words. Record `random: not randomized (pinned: "<user's words>")`. Partially pinned (e.g. only color): still randomize the open axes. **A pinned world pins only the world, not its softest version.** Take it to the full intensity that world has.
 
-สุ่มใหม่ได้เมื่อ assigned แบกความจริงหรืองานของโปรดักต์ไม่ได้ ระบุเหตุผลเชิงข้อเท็จจริง **รสนิยมไม่ใช่เหตุผล** ("ไม่ค่อยชอบ" คือค่าเฉลี่ยกำลังดึงกลับ)
+Re-randomize only when assigned cannot carry the product's truth or job; state a factual reason. **Taste is not a reason** ("I don't really like it" is the average pulling back).
 
-## ขั้นที่ 4: เสนอให้ผู้ใช้เลือก
+## Step 4: Offer the user a choice
 
-แสดง 3 ตัวเลือก ภาษาคนธรรมดา (ชื่อสั้น 2–3 คำ + ประโยคเดียวว่าหน้าตาเป็นยังไง เช่น "ป้ายรถเมล์: ตัวใหญ่ สีเหลืองดำ อ่านจากไกลได้"):
+Show 3 options in plain language (short 2–3 word name + one sentence on how it looks, e.g. "ป้ายรถเมล์: ตัวใหญ่ สีเหลืองดำ อ่านจากไกลได้"):
 
-1. **ทิศทางที่สุ่มได้** (ยกระดับแล้ว) — วางเป็นตัวแรกเสมอ
-2. **ตัวเลือกที่แข็งที่สุดอีกตัว** — ตัวโปรดของคุณ ถ้าไม่ใช่ตัวที่สุ่มได้ พร้อมบอกตรง ๆ ถ้ามันคุ้นตา
-3. **แบบปกติของวงการ** — หน้าตามาตรฐานของหมวดนี้ ทำแบบเต็มฝีมือ ไม่ประชด เป็นทางออกของผู้ใช้ ไม่ใช่ของคุณ ห้ามแนะนำมัน
+1. **The randomized direction** (elevated) — always first.
+2. **The other strongest option** — your favorite, if it isn't the randomized one; say plainly if it is familiar.
+3. **The industry-standard version** — the category's standard look, done with full craft, not ironically. It is the user's exit, not yours. Never recommend it.
 
-ถ้าผู้ใช้เลือกแบบปกติ: ถามชื่อโปรดักต์ 2–3 ตัวที่อยากให้อยู่ระดับเดียวกัน แล้วทำตามมาตรฐานนั้นเต็มฝีมือ ไม่แอบใส่ลูกเล่น
+If the user picks the standard: ask for 2–3 products they want to match, then meet that standard with full craft. No sneaked-in gimmicks.
 
-ทำงานแบบไม่มีคนตอบ (agent รันเอง, ผู้ใช้บอก "ทำเลย"): สร้างทิศทางที่สุ่มได้ แล้วบอกในรายงานว่าอีก 2 ตัวคืออะไร
+Working with no one to answer (agent running alone, user says "just do it"): build the randomized direction, and name the other 2 in the report.
 
-## ขั้นที่ 5: ตัดสินโลก (สี ฟอนต์ สว่างหรือมืด)
+## Step 5: Decide the world (color, fonts, light or dark)
 
-**กลยุทธ์สี เลือกก่อนเลือกสี:**
+**Color strategy, chosen before colors:**
 
-| กลยุทธ์ | คือ | เหมาะกับ |
+| Strategy | What | Fits |
 | --- | --- | --- |
-| Restrained | สีกลางย้อมจากโลก + accent เดียว | Operate, Read (สียังต้องทำงานจริง ไม่ใช่แค่จืด) |
-| Committed | สีอิ่มสีเดียวครอง 30–60% ของพื้นที่ | Persuade, Experience |
-| Full palette | 3–4 สีที่มีบทบาทตั้งชื่อได้ | Persuade, Experience, ข้อมูลหลาย series |
-| Drenched | ทั้งหน้าคือสีนั้น | Persuade, Experience |
+| Restrained | Neutrals tinted from the world + one accent | Operate, Read (color must still do real work, not just be bland) |
+| Committed | One saturated color owns 30–60% of the area | Persuade, Experience |
+| Full palette | 3–4 colors with nameable roles | Persuade, Experience, multi-series data |
+| Drenched | The whole page is that color | Persuade, Experience |
 
-หน้า Persuade / Experience มีสิทธิ์ใช้กลยุทธ์ที่กล้า ถ้า brief ไม่ห้ามให้ใช้ สีตัดสินที่ระดับหน้า: บล็อกสีครองทั้งพื้นที่ ไม่ใช่ accent จุดเล็ก ๆ บนพื้นเทา **"accent เดียวใช้น้อย" ทุกงานคือที่มาของหน้ามาตรฐานจืด ๆ** มันเป็นค่าเริ่มต้นของ Restrained เท่านั้น
+Persuade / Experience pages may use bold strategies unless the brief forbids it. Color is decided at page level: color blocks own whole areas, not small accent dots on gray. **"One accent, used sparingly" on every job is the source of bland standard pages.** It is the default of Restrained only.
 
-**สว่างหรือมืดไม่มีค่าเริ่มต้น:** เขียน 1 ประโยคว่าใครใช้ ที่ไหน แสงรอบตัวแบบไหน แล้วให้ประโยคนั้นตอบ (ช่างในร้านตอนบ่ายแดดส่อง ≠ คนดูซีรีส์บนเตียงตอนตีหนึ่ง) ห้ามเลือกตามหมวด ("dev tool ต้องมืด") ใส่ประโยคนี้ใน OWN-WORLD ด้วย คำตอบหมายถึงพื้นที่ที่คนอ่านและกรอก ถ้าจอแรกมีบล็อกสีเข้มใหญ่ทั้งที่ตอบว่าสว่าง ให้บอกว่าบล็อกนั้นมีไว้ทำอะไร
+**Light or dark has no default:** write 1 sentence on who uses it, where, in what ambient light, and let that sentence answer (a mechanic in a shop in afternoon sun ≠ someone watching a series in bed at 1 a.m.). Never choose by category ("dev tools must be dark"). Put this sentence in OWN-WORLD too. The answer means the area where people read and type. If the first viewport has a large dark color block though the answer is light, say what the block is for.
 
-**สีหนึ่งสีมีบทบาทเดียว:** สีที่บอกตัวตน (หมอ สาขา หมวด) ต้องห่างจากสีสถานะทั้งโทนและความหมาย และมีชื่อกำกับเสมอ ห้ามให้สีอย่างเดียวบอกว่าเป็นใคร สีที่โลกยืมมาพร้อมความหมายเดิม (เขียว-เหลือง-ส้มของเกณฑ์สุขภาพ แดงของสัญญาณ) ใช้ได้เฉพาะเมื่อความหมายนั้นตรงกับในหน้า
+**One color, one role:** a color that marks identity (doctor, branch, category) must be far from status colors in both hue and meaning, and always carries a label. Never let color alone say who. Colors the world borrows with their original meaning (green-yellow-orange of health thresholds, red of signals) are allowed only when that meaning matches the page.
 
-**ฟอนต์ เลือกเหมือนเลือกสิ่งของจากโลกนั้น:**
-- Operate / Read: system stack หรือฟอนต์ UI ทำงานหนักใช้ได้ดี ความคุ้นเคยคือข้อดี
-- Persuade / Experience: ต้องมีมุมมอง ฟอนต์ต่อไปนี้คือ **ฟอนต์ติดปาก AI** หยิบเมื่อไหร่แปลว่าหยุดหาแล้ว: Inter (เป็น display), Poppins, Geist, Manrope, Plus Jakarta Sans, DM Sans, DM Serif, Outfit, Syne, Space Grotesk, Space Mono, IBM Plex, Instrument Sans, Instrument Serif, Fraunces, Playfair Display, Cormorant, Lora, Crimson, Newsreader, และฝั่งไทย Kanit, Prompt, Mitr, IBM Plex Sans Thai, Noto Sans Thai (สองตัวหลังใช้กับเนื้อความ Operate/Read ได้ แต่ไม่ใช่เสียงของแบรนด์)
-- จะใช้ฟอนต์ในลิสต์นั้นต้องมีเหตุผลที่ฟอนต์อื่นตอบไม่ได้ และ **"เข้ากับเรื่อง" ไม่ใช่เหตุผล** (หนังสือ→serif, งานฝีมือ→ลายมือ, เทค→mono คือความเชื่อมโยงที่ลิสต์นี้มีไว้ทำลาย)
-- วิธี: ลิสต์ 4–5 ฟอนต์ที่ฟังเหมือนเสียงของโลกที่ได้ (นอกลิสต์ข้างบน ใช้ Google Fonts, Fontshare, Cadson Demak, f0nt.com ได้) แล้ว **สุ่มด้วยเครื่องอีกครั้ง** แบบขั้นที่ 3 งานไทยตรวจว่ามีน้ำหนักครบตาม `thai-typography.md` ลิสต์เฉพาะฟอนต์ที่รู้หน้าตาจริง เขียนข้างแต่ละตัวว่าเป็นทรงแบบไหน (หัวกลม ไม่มีหัว ทรงเหลี่ยม ลายมือ ตัวประดิษฐ์) ตัวที่ไม่แน่ใจตัดออก **ถ้าสุ่มได้ทรงลายมือหรือตัวประดิษฐ์** (Sriracha Srisakdi Pattaya Charm Mali Itim) ใช้มันได้แค่คำใหญ่จุดเดียวในจอแรก หัว section ชื่อในรายการ ราคา และปุ่มใช้ตัวพิมพ์ที่อ่านง่าย ห้ามเงาซ้อนหลายชั้นหรือขอบสองสีแบบ WordArt แล้วใส่ฟอนต์ที่ได้พร้อมทรงของมันใน OWN-WORLD ห้ามอ้างว่าฟอนต์เป็นสิ่งที่มันไม่ใช่
+**Fonts, chosen like picking an object from that world:**
+- Operate / Read: a system stack or a workhorse UI font works well; familiarity is a strength.
+- Persuade / Experience: needs a point of view. These are **AI reflex fonts**; reaching for one means you stopped looking: Inter (as display), Poppins, Geist, Manrope, Plus Jakarta Sans, DM Sans, DM Serif, Outfit, Syne, Space Grotesk, Space Mono, IBM Plex, Instrument Sans, Instrument Serif, Fraunces, Playfair Display, Cormorant, Lora, Crimson, Newsreader, and on the Thai side Kanit, Prompt, Mitr, IBM Plex Sans Thai, Noto Sans Thai (the last two are fine for Operate/Read body text, but are not a brand voice).
+- Using a font from that list needs a reason no other font can meet, and **"fits the subject" is not a reason** (books→serif, crafts→handwriting, tech→mono are the associations this list exists to break).
+- Method: list 4–5 fonts that sound like the chosen world's voice (outside the list above; Google Fonts, Fontshare, Cadson Demak, f0nt.com allowed), then **machine-randomize again** as in step 3. For Thai work, check weights are complete per `thai-typography.md`. List only fonts whose real look you know; beside each write its form (looped, loopless, square, handwritten, decorative). Cut any you're unsure of. **If the draw is handwritten or decorative** (Sriracha Srisakdi Pattaya Charm Mali Itim), use it only for one big word in the first viewport; section heads, list names, prices and buttons use a readable text face. No stacked multi-layer shadows or two-color WordArt outlines. Put the drawn font and its form in OWN-WORLD. Never claim a font is something it isn't.
 
-## ขั้นที่ 6: Direction contract (เขียนก่อนโค้ด)
+## Step 6: Direction contract (write before code)
 
-7 ช่อง สั้น ๆ รวมราว 190 คำ เก็บในหัวข้อ 8 ของไฟล์ requirements (agentic-engineering) หรือไฟล์ brief ของหน้า **ห้ามใส่ลงโค้ดที่ส่งไปเบราว์เซอร์** (comment, data-*, meta, JSON-LD)
+7 fields, short, about 190 words total. Store in section 8 of the requirements file (agentic-engineering) or the page's brief file. **Never put it in code shipped to the browser** (comment, data-*, meta, JSON-LD).
 
-- **THESIS** — ความคิดเดียวที่หน้านี้เป็นเจ้าของ และค่าเริ่มต้นของหมวดที่มันปฏิเสธ
-- **OWN-WORLD** — ชุดสีและภาษาของ component ที่จำได้ **แม้เอาเนื้อหาออกหมด**
-- **STORY** — คนดูเข้าใจอะไร เชื่ออะไร แล้วทำอะไร
-- **FIRST VIEWPORT** — องค์ประกอบของจอแรกแบบแน่นอน: จุดโฟกัสเดียวคืออะไรและกินพื้นที่เท่าไร (≥ 40% ของจอ ต้องชนะเมื่อมองแบบตาพร่า) อะไรอยู่ไหน สเกลเท่าไร ปุ่มหลักอยู่ตรงไหน (Persuade: ทางเข้า action ≤ 25% ของจอ คือปุ่มเด่นหนึ่งปุ่มหรือช่องเริ่ม 1–2 ช่อง ฟอร์มเต็มอยู่ถัดลงไป) และข้อมูลไหนเป็นตัวอย่างที่ต้องให้ใครยืนยัน สิ่งที่ระบบยังไม่ได้ทำจริง (ยืนยันนัด ออกเลข อนุมัติ) ห้ามแสดงเหมือนทำแล้ว (Operate: เขียน shell ก่อน nav พื้นที่งาน ข้อมูลที่อ่านก่อน สถานะว่าง โหลด ผิดพลาด แล้วค่อยบอกว่า signature move ซึ่งตั้งชื่อให้จับต้องได้อยู่ตรงไหน)
-- **FORM** — โลกที่ได้ ลำดับในรายการ 7 ตัว ความโหล และผลสุ่ม (`สุ่ม: 3/5 ด้วย crypto.randomInt`) หรือ `ไม่ได้สุ่ม (ปักไว้: "...")`
-- **DOSE** — ท่าเด่นอยู่ที่ไหน (1–2 จุด เช่นการ์ดนัดในจอแรก) และส่วนที่เหลือใช้อะไร (พื้น ตัวอักษร เส้นของโลกแบบเงียบ) สีอิ่มหรือลวดลายที่โผล่ทุก section คือดัง ไม่ใช่กล้า ฟอร์ม ตาราง และข้อความยาวอยู่บนพื้นกลางของโลกเสมอ แม้ใช้ Drenched
-- **FINISH** — คัดตามนี้: "ยังไม่ผ่านการตรวจแยกและยังไม่ได้บันทึก DESIGN.md = ยังไม่เสร็จ"
+- **THESIS** — the one idea this page owns, and the category default it rejects.
+- **OWN-WORLD** — palette and component language recognizable **even with all content removed**.
+- **STORY** — what the viewer understands, believes, then does.
+- **FIRST VIEWPORT** — exact first-viewport composition: what the single focal point is and how much space it takes (≥ 40% of the viewport, must win at a squint), what sits where, at what scale, where the primary button is (Persuade: action entry ≤ 25% of the viewport, one prominent button or 1–2 start fields; the full form further down), and which data is sample data someone must confirm. Never show what the system doesn't really do yet (confirm booking, issue number, approve) as done. (Operate: write shell before nav, work area, data read first, empty, loading and error states, then say where the concretely named signature move sits.)
+- **FORM** — the chosen world, its position in the list of 7, genericness, and the draw (`random: 3/5 via crypto.randomInt`) or `not randomized (pinned: "...")`.
+- **DOSE** — where the loud move lives (1–2 spots, e.g. the appointment card in the first viewport) and what the rest uses (ground, type, the world's lines, quietly). Saturated color or pattern in every section is loud, not bold. Forms, tables and long text always sit on the world's neutral ground, even with Drenched.
+- **FINISH** — copy this: "Not through the separate review and not recorded in DESIGN.md = not done."
 
-ช่องไหนอ่านแล้วเป็นแค่อารมณ์ ("อบอุ่น น่าเชื่อถือ") แปลว่ายังไม่ได้ตัดสินใจ กลับไปเขียนใหม่
+Any field that reads as mere mood ("warm, trustworthy") means no decision yet; rewrite it.
 
-## ขั้นที่ 7: ตรวจตัวเองก่อนลงมือ
+## Step 7: Self-check before building
 
-**การทดสอบการเดา:** ถ้ามีคนเดาหน้าตาของงานได้จากหมวดโปรดักต์อย่างเดียว **หรือจากหมวดโปรดักต์ + "พยายามไม่ให้ดูเป็น AI"** = ไม่ผ่าน กลับไปขั้น 3
+**The guess test:** if someone could guess the look from the product category alone, **or from product category + "trying not to look AI"** = fail; go back to step 3.
 
-**4 หน้าตาที่อิ่มตัว** (ถูกต้องเมื่อ brief ขอ ถ้า brief ปล่อยว่างแล้วไปลงตรงนี้ = การตรวจตัวเองล้มเหลว):
-1. พื้นครีมอุ่น + serif display contrast สูง + accent ส้มดินเผาหรือแดงสัญญาณ
-2. พื้นเกือบดำ + accent นีออนสีเดียว + ขอบเรือง
-3. บรรณาธิการแบบหนังสือพิมพ์: เส้นบาง serif ตัวเอียงเป็นหัวข้อ label mono ตัวเล็กเว้นช่องไฟ
-4. หมึกสีอิ่มแบน + กล่องดำ + เงาแข็งแบบ offset + display ตัวหนาบีบ
+**4 saturated looks** (correct when the brief asks; landing here when the brief left it open = self-check failed):
+1. Warm cream ground + high-contrast serif display + terracotta or signal-red accent
+2. Near-black ground + single neon accent + glowing borders
+3. Newspaper editorial: hairlines, italic serif headings, small letter-spaced mono labels
+4. Flat saturated ink + black boxes + hard offset shadows + bold condensed display
 
-**นิสัยของ Claude เอง:** เรื่องที่อุ่น เกี่ยวกับหนังสือ ครอบครัว หรือเด็ก มักออกมาเป็นพื้นครีม serif ตัวเอียง แสงตะเกียง แม้ทิศทางไม่ได้ขอ ถือว่าชุดสีแรกที่ผุดขึ้นมา **ถูกใช้ไปแล้ว** ถ้า OWN-WORLD ของหน้า Persuade ที่ brief ไม่ได้ปักมีคำว่า ครีม กระดาษ parchment งาช้าง หรือแสงตะเกียง ให้ทำใหม่จากวัสดุที่สีอิ่มของโลกนั้นก่อน (โลกของหนังสือมีผ้าปก ด้ายเย็บ ปกหุ้ม กระดาษรองปก ที่สีจัดได้ทั้งสเปกตรัม กระดาษครีมเป็นแค่มุมเล็กที่สุด)
+**Claude's own habit:** warm subjects, books, family or children tend to come out as cream ground, italic serif, lamplight, even when the direction didn't ask. Treat the first palette that comes to mind as **already used**. If OWN-WORLD of an unpinned Persuade page contains cream, paper, parchment, ivory or lamplight, redo it from that world's saturated materials first (the world of books has cloth covers, binding thread, dust jackets, endpapers in the full spectrum; cream paper is its smallest corner).
 
-**ลวดลายไม่ล้างกริดโหล:** การ์ดเท่ากัน 4 ใบที่แต่งเป็นแสตมป์หรือป้ายยังเป็นกริดการ์ดเท่ากัน ขนาดและตำแหน่งต้องมาจากความสำคัญของเนื้อหา
+**Pattern doesn't wash a generic grid:** 4 equal cards dressed as stamps or signs are still an equal card grid. Size and position must come from content importance.
 
-**ข้อจำกัดเชิงลบไม่ได้ห้ามพลังงาน:** brief ที่บอก "ไม่เอา gamification ไม่เอาโฆษณาเกินจริง" ห้ามแค่อุปกรณ์เหล่านั้น ไม่ได้สั่งให้หน้าเงียบ และคำบรรยายพฤติกรรมโปรดักต์ ("ช่วยแบบเงียบ ๆ") ไม่ได้กำหนดพลังงานของหน้า
+**Negative constraints don't ban energy:** a brief saying "no gamification, no hype" bans only those devices; it does not order a quiet page. A description of product behavior ("helps quietly") does not set the page's energy.
