@@ -1,39 +1,39 @@
 # Performance
 
-**เราเป็นเจ้าของเรื่องราวของตัวเลข** ทุกการแก้ผูกกับการวัด ห้ามอ่าน source แทนการวัด
+**We own the story of the numbers.** Every fix is tied to a measurement. Never read source in place of measuring.
 
-มีสองแบบ:
-- **แก้ครั้งเดียว** มีความช้าที่วัดได้ ต้องหาและแก้เทียบ baseline
-- **ไต่ตัวเลข (hillclimb)** ดันตัวชี้วัดเดียวให้ดีขึ้นต่อเนื่องจนถึงเป้า วนสมมติฐานทีละข้อ
+Two kinds:
+- **One-off fix:** a measurable slowness to find and fix against a baseline.
+- **Hillclimb:** push one metric steadily to a target, one hypothesis at a time.
 
 ## แก้ครั้งเดียว
 
-1. **จับ baseline บน surface จริง** (trace, profile, เวลาของ flow ที่ผู้ใช้รอ) ตรวจ baseline และทุกตัวเลขหลังจากนี้ด้วย `references/benchmark.md`
-2. **สืบสวนเพื่อตั้งสมมติฐาน** ห้ามอ้างเพดาน performance โดยไม่ได้รันก่อน ลองตามลำดับ ถูกสุดก่อน แล้วหยุดเมื่อข้อแรก ๆ ถึงเป้าแล้ว:
-   1. ไม่ต้องทำ (หยุดงานที่ไม่มีใครใช้ผล ดีกว่าทำให้ถูกลง)
-   2. ทำ แต่ไม่ทำซ้ำ (cache, memo)
-   3. ทำให้น้อยลง
-   4. ทำทีหลัง (lazy, defer)
-   5. ทำตอนที่ผู้ใช้ไม่ได้รอ (background, prefetch)
-   6. ทำพร้อมกัน
-   7. ทำให้ถูกลง (อัลกอริทึม โครงสร้างข้อมูล)
-3. **วางแผนแก้จาก trace** ถ้าข้ามขอบฟังก์ชันให้ร่างแบบก่อน แก้ ตรวจ diff จับ trace หลังแก้ ลองทีละอย่าง ตรวจก่อนลองอย่างถัดไป
-4. **เทียบ artifact ด้วยเครื่องมือ** (แปลง JSON เข้า sqlite แล้ว query, diff) ไม่ใช่ดูด้วยตา "สรุปไม่ได้" หรือผิด surface ไม่ใช่ผ่าน
-5. ใส่ตัวเลขใน PR แล้วทำ `playbooks/delivery.md`
+1. **Capture a baseline on the real surface** (trace, profile, timing of the flow the user waits on). Check the baseline and every later number with `references/benchmark.md`.
+2. **Investigate to form a hypothesis.** Never claim a performance ceiling without running first. Try in order, cheapest first; stop once an early item hits the target:
+   1. Don't do it (stopping work nobody uses beats making it cheaper)
+   2. Do it, but not repeatedly (cache, memo)
+   3. Do less
+   4. Do it later (lazy, defer)
+   5. Do it when the user isn't waiting (background, prefetch)
+   6. Do it concurrently
+   7. Make it cheaper (algorithm, data structure)
+3. **Plan the fix from the trace.** If it crosses function boundaries, sketch the design first. Fix, review the diff, capture a post-fix trace. One thing at a time; verify before trying the next.
+4. **Compare artifacts with tools** (load JSON into sqlite and query, diff), not by eye. "สรุปไม่ได้" or wrong surface is not a pass.
+5. Put the numbers in the PR, then do `playbooks/delivery.md`.
 
-**รายงาน:** baseline, ตัวเลขหลังแก้, ส่วนต่าง, ตัวจำกัด (ทำไมไม่ดีกว่านี้สองเท่า), path ของ artifact
+**รายงาน:** baseline, post-fix number, delta, limiter (why not 2x better), artifact path.
 
 ## ไต่ตัวเลข (hillclimb)
 
-แจ้งผู้ใช้ก่อนเริ่มว่า hillclimb ใช้โควตามาก และตกลงเพดานจำนวนรอบ วินัยแกน: เปลี่ยนหนึ่งอย่าง วัดหนึ่งครั้ง เก็บหรือถอย ห้ามซ้อนการเปลี่ยนที่ยังไม่ได้ทดสอบ ห้ามอ้างว่าชนะจากการอ่านโค้ด
+Before starting, warn the user hillclimb uses a lot of quota and agree on a round cap. Core discipline: change one thing, measure once, keep or revert. Never stack untested changes. Never claim a win from reading code.
 
-1. **ทำความเข้าใจ workload ก่อนเลือกตัวชี้วัด** สืบสวนเป้าหมาย ระบุมิติของ workload ที่ขยับผลได้ (ขนาดข้อมูล ประวัติ state concurrency) เลือกเคสที่ทำให้อาการที่ผู้ใช้บ่นเกิดซ้ำ ถ้าไม่มีเคสไหนทำซ้ำได้ ให้แก้การทำซ้ำก่อน แล้วกำหนดตัวชี้วัดเดียว ทิศที่ถือว่าดีขึ้น และเงื่อนไขหยุดที่ตรวจได้ ซึ่งมีทั้งเป้าและจำนวนรอบขั้นต่ำ เช่น "ดีกว่า baseline อย่างน้อย 50% และลองอย่างน้อย 10 รอบ" (กันชนะเพราะโชคช่วงแรก)
-2. **สร้าง harness วัด พิสูจน์ว่ามันไวพอ แล้วแช่แข็ง** รัน workload ที่ต่างกันให้เห็นว่าเคสเป้าหมายแสดงอาการ และเคสง่ายแยกออกตามคาด ตรวจ harness ด้วย `references/benchmark.md` ให้มันพิมพ์จำนวน error และปริมาณงานที่ทำจริง หลังแช่แข็ง คำสั่งเดียวต้องให้ตัวเลข (median ของ N รอบ) บันทึก baseline และ test ชุดที่ต้องเขียวเสมอก่อนเปลี่ยนอะไร
-3. **เปิด decision log** (`references/decision-log.md`) แถวละการลอง ใช้ 6 คอลัมน์ปกติ: `phase` = รหัสการลอง (เช่น `h3`), `decision` = การเปลี่ยน, `why` = สมมติฐานและกลไก, `evidence` = `ก่อน → หลัง (ส่วนต่าง), test เขียว/แดง, commit`, `result` = `เก็บ` หรือ `ถอย` อ่าน log ก่อนลองทุกครั้ง ไม่ commit เข้า repo
-4. **ทุกสมมติฐานต้องระบุกลไก** เช่น "เลื่อน X ออกจาก boot path เพราะมันบล็อก first paint" ไม่ใช่ "ลอง memo อะไรสักอย่าง" เรียงตามลำดับ 7 ข้อข้างบน
-5. **วนทีละสมมติฐาน** แก้ในขอบเขตแคบ วัดก่อนและหลังด้วย harness ที่แช่แข็ง รัน test ชุดที่ต้องเขียว เก็บเฉพาะเมื่อตัวเลขขยับเกิน noise และ test เขียว ไม่งั้นถอยทั้งหมด commit ละหนึ่งการแก้ที่เก็บ stage เฉพาะไฟล์ที่แก้ (`git add <files>` ห้าม `-A`) บันทึก log ทุกครั้งทั้งเก็บและถอย ลองขนานเฉพาะเมื่อผู้ใช้สั่ง แต่ละตัวใน worktree ของตัวเอง
-6. **ดันผ่านที่ราบแรก** ถอยติดกันหลายรอบ ให้เปลี่ยนหมวด รวมข้อที่เกือบได้ อ่าน source ใหม่ หรือลองอะไรที่แรงกว่า ความถูกต้องและความเรียบง่ายสำคัญกว่าตัวเลข ถอยการชนะที่ทำพฤติกรรมพัง เก็บการทำให้ง่ายที่ตัวเลขเท่าเดิม
-7. **หยุดเมื่อถึงเงื่อนไข** หรือไอเดียที่เหลือได้น้อยไม่คุ้ม ห้ามลดเงื่อนไขเพื่อให้ถึง ห้ามเลิกขณะยังมีสมมติฐานถูก ๆ ที่ยังไม่ลอง ติดจริงให้บอก ไม่วนเปล่า
-8. ทำ `playbooks/delivery.md` โดยเรียง commit ตามลำดับที่ชนะ
+1. **Understand the workload before choosing the metric.** Investigate the goal, identify workload dimensions that move results (data size, state history, concurrency), and pick a case that reproduces the user's complaint. If nothing reproduces, fix reproduction first. Then define one metric, which direction is better, and a checkable stop condition with both a target and a minimum round count, e.g. "at least 50% better than baseline and at least 10 rounds tried" (guards against early lucky wins).
+2. **Build the measurement harness, prove it is sensitive enough, then freeze it.** Run differing workloads to show the target case exhibits the symptom and easy cases separate as expected. Check the harness with `references/benchmark.md`; make it print error count and actual work done. Once frozen, one command must yield the number (median of N runs). Record the baseline and the must-stay-green test set before changing anything.
+3. **Open a decision log** (`references/decision-log.md`), one row per attempt, using the normal 6 columns: `phase` = attempt id (e.g. `h3`), `decision` = the change, `why` = hypothesis and mechanism, `evidence` = `ก่อน → หลัง (ส่วนต่าง), test เขียว/แดง, commit`, `result` = `เก็บ` or `ถอย`. Read the log before every attempt. Don't commit it to the repo.
+4. **Every hypothesis names a mechanism**, e.g. "move X out of the boot path because it blocks first paint", not "try memoizing something". Order by the 7-item list above.
+5. **Loop one hypothesis at a time.** Narrow-scope fix; measure before and after with the frozen harness; run the must-stay-green tests. Keep only if the number moves beyond noise and tests are green; otherwise revert fully. One commit per kept fix; stage only edited files (`git add <files>`, never `-A`). Log every attempt, kept or reverted. Parallel attempts only when the user says so, each in its own worktree.
+6. **Push past the first plateau.** After several consecutive reverts, switch category, combine near-misses, reread source, or try something bolder. Correctness and simplicity outrank the number: revert wins that break behavior; keep simplifications with equal numbers.
+7. **Stop when the condition is met** or remaining ideas aren't worth it. Never lower the condition to reach it. Never quit while cheap untried hypotheses remain. If truly stuck, say so; don't spin.
+8. Do `playbooks/delivery.md`, ordering commits by win order.
 
-**รายงาน:** ตัวชี้วัดและเป้า baseline → ผลสุดท้ายพร้อม % จำนวนรอบ (เก็บ/ถอย) การแก้ที่เก็บบรรทัดละข้อ path ของ decision log และไอเดียที่ดีที่สุดถ้าจะไปต่อ
+**รายงาน:** metric and target, baseline → final with %, round count (kept/reverted), kept fixes one per line, decision-log path, and the best next idea if continuing.

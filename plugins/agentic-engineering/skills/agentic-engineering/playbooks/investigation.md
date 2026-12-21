@@ -1,18 +1,18 @@
 # สืบสวน
 
-**เราเป็นเจ้าของคำตอบ** อ่านอย่างเดียว ไม่แก้โค้ด ผลงานคือคำอธิบายที่อ้างอิงได้ หรือคำแนะนำพร้อมตารางเปรียบเทียบ
+**We own the answer.** Read-only; no code edits. Output is a citable explanation, or a recommendation with a comparison table.
 
-ใช้กับ: "X ทำงานยังไง" "ควรวางโค้ดนี้ไว้ไหน" "ทำไมถึงทำแบบนี้" "แน่ใจเหรอ" "ควรเลือก A หรือ B" และการวินิจฉัยอาการ runtime (ค้าง กิน CPU memory รั่ว) ที่ผลงานคือการวินิจฉัย ไม่ใช่การแก้
+Use for: "X ทำงานยังไง" "ควรวางโค้ดนี้ไว้ไหน" "ทำไมถึงทำแบบนี้" "แน่ใจเหรอ" "ควรเลือก A หรือ B", and diagnosing runtime symptoms (hang, CPU burn, memory leak) where the output is a diagnosis, not a fix.
 
 ## ขั้น
 
-1. ประเมินขนาด: คำถามแคบ (ฟังก์ชันเดียว โมดูลเดียว) หัวหน้าอ่านเองรอบเดียว คำถามกว้าง (หลายไฟล์ หลาย service) ส่ง `scout` หนึ่งตัวพร้อมคำถามรวม เพิ่มตัวที่สองเฉพาะเมื่อ service แยกกันจริง แล้วหัวหน้าสังเคราะห์ ไม่แน่ใจให้เลือกแบบแคบ
-2. ไล่โค้ดจริงตั้งแต่จุดเข้าจนจุดจบ ถ้าถาม "ทำไม" ให้ตอบจากบันทึก ไม่ใช่จากโค้ด: ขุด commit และการคุยใน PR ที่สร้างส่วนนั้นและทุกครั้งที่แก้ทีหลัง (`git log -L`, `git blame`, ข้อความ commit, PR, issue ที่อ้างถึง) ถ้าร่องรอยบางให้หาแหล่งอื่นเพิ่ม อ้างสิ่งที่ผู้เขียนเขียนไว้จริง แยกให้ชัดว่าอะไรคือหลักฐาน อะไรคือการอนุมาน และบอกตรง ๆ ว่าบันทึกตอบอะไรไม่ได้
-3. ถ้าเป็นอาการ runtime ให้จับสัญญาณจากของที่รันอยู่จริง (CPU profile, heap snapshot, trace, log) ย่อให้เหลือ "หลักฐานชิ้นเด็ด" (ฟังก์ชันบน hot path, สายการยึด object ที่รั่ว, loop ที่ทำงานโดยไม่มี input) พิสูจน์กลไกด้วยการใส่ log หรือ instrument เพิ่มก่อนเชื่อ แล้วชี้กลับไปที่ไฟล์และบรรทัด artifact ใหญ่ให้ `scout` ย่อ
-4. **อ่านจาก artifact ที่มีอยู่แล้ว** (cpuprofile, `.json.gz` trace, heap snapshot, spindump ที่ผู้ใช้ให้มา) ห้ามรันซ้ำ artifact คือชุดข้อมูลคงที่: ระบุรูปแบบแล้วใช้เครื่องมือที่ตรง แปลงเป็นรูปที่ query ได้ก่อนอ่าน (เช่น dump ลง sqlite แถวละ sample/frame/node) แล้วไล่: เฟรมที่กินเวลามากสุดไปจนถึง hot path, ของที่รั่วตามสายการยึดถึง GC root, thread ที่ค้างพร้อมเหตุผลที่รอ ชี้เฟรมกลับไปที่ไฟล์ symbol บรรทัด เฟรมที่ไม่มี source mapping ยังไม่ใช่การวินิจฉัย ให้ resolve symbol หรือบอกตรง ๆ ว่า artifact ไม่มี ถ้ามี capture คู่ก่อน/หลัง ให้ diff เพื่อยืนยัน ไม่มีให้เรียกผลว่า "สมมติฐานที่แข็งที่สุดที่ artifact รองรับ" ไม่ใช่ต้นเหตุที่ยืนยันแล้ว งานแปลงและย่อให้ `scout` ทำ
-5. เขียนคำตอบตามโครง: ภาพรวม → แนวคิดหลัก → flow การทำงาน → ไฟล์อยู่ไหน → จุดที่ต้องระวัง (ตัดหัวข้อที่ไม่เกี่ยวทิ้ง) หรือถ้าเป็นคำถามเลือกทาง ให้ตารางเปรียบเทียบพร้อมคำแนะนำของเราเอง
-6. ทุกข้อสรุปอ้าง `file:บรรทัด` ที่อ่านมาจริง ค้นแล้วไม่เจอก็เป็นคำตอบ ห้ามแต่ง caller หรือ API ขึ้นมา
+1. Size it: narrow question (one function, one module) → lead reads once itself. Broad question (many files, many services) → send one `scout` with the combined question; add a second only when services are truly separate; lead synthesizes. Unsure → pick narrow.
+2. Trace real code from entry to end. For "why", answer from the record, not the code: dig the commits and PR discussion that created that part and every later change (`git log -L`, `git blame`, commit messages, PRs, referenced issues). If the trail is thin, find more sources. Quote what authors actually wrote; clearly separate evidence from inference; state plainly what the record can't answer.
+3. Runtime symptom: capture signals from what's actually running (CPU profile, heap snapshot, trace, log), condense to the "smoking gun" (function on the hot path, retention chain of the leaked object, loop running with no input). Prove the mechanism with added logging or instrumentation before believing it, then point back to file and line. Large artifacts → `scout` condenses.
+4. **Read from existing artifacts** (cpuprofile, `.json.gz` trace, heap snapshot, spindump the user provided); never re-run. An artifact is a fixed dataset: identify its format and use the matching tool. Convert to a queryable form before reading (e.g. dump into sqlite, one row per sample/frame/node), then trace: heaviest frames down to the hot path, leaked objects along the retention chain to a GC root, stuck threads with their wait reason. Map frames back to file, symbol, line. A frame without source mapping is not yet a diagnosis: resolve the symbol or say plainly the artifact lacks it. With a before/after capture pair, diff to confirm; without one, call the result "สมมติฐานที่แข็งที่สุดที่ artifact รองรับ", not a confirmed root cause. Conversion and condensing go to `scout`.
+5. Write the answer as: ภาพรวม → แนวคิดหลัก → flow การทำงาน → ไฟล์อยู่ไหน → จุดที่ต้องระวัง (drop irrelevant sections); for a choose-a-path question, a comparison table plus our own recommendation.
+6. Every conclusion cites a `file:บรรทัด` actually read. A search that finds nothing is an answer. Never invent callers or APIs.
 
-ไม่มี PR ไม่มีการร่างแบบ ถ้าการสืบสวนนำไปสู่การแก้โค้ด ให้รายงานผลก่อน แล้วเปลี่ยนไป playbook แก้บั๊กหรือฟีเจอร์
+No PR, no design sketch. If the investigation leads to a code fix, report findings first, then switch to the bug-fix or feature playbook.
 
-**รายงาน:** ผลการสืบสวนตามโครงข้างบน คำถาม "แน่ใจเหรอ" ต้องมีความเห็นจริงของเราพร้อมเหตุผล ถ้าสมมติฐานของคำถามผิด ให้แย้ง งานวินิจฉัย runtime ให้บอกสัญญาณที่จับได้ หลักฐานที่ย่อแล้ว วิธีพิสูจน์กลไก ตำแหน่งในโค้ด และ path ของ artifact
+**รายงาน:** findings in the structure above. A "แน่ใจเหรอ" question needs our real opinion with reasons; if the question's premise is wrong, push back. Runtime diagnosis: state the signals captured, the condensed evidence, how the mechanism was proven, the code location, and the artifact path.

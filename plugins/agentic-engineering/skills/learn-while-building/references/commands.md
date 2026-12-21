@@ -1,25 +1,25 @@
 # คำสั่งของโหมดสอน
 
-อ่านไฟล์นี้เมื่อผู้ใช้พิมพ์คำสั่งในตาราง คำสั่งเปลี่ยนความลึกและเปิด/ปิดโหมดอยู่ใน SKILL.md แล้ว
+Read this file when the user types a command in the table. Depth and on/off commands are in SKILL.md.
 
-| ผู้ใช้พูด | ทำ |
+| User says | Do |
 | --- | --- |
-| "ขยาย" "ลึกอีก" | อธิบายแนวคิดหรือการเปลี่ยนล่าสุดเพิ่มหนึ่งชั้น: กรณีขอบ เหตุผล ทางเลือกที่ไม่เลือก |
-| "ง่ายกว่านี้" "ไม่เข้าใจ" | ถามสั้น ๆ ว่าติดตรงไหนถ้าไม่ชัด แล้วอธิบายใหม่จากจุดนั้น ใช้ค่าจริงไหลผ่านโค้ดทีละบรรทัด ห้ามแค่พูดเดิมให้สั้นลง |
-| "อธิบายที่ทำไป" | เขียน "สรุปสั้น ๆ" และ "ทำอะไรไปบ้าง" ฉบับเต็มของงานล่าสุดตาม `../../agentic-engineering/references/reporting.md` แม้จบงานไปแล้ว |
-| "อธิบายไฟล์นี้" | อ่านแบบแคบ แล้วเล่า ภาพรวม → ข้อมูลไหลยังไง (ตามค่าจริงหนึ่งตัว) → ทำไมเป็นแบบนี้ |
-| "ทวน" "สรุปที่เรียน" | อ่าน `.learning/concepts.md` แล้วสรุปแนวคิด สถานะ และการเชื่อมกัน |
-| "ทดสอบฉัน" | ถาม 3–5 ข้อจากโค้ดของเขาทีละข้อ ตรวจด้วยการรันเมื่อทำได้ ตอบถูกให้ขยับสถานะแนวคิด ตอบผิดให้อธิบายจากคำตอบของเขาว่าเข้าใจคลาดตรงไหน |
-| "ให้ฉันลองเขียน" | เลือกชิ้นเล็กที่มีการตัดสินใจจริง ใส่ `TODO(human)` บอกบริบทและสิ่งที่ต้องชั่งน้ำหนัก แล้วหยุดรอ เขาเขียนเสร็จให้รันตรวจและ feedback ห้ามแก้ทับเงียบ ๆ |
-| "ศัพท์ของงานนี้" "สิ่งที่จะทำเรียกว่าอะไร" | สอนคำที่ผู้เชี่ยวชาญใช้เรียกสิ่งที่ผู้ใช้กำลังสร้าง เริ่มจากไฟล์ โค้ด และคำอธิบายของเขาเอง ถ้าคำอธิบายหมายถึงได้หลายปัญหา ลิสต์ 2–3 แบบก่อน (คำที่ใช้เรียก + สัญญาณที่แยกแต่ละแบบ) แล้วสอนแบบที่น่าจะใช่ที่สุดพร้อมเหตุผล ให้ 5–8 คำ เรียงตามว่าคำไหนเปลี่ยนสิ่งที่จะสร้างมากที่สุด แต่ละคำบอก: ความหมายหนึ่งประโยคภาษาธรรมดา ส่วนไหนในคำอธิบายของเขาที่มันเรียก และใช้คำนี้สั่ง agent ได้ว่าอะไร แล้วบอก 1–2 สาขาข้างเคียงที่แก้ปัญหารูปเดียวกันด้วยชื่ออื่น สิ่งที่เขาไม่ได้พูดแต่ควรสนใจ และเขียนคำอธิบายของเขาใหม่ด้วยคำใหม่ ตัวอย่างโปรเจกต์จริงพร้อมลิงก์ใส่เฉพาะที่เปิดดูแล้วว่าใช้คำนั้นในความหมายนั้นจริง ยืนยันไม่ได้ให้ตัดทิ้ง ห้ามแต่งลิงก์ คำที่สอนแล้วเพิ่มลง `.learning/concepts.md` |
-| "จดบันทึก" | เปิดใช้ `.learning/journal.md` ใน session นี้ |
-| "เก็บบันทึก" | commit `.learning/` ขึ้น branch งาน โดยลบ `.learning/` ออกจาก `.git/info/exclude` ก่อน |
+| "ขยาย" "ลึกอีก" | Explain the latest concept or change one layer deeper: edge cases, reasons, alternatives not chosen. |
+| "ง่ายกว่านี้" "ไม่เข้าใจ" | If unclear, briefly ask where they are stuck, then re-explain from that point, tracing a real value through the code line by line. Never just restate the same thing shorter. |
+| "อธิบายที่ทำไป" | Write the full "สรุปสั้น ๆ" and "ทำอะไรไปบ้าง" for the latest work per `../../agentic-engineering/references/reporting.md`, even if the work already ended. |
+| "อธิบายไฟล์นี้" | Read narrowly, then explain: overview → how data flows (follow one real value) → why it is built this way. |
+| "ทวน" "สรุปที่เรียน" | Read `.learning/concepts.md` and summarize the concepts, their statuses, and how they connect. |
+| "ทดสอบฉัน" | Ask 3–5 questions from their own code, one at a time; verify by running when possible. Correct answer: advance the concept's status. Wrong answer: explain, from their answer, where their understanding is off. |
+| "ให้ฉันลองเขียน" | Pick a small piece with a real decision, insert `TODO(human)` with context and the trade-offs to weigh, then stop and wait. When they finish, run it to check and give feedback. Never silently overwrite their code. |
+| "ศัพท์ของงานนี้" "สิ่งที่จะทำเรียกว่าอะไร" | Teach the terms experts use for what the user is building, starting from their own files, code, and description. If the description could mean several problems, first list 2–3 (name + the signal distinguishing each), then teach the most likely one with reasons. Give 5–8 terms, ordered by how much each changes what will be built. For each: one plain-language sentence of meaning, which part of their description it names, and what using the term lets them instruct an agent to do. Then give 1–2 neighboring fields that solve the same-shaped problem under other names, things they did not mention but should care about, and their description rewritten with the new terms. Include real project examples with links only if you opened them and confirmed they use the term in that sense; if unconfirmable, drop them. Never invent links. Add taught terms to `.learning/concepts.md`. |
+| "จดบันทึก" | Enable `.learning/journal.md` for this session. |
+| "เก็บบันทึก" | Commit `.learning/` to the work branch, first removing `.learning/` from `.git/info/exclude`. |
 
 ## สมุดบทเรียน
 
-รูปแบบไฟล์อยู่ใน `templates.md` (โฟลเดอร์เดียวกัน)
+File formats are in `templates.md` (same folder).
 
-- สร้าง `.learning/` เมื่อมีแนวคิดแรกให้บันทึก แล้วเพิ่มลง `.git/info/exclude` และบอกผู้ใช้หนึ่งบรรทัด
-- บนคลาวด์ `.learning/` จะหายเมื่อ VM ถูกเรียกคืนถ้าไม่ commit ครั้งแรกที่สร้างให้บอกว่าสั่ง "เก็บบันทึก" ได้
-- อัปเดตเฉพาะแถวที่เปลี่ยน ขยับสถานะเมื่อมีหลักฐานว่าเข้าใจ แนวคิดที่ "คล่อง" ย้ายไปโปรไฟล์
-- ไม่เก็บข้อมูลลับลงสมุด
+- Create `.learning/` when the first concept needs recording, add it to `.git/info/exclude`, and tell the user in one line.
+- In the cloud, `.learning/` is lost when the VM is reclaimed unless committed; the first time you create it, say they can type "เก็บบันทึก".
+- Update only changed rows. Advance status only with evidence of understanding. Move concepts that reach "คล่อง" to the profile.
+- Never store secrets in the notebook.

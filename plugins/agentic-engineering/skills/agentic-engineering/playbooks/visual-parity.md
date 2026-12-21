@@ -1,19 +1,19 @@
 # UI ต้องเหมือนเดิมเป๊ะ (visual parity)
 
-**เราเป็นเจ้าของความเหมือนระดับพิกเซล baseline คือสเปก ห้ามแตะ** ความเหมือนตรวจด้วย image diff ไม่ใช่ด้วยตา
+**We own pixel-level sameness. The baseline is the spec; never touch it.** Sameness is checked by image diff, not by eye.
 
-ใช้กับ: ย้าย UI library หรือ design system, รีแฟกเตอร์ CSS ใหญ่, เขียน component ใหม่ที่ต้องได้หน้าตาเดิม, ทำให้สอง implementation ตรงกัน ถ้าตั้งใจเปลี่ยนหน้าตา ใช้ playbook ฟีเจอร์คู่กับ `plugin-kill-generic-ui` แทน
+Use for: migrating a UI library or design system, large CSS refactors, rewriting a component that must look the same, making two implementations match. If the look is meant to change, use the feature playbook with `plugin-kill-generic-ui` instead.
 
 ## ขั้น
 
-1. **ทำ baseline ก่อนแตะอะไร** harness ที่ถ่ายภาพ component ปัจจุบันทุกสถานะ (ปกติ hover focus disabled error ว่าง ข้อมูลยาว มือถือ) ถ้าต้องให้สองตัวตรงกัน ถ่ายของเป้าหมายด้วย ใช้ visual regression ที่โปรเจกต์มี ไม่มีให้ใช้ Playwright `toHaveScreenshot` ไม่มี baseline = อ้างว่าเหมือนไม่ได้ นี่คือด่านแรก ไม่ใช่งานตามหลัง
-2. **ประกาศข้อห้ามและถือไว้ตลอด:** ไม่แก้ harness ไม่แก้ baseline ไม่ปรับโครง component เพื่อให้ diff ผ่าน (รวมถึงเพิ่ม threshold) ถ้า baseline ดูผิด หยุดถามผู้ใช้ ห้ามแก้เอง
-3. **ย้ายทีละ component** primitive ที่ใช้ร่วม (ปุ่ม ตัวอักษร token) ย้ายก่อนเป็นเฟสที่ต้องจบก่อน งานขนานเฉพาะเมื่อผู้ใช้สั่ง หนึ่ง agent ต่อ component แยก worktree
-4. **ตรวจแต่ละ component ด้วย image diff** บน surface จริง diff ไม่เป็นศูนย์ = ไม่ผ่าน ไล่หาว่าพิกเซลต่างเพราะอะไร (ฟอนต์ antialias line-height spacing สี) วนจน diff เป็นศูนย์ ตามกฎแก้ 2 รอบไม่ผ่านของ SKILL.md
-5. ทำ `playbooks/delivery.md` ต่อ component หรือต่อชุดที่ปลอดภัย
+1. **Make the baseline before touching anything:** a harness screenshotting current components in every state (normal, hover, focus, disabled, error, empty, long data, mobile). To match two implementations, capture the target too. Use the project's visual regression tool; if none, Playwright `toHaveScreenshot`. No baseline = can't claim sameness. This is the first gate, not follow-up work.
+2. **Declare the prohibitions and hold them throughout:** don't edit the harness, don't edit the baseline, don't restructure a component to make the diff pass (including raising the threshold). If the baseline looks wrong, stop and ask the user; never fix it yourself.
+3. **Migrate one component at a time.** Shared primitives (buttons, typography, tokens) go first as a phase that must finish first. Parallel work only when the user says so: one agent per component, separate worktrees.
+4. **Check each component by image diff** on the real surface. Non-zero diff = fail. Trace why pixels differ (font antialiasing, line-height, spacing, color). Iterate until diff is zero, under SKILL.md's 2-failed-fixes rule.
+5. Do `playbooks/delivery.md` per component or per safe batch.
 
-**รายงาน:** component ที่ย้ายแล้ว ผล diff ของแต่ละตัว ที่อยู่ของ harness และ baseline และอะไรยังเหลือ
+**รายงาน:** components migrated, each one's diff result, harness and baseline locations, and what remains.
 
 ---
 
-ดัดแปลงจาก playbook "Visual parity" ของ pstack (cursor/plugins)
+Adapted from pstack's "Visual parity" playbook (cursor/plugins).

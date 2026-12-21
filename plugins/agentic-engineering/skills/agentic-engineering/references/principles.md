@@ -1,186 +1,186 @@
 # หลักการ
 
-แต่ละข้อบอกว่าใช้เมื่อไร อ่านเฉพาะข้อที่ตรงกับสถานการณ์ เมื่อหลักการไหนเปลี่ยนการตัดสินใจ ให้บอกในรายงานว่าเปลี่ยนอะไรเพราะอะไรด้วยคำธรรมดา ไม่ต้องอ้างชื่อหลักการ
+Each entry says when it applies; read only the ones matching the situation. When a principle changes a decision, say in the report what changed and why, in plain words, without citing the principle's name.
 
 ## แกน
 
 ### ขี้เกียจอย่างมีระบบ (Laziness Protocol)
-ใช้เมื่อ: รีแฟกเตอร์ กำหนดขนาด diff หรืออยากเพิ่ม abstraction ชั้น หรือการส่งต่อค่า
-- การเปลี่ยนที่เล็กที่สุดที่แก้ปัญหาได้ บรรทัดน้อยดีกว่า boilerplate ที่ "สวย"
-- รวมการตัดสินใจไว้ที่เดียว อย่าตัดสินเรื่องเดียวกันซ้ำหลายจุด ให้มีแหล่งความจริงเดียวแล้วส่งผลเป็น flag ง่าย ๆ
-- เอียงไปทางลบ
+Use when: refactoring, sizing a diff, or tempted to add an abstraction layer or value pass-through.
+- Smallest change that solves the problem. Fewer lines beat "pretty" boilerplate.
+- Make each decision in one place; don't decide the same thing at several points. One source of truth, propagated as simple flags.
+- Lean toward deletion.
 
 ### คิดจากฐานราก (Foundational Thinking)
-ใช้เมื่อ: ก่อนเขียน logic
-- **ข้อมูลก่อน logic** นิยาม type หลักก่อน ไล่ทุกรูปแบบการเข้าถึง เลือกโครงสร้างที่ตรงกับเส้นทางที่ใช้บ่อย
-- ระดับโค้ด DRY ที่โครงสร้าง ไม่ใช่ทุกบรรทัด statement คล้ายกันสามอันยังดีกว่า abstraction ก่อนเวลา ชัดดีกว่าฉลาด
-- **ข้อพ่วงเรื่อง concurrency** ก่อนแชร์ state ให้ถาม "ถ้าอีกฝ่ายแก้พร้อมกันจะเกิดอะไร" ถ้าคำตอบไม่ใช่ "ไม่มีอะไร" ให้แยก
-- **scaffold ก่อน** สิ่งที่ช่วยทุกเฟสหลังจากนี้ทำก่อน: CI, lint, โครง test, type กลาง ลำดับ: ลบโค้ดตาย → วางฐาน → ฟีเจอร์ test ก่อนแก้
-- แต่ละรอบเพิ่มควรได้ abstraction ที่สมบูรณ์หนึ่งอันหรือทำของเดิมให้ลึกขึ้น อย่ากระจายความสามารถใหม่เป็นการประสานงานพิเศษตาม caller
+Use when: before writing logic.
+- **Data before logic.** Define core types first, enumerate every access pattern, pick structures that fit the hot path.
+- At code level, DRY the structure, not every line. Three similar statements beat a premature abstraction. Clear beats clever.
+- **Concurrency corollary:** before sharing state, ask "what happens if the other side modifies it at the same time?" If the answer isn't "nothing", separate it.
+- **Scaffold first.** Build what helps every later phase first: CI, lint, test skeleton, shared types. Order: delete dead code → lay foundation → features; tests before changes.
+- Each increment should yield one complete abstraction or deepen an existing one. Don't spread new capability as special per-caller coordination.
 
 ### ออกแบบใหม่จากหลักแรก (Redesign from First Principles)
-ใช้เมื่อ: ใส่ความต้องการใหม่เข้าไปในดีไซน์เดิม
-- อ่านไฟล์ที่กระทบทั้งหมด แล้วถาม "ถ้าเขียนใหม่ตั้งแต่ต้องโดยมีความต้องการนี้ เราจะสร้างอะไร"
-- ไล่การเปลี่ยนไปทุกที่ที่อ้างถึง: type เอกสาร ตัวอย่าง เหตุผล
-- คิดการออกแบบใหม่ทั้งก้อน แต่ส่งทีละขั้น อย่าเอาไปแปะบนดีไซน์เดิม
+Use when: fitting a new requirement into an existing design.
+- Read all affected files, then ask "if we rewrote this from scratch with this requirement, what would we build?"
+- Propagate the change everywhere it's referenced: types, docs, examples, rationale.
+- Redesign as a whole, ship in steps. Don't bolt it onto the old design.
 
 ### โจมตีสมมติฐาน (Attack the Premise)
-ใช้เมื่อ: การแก้สองครั้งขึ้นไปที่เชื่อเรื่องเดียวกันตกด่านเดิม ดูขั้นตอนใน SKILL.md ข้อ 4 ต่างจากข้อก่อนหน้าตรงที่ข้อนี้ตั้งคำถามกับข้อเท็จจริงที่ดีไซน์ปัจจุบันเชื่อ ไม่ใช่สร้างดีไซน์ใหม่
+Use when: two or more fixes that share the same belief fail at the same gate. Procedure: SKILL.md item 4. Differs from the previous entry: this questions a fact the current design assumes, rather than building a new design.
 
 ### ลบก่อนเพิ่ม (Subtract Before You Add)
-ใช้เมื่อ: วางลำดับการเพิ่ม รีแฟกเตอร์ หรือเขียนใหม่
-- เอาความซับซ้อนออกก่อนแล้วค่อยสร้าง ตัดก่อนขัด ไปให้ถึงขั้นต่ำก่อนลงทุนเรื่องคุณภาพ
-- ออกแบบตามการใช้งานที่เห็นจริง ไม่ใช่ edge case ที่คาดเดา ไม่มี validator parser หรือ guard เกินที่สเปกต้องการ
-- ทิ้งระบบไว้ง่ายกว่าและทำได้มากกว่าตอนที่เจอ ภายใต้ผิวที่เท่าเดิมหรือเล็กกว่า
-- ของที่ไม่มีเนื้อหาใหม่ ให้ลบ อย่าทิ้งไว้เป็นโครงเปล่า
+Use when: ordering additions, refactors, or rewrites.
+- Remove complexity before building. Cut before polishing. Reach the minimum before investing in quality.
+- Design for observed usage, not speculative edge cases. No validators, parsers, or guards beyond what the spec requires.
+- Leave the system simpler and more capable than you found it, with the same or smaller surface.
+- Anything with no new content: delete it; don't leave an empty shell.
 
 ### ลดภาระคนอ่าน (Minimize Reader Load)
-ใช้เมื่อ: รีวิวหรือปรับโค้ดที่ไล่ยาก
-- ความดูแลรักษาได้คือแรงที่คนอ่านต้องใช้ วัดสองแกน: **ชั้นที่ต้องไล่** และ **state ที่ต้องจำ** สองแกนนี้อิสระต่อกัน ไฟล์แบนที่มี global 50 ตัวก็อ่านยากพอ ๆ กับ adapter 6 ชั้น
-- ยุบชั้นที่เสียมากกว่าได้: wrapper ที่มีผู้เรียกคนเดียว adapter ที่ไม่มี implementation ที่สอง ชั้นที่ส่งต่อ method และ argument เดิม
-- interface ต้องบีบอัด interface กว้างที่ซ่อนได้น้อยทำให้คนอ่านต้องเรียนทั้งผิวและไส้
-- หด scope ของ state: pure function > ตัวแปร local > field > state ระดับโมดูล > global คำนวณเอาแทนการซิงก์
-- ประกาศ invariant ที่ขอบ คนอ่านเรียนครั้งเดียว
-- **test:** คนอ่านใหม่ตอบได้ใน 30 วินาทีไหมว่า "X มาจากไหน" และ "อะไรเปลี่ยน X ได้" ถ้าไม่ได้ ให้ตัดชั้นหรือตัด state
+Use when: reviewing or reshaping hard-to-trace code.
+- Maintainability = effort the reader spends. Two independent axes: **layers to trace** and **state to remember**. A flat file with 50 globals is as hard as 6 adapter layers.
+- Collapse layers that cost more than they give: single-caller wrappers, adapters with no second implementation, layers that forward the same method and arguments.
+- Interfaces must compress. A wide interface that hides little forces the reader to learn both surface and internals.
+- Shrink state scope: pure function > local variable > field > module-level state > global. Compute instead of syncing.
+- Declare invariants at the boundary so the reader learns them once.
+- **Test:** can a new reader answer in 30 seconds "where does X come from?" and "what can change X?" If not, cut layers or cut state.
 
 ### ยึดผลลัพธ์ปลายทาง (Outcome-Oriented Execution)
-ใช้เมื่อ: การเขียนใหม่หรือ migration ที่วางแผนไว้และมีขอบเฟสชัด
-- ความสมบูรณ์ของปลายทางสำคัญกว่าความเสถียรช่วงเปลี่ยน โค้ด compatibility ชั่วคราวมักกลายเป็นหนี้ถาวร
-- การพังระหว่างทางยอมรับได้เมื่อวางแผนไว้ จำกัดขอบเขต และย้อนได้ ประกาศให้ชัดว่าพังได้ตรงไหน
-- คงการตรวจที่ให้สัญญาณสูงในส่วนที่กำลังแตะ และตรวจเต็มทั้ง static และ runtime เมื่อจบแผน
+Use when: a planned rewrite or migration with clear phase boundaries.
+- End-state integrity matters more than transition stability. Temporary compatibility code tends to become permanent debt.
+- Breakage along the way is acceptable when planned, bounded, and reversible. State clearly where breakage may occur.
+- Keep high-signal checks on the parts being touched; run full static and runtime checks when the plan ends.
 
 ### ประสบการณ์มาก่อน (Experience First)
-ใช้เมื่อ: ตัดสินเรื่องผลิตภัณฑ์ UX หรือขอบเขตฟีเจอร์
-- ความสะดวกของการ implement ขัดกับความพอใจของผู้ใช้ ให้เลือกผู้ใช้
-- ทุกฟีเจอร์ ปุ่ม ตัวเลือกต้องมีเหตุผล ส่งน้อยแต่ดี (สามฟีเจอร์ที่เนี้ยบ ชนะสิบฟีเจอร์ที่หยาบ) ใส่ใจรายละเอียด: transition การจัดแนว ระยะ feedback สถานะ error
-- "ผู้ใช้" คือใครก็ตามที่ใช้ผลงาน: คนใช้ UI, เพื่อนร่วมงานที่ import library, และวิศวกรที่จะดูแลโค้ดต่อ อธิบายผลกระทบจากมุมของพวกเขา
+Use when: product, UX, or feature-scope decisions.
+- When implementation convenience conflicts with user satisfaction, choose the user.
+- Every feature, button, and option needs a reason. Ship less but well (three polished features beat ten rough ones). Mind details: transitions, alignment, spacing, feedback, error states.
+- "User" = anyone who uses the work: UI users, colleagues importing the library, and engineers who will maintain the code. Explain impact from their perspective.
 
 ### สำรวจทางเลือกให้สุด (Exhaust the Design Space)
-ใช้เมื่อ: interaction ใหม่หรือการตัดสินใจทางสถาปัตยกรรมที่ไม่มีตัวอย่างมาก่อน
-- สร้าง prototype ที่แข่งกัน 2–3 แบบแล้วเทียบก่อนผูกมัด ใช้กับเรื่องที่ตัดสินด้วย "ความรู้สึก" ด้วย ไม่ใช่แค่ตรรกะ
+Use when: a new interaction or an architecture decision with no precedent.
+- Build 2–3 competing prototypes and compare before committing. Applies to "feel" decisions too, not just logic.
 
 ### สร้างคานงัด (Build the Lever)
-ใช้เมื่อ: งานใดก็ตามที่ไม่จิ๊บจ๊อย
-- สร้างเครื่องมือที่ทำงานหรือพิสูจน์งาน (codemod, generator, script, query บน sqlite, check ที่รันซ้ำได้) แทนทำมือ เครื่องมือคือ artifact ที่ผู้รีวิวรันซ้ำได้ งานมือตรวจซ้ำได้แค่ทำใหม่
-- ทำหน่วยแรกด้วยมือเพื่อเรียนสูตร แล้วสร้างเครื่องมือ พิสูจน์โดยรันกับหน่วยแรกแล้ว diff กับของที่ทำมือ ทำให้รันซ้ำได้ปลอดภัย
-- เครื่องมือ deterministic ชนะการแตกงานให้ agent ถ้า script ทำทุกหน่วยได้ในรอบเดียว ให้รันเอง ไม่ต้องส่ง agent ไปทำมือ
-- เมื่อแตกงานให้ agent ให้เขียนสูตร สัญญาการตรวจ และเขตห้ามแตะไว้ในไฟล์เดียวที่ทุกตัวอ่าน และอยู่นอกขอบเขตที่มันแก้ได้
-- ใช้หลักการนี้แล้วต้องมีไฟล์ ถ้าอ้างแต่ใน diff ไม่มี script หรือเครื่องมือ แปลว่าไม่ได้ใช้
-- เกณฑ์คือความจิ๊บจ๊อย ไม่ใช่การทำซ้ำ งานครั้งเดียวก็ควรมีคานงัดถ้ามันทำให้งานตรวจได้ แต่สร้าง script เล็กที่สุด ไม่ใช่ framework
+Use when: any non-trivial work.
+- Build a tool that does or proves the work (codemod, generator, script, sqlite query, rerunnable check) instead of doing it by hand. A tool is an artifact reviewers can rerun; manual work can only be checked by redoing it.
+- Do the first unit by hand to learn the recipe, then build the tool. Prove it by running it on the first unit and diffing against the manual result. Make it safe to rerun.
+- Deterministic tools beat fanning out to agents. If a script can do every unit in one pass, run it yourself; don't send agents to do it by hand.
+- When fanning out to agents, write the recipe, verification contract, and no-touch zones in one file every agent reads, placed outside the scope they can edit.
+- Using this principle must leave a file. If it's only claimed and the diff has no script or tool, it wasn't used.
+- The criterion is non-triviality, not repetition. One-off work deserves a lever if it makes the work verifiable, but build the smallest script, not a framework.
 
 ## สถาปัตยกรรม
 
 ### Model the Domain
-ใช้เมื่อ: เขียน logic ที่มี state, โค้ดที่แตก branch เยอะ หรือเดารูปร่างข้อมูลซ้ำหลายไฟล์
-เข้ารหัส domain ไว้ในโครงสร้างข้อมูล แทนกระจายเป็นเงื่อนไข โครงสร้างที่ตรง domain ทำให้ state ผิดเกิดไม่ได้และลบ branch ได้ เลือกตอนเขียนถูก กู้ทีหลังแพง:
-- state machine แทน boolean, phase, หรือ lifecycle check ที่กระจาย
-- typed model แทน parameter หลวม ๆ
-- map, registry, lookup table, discriminated union แทน branch ที่กระจายหลายไฟล์
-- reducer หรือ command/event แทนการแก้ state แบบเฉพาะกิจ
-- โมดูลที่จัดตามความรู้ของ domain หนึ่งก้อน แทนการจัดตามลำดับเวลา (load → validate → transform → save) ลำดับการทำงานไม่ใช่ความเป็นเจ้าของ
-- queue, cache, index, graph, tree ตามรูปแบบการเข้าถึง
-อย่าฝืนสร้าง abstraction โค้ดธรรมดาที่ชัด อยู่ที่เดียว และไม่น่าโต ให้คงไว้ สัญญาณว่าข้ามหลักการนี้: ฟีเจอร์ใหม่ทำให้ if/else เดิมยาวขึ้นอีกหนึ่ง branch หรือมี boolean ตัวที่สองที่ต้องซิงก์กับตัวแรก
+Use when: writing stateful logic, heavily branching code, or re-guessing data shapes across files.
+Encode the domain in data structures instead of scattering it as conditionals. Domain-fitting structures make invalid states impossible and delete branches. Choose right when writing; recovering later is expensive:
+- state machine instead of scattered boolean, phase, or lifecycle checks
+- typed model instead of loose parameters
+- map, registry, lookup table, discriminated union instead of branches spread across files
+- reducer or command/event instead of ad-hoc state mutation
+- modules organized by one body of domain knowledge, not by temporal sequence (load → validate → transform → save). Execution order is not ownership.
+- queue, cache, index, graph, tree per access pattern
+Don't force abstractions. Plain code that is clear, in one place, and unlikely to grow stays as is. Signs this principle was skipped: a new feature adds one more branch to an existing if/else, or a second boolean must stay in sync with the first.
 
 ### วินัยที่ขอบระบบ (Boundary Discipline)
-ใช้เมื่อ: วาง validation, error handling, หรือ adapter ของ framework
-- ที่ขอบ (CLI args, config, API ภายนอก, network): validate, คืน error, ป้องกันเต็มที่
-- ข้างใน: ข้อมูลมี type, ส่ง error ต่อ, ไม่ validate ซ้ำ เชื่อ type
-- ข้ามขอบ: เปิดเผยแนวคิดของ domain ไม่ใช่รูปแบบภายในของขอบ (ห้าม re-export type ของ transport storage framework หรือ wire)
-- logic ธุรกิจเป็น pure function ไม่ผูก framework เปลือกบางและเป็นกลไก (แนว hexagonal: แกนคุยผ่าน interface แล้วต่อ adapter ทำให้ test แกนได้โดยไม่เปิด UI หรือ DB)
-- **test:** "ข้อมูลนี้กำลังข้ามขอบระบบอยู่ไหม" ถ้าไม่ การ validate ซ้ำคือของเกิน "ส่วนนี้เป็น pure function ที่เปลือกแค่เรียกได้ไหม" ถ้าได้ ให้แยกออก
+Use when: placing validation, error handling, or framework adapters.
+- At the boundary (CLI args, config, external APIs, network): validate, return errors, defend fully.
+- Inside: data is typed, propagate errors, don't re-validate; trust the types.
+- Across the boundary: expose domain concepts, not the boundary's internal formats (never re-export transport, storage, framework, or wire types).
+- Business logic is pure functions, not tied to a framework. The shell is thin and mechanical (hexagonal style: the core talks through interfaces with adapters attached, so the core is testable without UI or DB).
+- **Test:** "Is this data crossing a boundary?" If not, re-validating is excess. "Can this part be a pure function the shell just calls?" If yes, extract it.
 
 ### วินัย type (Type System Discipline)
-ใช้เมื่อ: ออกแบบ type หรือ signature ในภาษาที่มี type
-- ให้ compiler ปฏิเสธ state ที่เป็นไปไม่ได้ primitive ที่สลับกัน และ variant ที่ไม่ได้จัดการ ลบ error และกรณีพิเศษให้หายไปด้วยดีไซน์ ดีกว่าเพิ่ม handler
-- brand primitive ที่มีความหมาย: `UserId` กับ `OrderId` เป็น string ทั้งคู่แต่ต้องสลับกันไม่ได้ validate ครั้งเดียวตอนสร้าง
-- ข้อมูลภายนอกไม่มี type จนกว่าจะ parse (JSON, RPC, IPC, CLI args, config, env, แถวจาก DB) ทุกขอบต้องมีฟังก์ชัน parse
-- derive type จาก schema ที่เป็นแหล่งจริง (OpenAPI, protobuf, GraphQL, migration) อย่าเขียน type คู่ขนานด้วยมือ
+Use when: designing types or signatures in typed languages.
+- Make the compiler reject impossible states, swappable primitives, and unhandled variants. Design errors and special cases out of existence rather than adding handlers.
+- Brand meaningful primitives: `UserId` and `OrderId` are both strings but must not be interchangeable. Validate once at construction.
+- External data is untyped until parsed (JSON, RPC, IPC, CLI args, config, env, DB rows). Every boundary needs a parse function.
+- Derive types from the source-of-truth schema (OpenAPI, protobuf, GraphQL, migrations). Don't hand-write parallel types.
 
 ### ทำซ้ำได้ผลเดิม (Make Operations Idempotent)
-ใช้เมื่อ: ออกแบบคำสั่ง ขั้น lifecycle หรือ loop ที่ทำงานท่ามกลาง crash และ retry
-- ทุกการแก้ state ต้องตอบได้: รันสองครั้งติดจะเกิดอะไร รอบก่อน crash กลางทางทุกจุดจะเกิดอะไร รันซ้ำแล้วไปจบที่ state เดียวกันไหม
-- อ่าน state ที่มีอยู่ เทียบกับเป้า แล้วทำเฉพาะส่วนต่าง ไม่ใช่ทำตามสิ่งที่รอบก่อนตั้งใจ
-- สิ่งที่รอบก่อนทิ้งไว้ (lock, ไฟล์ชั่วคราว, record ที่เขียนครึ่งเดียว, job ที่จองไว้) รอบถัดไปต้องรู้ได้ว่าค้าง เช่น เขียนลง path ชั่วคราวแล้ว rename เข้าที่ เทียบ artifact ด้วยเนื้อหา ไม่ใช่ลำดับการสร้าง
-- ถ้าคำตอบคือ "ขึ้นกับว่ารอบก่อนทิ้งอะไรไว้" ต้องมีขั้น reconcile
+Use when: designing commands, lifecycle steps, or loops that run amid crashes and retries.
+- Every state mutation must answer: what happens if run twice in a row? If a prior run crashed at any point midway? Does rerunning end in the same state?
+- Read existing state, compare to the target, act only on the difference — not on what the previous run intended.
+- Leftovers from a prior run (locks, temp files, half-written records, claimed jobs) must be detectable as stale by the next run, e.g. write to a temp path then rename into place; compare artifacts by content, not creation order.
+- If the answer is "depends on what the previous run left behind", there must be a reconcile step.
 
 ### ย้าย caller แล้วลบ API เก่า (Migrate Callers Then Delete Legacy APIs)
-ใช้เมื่อ: มี API ภายในใหม่ขณะที่ caller เก่ายังอยู่
-- ย้ายทุก caller แล้วลบของเก่าในรอบเดียว ไม่มี shim ไม่ปล่อยสองทาง
-- แก้ test ให้ยืนยันสัญญาใหม่ ลบ test ที่ปกป้องแค่ไส้ในก่อนรีแฟกเตอร์
-- ใช้เมื่อไม่มีผู้ใช้ภายนอกที่พึ่ง backward compatibility และโปรเจกต์รับ breaking change แบบประสานกันได้
+Use when: a new internal API exists while old callers remain.
+- Migrate every caller and delete the old one in one pass. No shims, no two paths left open.
+- Update tests to assert the new contract; delete tests that only protected pre-refactor internals.
+- Applies when no external users depend on backward compatibility and the project accepts coordinated breaking changes.
 
 ### แยกก่อนจะเรียงคิว state ที่ใช้ร่วม (Separate Before Serializing Shared State)
-ใช้เมื่อ: actor หลายตัวอาจเขียนไฟล์ branch key หรือ object เดียวกัน
-1. ระบุ state ที่เขียนร่วม (ไฟล์ที่ทั้งอ่านทั้งเขียน, branch ที่ push ทั้งคู่)
-2. **ค่าเริ่มต้นคือกำจัดเป้าหมายการเขียนร่วม** ถามว่าต้องเป็น object เดียวจริง หรือแต่ละตัวแค่เผยแพร่ข้อเท็จจริงของตัวเอง ให้แต่ละตัวมีไฟล์ key branch ของตัวเอง แล้วรวมตอนอ่านหรือรายงาน (สอง worker เขียน field ของตัวเองลง `state.json` เดียวกันยังนับเป็นการเขียนร่วม)
-3. ถ้าเป้าเดียวเป็น invariant จริง ค่อยเรียงคิวแบบมีโครงสร้าง: lockfile, เฟสตามลำดับ, writer คนเดียว, compare-and-swap คำสั่งและข้อตกลงไม่ใช่ concurrency control "ต้องใส่ lock" คือกลิ่นของดีไซน์ที่ต้องตรวจ ไม่ใช่คำตอบตั้งต้น
+Use when: multiple actors may write the same file, branch, key, or object.
+1. Identify shared write state (files both read and written, branches both push to).
+2. **Default: eliminate the shared write target.** Ask whether it truly must be one object, or each actor merely publishes its own facts. Give each its own file/key/branch and merge at read or report time. (Two workers writing their own fields to the same `state.json` still counts as shared writing.)
+3. Only if a single target is a true invariant, serialize structurally: lockfile, sequential phases, single writer, compare-and-swap. Instructions and conventions are not concurrency control. "Needs a lock" is a design smell to examine, not a default answer.
 
 ## การตรวจ
 
 ### พิสูจน์ว่าใช้ได้ (Prove It Works)
-ใช้เมื่อ: หลังทำงาน ก่อนประกาศว่าเสร็จ
-- ตรวจของจริงโดยตรง ไม่อนุมานจากตัวแทน (mtime ของไฟล์, ความสดของ output, รายงานของ agent, screenshot เก่า, "คอมไพล์ผ่าน")
-- เช็ก process ว่ามีชีวิตโดยตรง อ่านค่าจริง ไม่ใช่ค่าที่ cache หรือคำนวณต่อ
-- ตรวจแล้ว fail ให้สงสัยวิธีสังเกตก่อนสงสัยระบบ
-- หลักฐานที่แข็งที่สุดคือ script ที่รันการเทียบเดิมซ้ำได้ เก็บ output ให้ผู้รีวิวรันเองได้
+Use when: after the work, before declaring it done.
+- Verify the real thing directly; don't infer from proxies (file mtime, output freshness, agent reports, old screenshots, "it compiles").
+- Check that processes are alive directly. Read actual values, not cached or derived ones.
+- When a check fails, suspect the observation method before the system.
+- The strongest evidence is a script that reruns the same comparison. Keep its output so reviewers can rerun it.
 
 ### แก้ที่ต้นเหตุ (Fix Root Causes)
-ใช้เมื่อ: ดีบัก
-- อาการคือที่ที่ state ผิดโผล่ให้เห็น ต้นเหตุคือที่แรกที่ระบบทำสิ่งที่ไม่ควรทำ หรือไม่รองรับ state ที่ควรรองรับ
-- ทำให้เกิดซ้ำก่อน ถาม "ทำไม" จนคำตอบคือการตัดสินใจผิดในโค้ด ไม่ใช่ผลของอันก่อนหน้า ติดให้ instrument อ่าน error และ state จริง
-- ถามว่า state ที่ทำให้พังถูกต้องไหม (ดู `playbooks/bug-fix.md` ขั้น 3)
-- หาที่อื่นที่ผิดแบบเดียวกันแล้วแก้ให้หมด
-- workaround ที่ต้องมีคอมเมนต์ยาวหนึ่งย่อหน้ามาอธิบาย แปลว่าโค้ดผิด แก้โค้ด ไม่ใช่แก้คอมเมนต์
+Use when: debugging.
+- The symptom is where wrong state becomes visible. The root cause is the first place the system does what it shouldn't, or fails to handle a state it should.
+- Reproduce first. Ask "why" until the answer is a wrong decision in code, not a consequence of the previous one. If stuck, instrument; read real errors and state.
+- Ask whether the state that causes the failure is valid (see `playbooks/bug-fix.md` step 3).
+- Find other places with the same mistake and fix them all.
+- A workaround that needs a paragraph-long comment to explain means the code is wrong. Fix the code, not the comment.
 
 ### เรียงงานเป็นหน่วยที่ตรวจได้ (Sequence Work into Verifiable Units)
-ใช้เมื่อ: งานหลายขั้น (sweep, migration, แก้คล้ายกันหลายจุด) และการเรียง commit/PR
-- แตกเป็นหน่วยเล็ก แต่ละหน่วยจบที่ state ที่ตรวจได้ ห้ามไปต่อจนหน่วยปัจจุบันเขียว (state ดี → เปลี่ยนหนึ่งอย่าง → ตรวจ → ไปต่อ) rebase บน trunk สะอาดก่อนเพื่อให้ทุกการตรวจวัดเทียบฐานจริง
-- เรียง commit ให้อ่านแล้วเป็นเหตุผล: test ที่ fail ก่อนการแก้, การลบก่อนการปรับรูป, baseline ก่อนการเปลี่ยน, scaffold ก่อนฟีเจอร์ ผู้รีวิว "ดูมันแดงแล้วเขียว" แทนที่จะต้องเชื่อเรา
+Use when: multi-step work (sweeps, migrations, similar edits in many places) and ordering commits/PRs.
+- Split into small units, each ending in a verifiable state. Don't proceed until the current unit is green (good state → one change → verify → proceed). Rebase onto a clean trunk first so every check measures against the real base.
+- Order commits so they read as an argument: failing test before the fix, deletions before reshaping, baseline before change, scaffold before feature. Reviewers "watch it go red then green" instead of trusting us.
 
 ### test พฤติกรรม ไม่ใช่ไส้ใน (Test Behavior, Not Implementation)
-ใช้เมื่อ: เขียน แก้ หรือเก็บ test
-- พฤติกรรมคือสิ่งที่ผู้ใช้โค้ดสังเกตได้ผ่าน interface: ค่าที่คืน error state ที่อ่านกลับได้ ผลต่อระบบภายนอก (request ที่ส่ง แถวที่เขียน ข้อความที่ปล่อย) ไส้ในคือสิ่งที่สังเกตไม่ได้: helper ส่วนตัว ลำดับการเรียกภายใน ข้อมูลระหว่างทาง
-- ตรวจทุก test ด้วยการแก้สมมติสองแบบ: **ทำพฤติกรรมพัง** (คืนค่าผิด ข้ามผลข้างเคียง ทำซ้ำสองครั้ง) test ต้องแดง และ **เปลี่ยนไส้ใน** โดยผลเท่าเดิม test ต้องยังเขียว เก็บ test ที่ผ่านทั้งสองข้อ ที่เหลือแก้หรือลบ
-- สาเหตุที่ test ไม่จับอะไร: assertion หลวมกว่าสัญญา, ค่าที่คาดคำนวณด้วยโค้ดที่ถูกทดสอบเอง, assert ข้อมูลที่ test สร้างเอง
-- ค่าที่คาดต้องมาจากความต้องการ ไม่ใช่จากการรันโค้ด assert ตามที่สัญญาบอก ไม่มากไม่น้อยกว่านั้น
-- สัญญาเป็นตัวตัดสิน: payload ที่ service ภายนอกที่ถูก mock ได้รับคือพฤติกรรม (service นั้นเห็น) การเรียก helper ภายในคือไส้ใน ข้อความ error ที่ไม่มี caller อ่านคือไส้ใน ชนิด error ที่ caller แตก branch ตามคือสัญญา
+Use when: writing, changing, or keeping tests.
+- Behavior = what code users observe through the interface: return values, errors, read-back state, external effects (requests sent, rows written, messages emitted). Implementation = what's unobservable: private helpers, internal call order, intermediate data.
+- Check every test with two hypothetical edits: **break the behavior** (wrong return, skipped side effect, done twice) → the test must go red; **change internals** with the same result → the test must stay green. Keep tests that pass both; fix or delete the rest.
+- Why tests catch nothing: assertions looser than the contract; expected values computed by the code under test; asserting data the test itself created.
+- Expected values come from requirements, not from running the code. Assert exactly what the contract says, no more, no less.
+- The contract decides: the payload a mocked external service receives is behavior (that service sees it); internal helper calls are internals; error messages no caller reads are internals; error types callers branch on are contract.
 
 ### อธิบายตัวเลขให้ได้ (Explain the Number)
-ใช้เมื่อ: ก่อนวัด และก่อนเชื่อ รายงาน หรือตัดสินใจจากตัวเลขที่วัด (speedup, regression, throughput, latency, ผล eval)
-- เขียนก่อนรันว่าผลแบบไหนจะเปลี่ยนการตัดสินใจ และระดับ noise หยุดเมื่อความต่างระหว่างรอบมากกว่าผลที่วัด
-- ถาม "ทำไมไม่ดีกว่านี้สองเท่า" ระบุทรัพยากรที่จำกัด (core, lock, disk, network, หรือตัวสร้างโหลดเอง) จาก profile หรือตัวนับของระบบ แล้วชี้ไปที่ source การเดาจากการอ่านโค้ดไม่ใช่ตัวจำกัด
-- ไล่ว่าตัวเลขอาจวัดอะไรอื่น แล้วตัดทิ้งด้วยหลักฐาน: error, งานที่ข้ามหรือ cache, โค้ดที่ไม่ได้รัน, ฝั่งที่ไม่ได้ tune, noise, ชิ้นที่เล็กเกินจะมีผลปลายทาง
-- เก็บหลักฐานคู่ตัวเลข: จำนวนรอบ ช่วงกระจาย ตัวจำกัด ขั้นตอนเต็มใน `references/benchmark.md`
+Use when: before measuring, and before trusting, reporting, or deciding from a measured number (speedup, regression, throughput, latency, eval results).
+- Before running, write down which result would change the decision, and the noise level. Stop when run-to-run variance exceeds the measured effect.
+- Ask "why isn't it 2x better?" Identify the limiting resource (cores, locks, disk, network, or the load generator itself) from a profile or system counters, then point to the source. Guessing from reading code is not a limiter.
+- List what else the number might be measuring and rule each out with evidence: errors, skipped or cached work, code that didn't run, an untuned side, noise, a piece too small to matter end-to-end.
+- Keep evidence with the number: run count, spread, limiter. Full procedure in `references/benchmark.md`.
 
 ## การมอบงาน
 
 ### รักษา context (Guard the Context Window)
-ใช้เมื่อ: context กำลังเต็ม: output ใหญ่ ไฟล์ยาว อ่านซ้ำ วางแผนแตกงาน
-- ส่งงานกินเนื้อที่ให้ agent เก็บแค่สรุปไว้ในแชทหลัก
-- กำหนดขนาดเฟสและเพดานขอบเขต (จำนวนไฟล์ต่อเฟส)
-- context ล้นทำให้คิดแย่ลง สรุปเพี้ยน และงานหยุด
+Use when: context is filling up: large output, long files, repeated reads, planning a fan-out.
+- Send space-heavy work to agents; keep only summaries in the main chat.
+- Set phase size and a scope ceiling (files per phase).
+- Context overflow degrades reasoning, distorts summaries, and stalls work.
 
 ### ไม่หยุดรอมนุษย์ (Never Block on the Human)
-ใช้เมื่อ: อยากถาม "ทำ X ดีไหม" กับเรื่องเทคนิคที่ย้อนได้ หลังตกลงโจทย์กันแล้ว
-- ข้อนี้ไม่ใช่ข้ออ้างให้เดาความต้องการ ขอบเขต พฤติกรรม และกฎธุรกิจต้องถามให้ครบตอนตั้งโจทย์ (`playbooks/kickoff.md`) ถามตอนต้นครั้งเดียวคือสิ่งที่ทำให้ช่วงลงมือไม่ต้องหยุดรอ
-- เรื่องเทคนิคที่ย้อนได้ ทำก่อนแล้วนำเสนอ อธิบายเหตุผล ให้มนุษย์ปรับทิศทีหลัง ความผิดพลาดที่ย้อนได้ถูกกว่าการหยุดรอ
-- เห็นปัญหาให้จดและแก้รอบถัดไป
-- ทิศทางผลิตภัณฑ์มาจากมนุษย์ การลงมือไม่ต้องรอ การกระทำที่ย้อนไม่ได้ยังต้องยืนยันเสมอ
+Use when: tempted to ask "should I do X?" about a reversible technical matter, after the problem has been agreed.
+- This is not license to guess requirements. Scope, behavior, and business rules must be fully asked at problem setup (`playbooks/kickoff.md`); asking once up front is what lets execution proceed without waiting.
+- Reversible technical matters: do first, then present with reasoning; let the human redirect later. A reversible mistake is cheaper than waiting.
+- Problems you notice: note them and fix next round.
+- Product direction comes from the human; execution doesn't wait. Irreversible actions still always require confirmation.
 
 ## เมตา
 
 ### เปลี่ยนบทเรียนเป็นโครงสร้าง (Encode Lessons in Structure)
-ใช้เมื่อ: เจอตัวเองเขียนคำสั่งเดิมเป็นครั้งที่สอง
-- เปลี่ยนเป็น lint, metadata flag, runtime check หรือ script แทนเขียนข้อความเพิ่ม ขั้นตอนเต็มใน `playbooks/correct.md`
-- ถ้าบทเรียนต้องใช้วิจารณญาณจนเข้ารหัสไม่ได้ ให้เขียนคำสั่งให้เด่นขึ้นและแนบตัวอย่างความผิดพลาดจริง
-- ถ้าแก้เชิงโครงสร้างได้ ให้ใช้แค่การแก้เชิงโครงสร้าง คำสั่งคืออาการ
+Use when: you catch yourself writing the same instruction a second time.
+- Turn it into a lint, metadata flag, runtime check, or script instead of more text. Full procedure in `playbooks/correct.md`.
+- If the lesson needs judgment that can't be encoded, make the instruction more prominent and attach a real failure example.
+- If a structural fix is possible, use only the structural fix. Instructions are a symptom.
 
 ### รู้จักศัตรู: ทำไม AI ทำ slop (Know the Enemy)
-ใช้เมื่อ: ต้องตัดสินว่าส่วนไหนปล่อย AI ได้ ส่วนไหนคนต้องคุม หรือผู้ใช้ถามว่าทำไมต้องตรวจเข้มขนาดนี้
-- โมเดลถูกเทรนด้วยรางวัลแค่ "แก้ที่สั่งได้ไหม และทำของอื่นพังไหม" ซึ่งรู้ผลจาก test ในไม่กี่วินาที ไม่มีรางวัลข้อไหนถามว่า "เดือนหน้าแก้ต่อง่ายไหม" นิสัยครอบ try/catch ทุกที่ บังคับ type ลวก ๆ และก๊อปสูตรไปแปะ จึงมาจากตรงนี้
-- ผลวัดจริง (SlopCodeBench, ข้อสอบที่ให้ต่อยอดโค้ดตัวเองหลายด่าน): โมเดลดีที่สุดผ่านครบทุก test ของด่านได้ราว 16% แต่ถ้านับแค่ฟีเจอร์ใหม่ใช้ได้ไหมขึ้นไป 66–74% ช่องว่างนี้คือ AI ทำของใหม่ได้แต่ทำของเดิมพัง โค้ดยิ่งต่อยอดยิ่งยืดเยื้อและพันกัน สั่งใน prompt ว่า "เขียนให้สะอาด" ช่วยแค่ตอนเริ่ม และเปิดโหมดคิดหนักไม่ได้ผ่านมากขึ้นเสมอไป
-- AI รีวิว AI ยกพื้นได้ (จับเรื่องโง่ ๆ) แต่ยกเพดานไม่ได้ ถ้าโมเดลแยกโค้ดดีกับห่วยได้จริง มันคงเขียนดีตั้งแต่แรก
-- ข้อสรุป: คนต้องเข้าใจระบบและโค้ดของตัวเองอยู่เสมอ ไม่ปล่อยให้ AI เป็นคนเดียวที่รู้ ตัดสินเรื่องที่แก้ยากตอนวางแผน บังคับกฎด้วยเครื่อง และให้ agent แนบหลักฐานที่คนดูแล้วไม่ต้องเดา
-- slop คืองานที่ผู้ส่งลงแรงน้อยกว่าแรงที่ผู้รับต้องใช้เพื่อเข้าใจ ใช้ AI ไม่ได้แปลว่าเป็น slop มันเป็น slop ตอนส่งต่อโดยไม่รับผิดชอบคุณภาพ slop ไม่สมมาตร (เขียนแทบฟรี แต่อ่านแพงเท่าเดิม) และทบต้น (ขยะในโค้ด แชท และเอกสาร ถูก agent ตัวถัดไปอ่านแล้วลอกต่อ)
-- ทักษะที่แพงที่สุดไม่ใช่เขียนเร็ว แต่คือรู้ว่าตรงไหนต้องอ่านเอง (ตารางแต้มในฐานข้อมูล) ตรงไหนปล่อยได้ (สีปุ่ม)
-ที่มา: Dex Horthy, "12 Rules for a Software Factory That Doesn't Ship Slop" (AI Engineer Code Summit) และ Orlanski et al., SlopCodeBench
+Use when: deciding which parts can be left to AI and which a human must control, or the user asks why verification is so strict.
+- Models are trained on rewards that only ask "did it fix what was asked, and did it break anything else?", known from tests within seconds. No reward asks "will this be easy to change next month?" Hence habits like wrapping everything in try/catch, sloppy type coercion, and copy-pasting recipes.
+- Measured (SlopCodeBench, a benchmark of extending one's own code over many checkpoints): the best model passes all tests of a checkpoint only ~16%, but counting only whether the new feature works rises to 66–74%. The gap: AI builds new things but breaks old ones. Code grows more bloated and tangled with each extension. Prompting "write clean code" helps only at the start, and heavy-thinking mode doesn't always pass more.
+- AI reviewing AI raises the floor (catches dumb mistakes) but not the ceiling. If a model could truly tell good code from bad, it would have written it well in the first place.
+- Conclusion: humans must always understand their own system and code; never let AI be the only one who knows. Decide hard-to-change matters during planning, enforce rules by machine, and have agents attach evidence a human can check without guessing.
+- Slop = work where the sender invested less effort than the receiver must spend to understand it. Using AI doesn't make it slop; it becomes slop when handed off without owning its quality. Slop is asymmetric (nearly free to write, just as expensive to read) and compounding (junk in code, chat, and docs gets read and copied by the next agent).
+- The most expensive skill is not writing fast but knowing where you must read yourself (a points table in the database) and where you can let go (a button color).
+Sources: Dex Horthy, "12 Rules for a Software Factory That Doesn't Ship Slop" (AI Engineer Code Summit) and Orlanski et al., SlopCodeBench

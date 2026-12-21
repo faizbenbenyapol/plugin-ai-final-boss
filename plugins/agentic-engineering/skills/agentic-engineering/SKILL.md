@@ -3,7 +3,7 @@ name: agentic-engineering
 description: Always reply to the user in Thai. Evidence-based coding workflow across the SDLC, tuned to save Claude Pro quota. Writes detailed requirements to a file in the repo and checks every slice against them; changes need the user's approval first. Ends with a handoff manual .md and a model recommendation per phase. Asks instead of guessing. Picks a playbook per task (investigate, bug fix, feature, refactor, prototype, performance, large task, long run, resume, team/company/internship work). Asks first only before opening a PR, merging, and irreversible actions (deploy, force-push, deleting real data, messaging outsiders); everything else proceeds. Works with the obsidian-brain skill if enabled. Must be called before editing the first file for bug reports, features, refactors, logic changes, or money/auth/data work. Not for changing text, a color, or a single constant.
 ---
 
-# Agentic Engineering (v0.25 ประหยัดโควตา)
+# Agentic Engineering (v0.26 ประหยัดโควตา)
 
 Understand before acting. The human owns architecture, quality, and the call on "done". Follow the SDLC: requirements → design → build → verify → deliver; each phase leaves a file in the repo for the next phase to read.
 

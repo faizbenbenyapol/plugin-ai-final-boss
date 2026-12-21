@@ -1,27 +1,27 @@
 # สร้างสกิลตรวจของโปรเจกต์
 
-"พิสูจน์กับของจริง" ทำไม่ได้ถ้าไม่มีวิธีขับแอปจริง playbook นี้สร้างสกิลประจำโปรเจกต์ที่ `.claude/skills/verify-<app>/` ไว้เปิดแอป ใช้ฟีเจอร์แบบที่ผู้ใช้ใช้ และเก็บหลักฐาน คนอ่านคือ agent ตัวถัดไปที่ไม่เคยเห็นแอปนี้และอ่านกลางงาน ไม่ใช่มนุษย์
+"Prove it against the real thing" is impossible without a way to drive the real app. This playbook builds a per-project skill at `.claude/skills/verify-<app>/` that launches the app, uses features the way a user does, and collects evidence. Its reader is the next agent, who has never seen this app and reads it mid-task, not a human.
 
-ใช้เมื่อ: โปรเจกต์ยังไม่มีวิธีพิสูจน์พฤติกรรม UI/CLI/service แบบ script หรือผู้ใช้ขอ "ทำสกิลตรวจให้ repo นี้"
+Use when: the project has no scripted way to prove UI/CLI/service behavior, or the user asks "ทำสกิลตรวจให้ repo นี้".
 
 ## ขั้น
 
-1. **สัมภาษณ์ repo ไม่ใช่ผู้ใช้** ตอบจาก codebase ถามผู้ใช้เฉพาะสิ่งที่สังเกตไม่ได้:
-   - **Surface:** ผู้ใช้แตะอะไร: เว็บ, CLI/TUI, desktop, API, mobile, library ถ้ามีหลายอย่างเลือกตัวหลักแล้วจดตัวอื่นไว้
-   - **รัน:** แอปเปิดในเครื่องยังไง ใช้คำสั่ง dev ที่ repo เขียนไว้ก่อน จด port, env, seed data, auth
-   - **ขับ:** agent ควบคุมมันยังไง ใช้ harness ที่มีแล้วก่อน (Playwright/Cypress, expect script, endpoint ที่ curl ได้) ไม่มีค่อยใช้สูตรทั่วไป: browser/CDP สำหรับเว็บ, tmux/PTY สำหรับ CLI, HTTP สำหรับ service
-   - **สังเกต:** เก็บหลักฐานอะไรได้: screenshot, transcript ของ terminal, response body, log, exit code, state ใน DB
-   - **แยก instance:** เปิดสองตัวคู่กันได้ไหม (port, data dir, profile) ไม่ได้ให้เขียนบอกในสกิล ปฏิเสธการขับ instance ที่ผู้ใช้ใช้อยู่ ดีกว่าทำ session ของเขาเสีย
-   ถ้า checkout build หรือเปิดไม่ได้ ให้แก้หรือรายงานให้ชัดก่อน สกิลที่เขียนบนฐานพังจะสอนขั้นตอนผิด
-2. **เขียน `SKILL.md`** มี frontmatter (`name: verify-<app>` และ `description` ที่บอกชื่อแอป surface และเมื่อไรควรใช้ ไม่มี frontmatter สกิลจะไม่ถูกโหลด) และหัวข้อเหล่านี้ ทุกข้อมาจากสิ่งที่เจอจริง ห้ามเหลือ placeholder:
-   - **เปิด:** คำสั่งที่เปิดแอปสำหรับตรวจ และวิธีรู้ว่าพร้อม "พร้อม" คือใช้งานได้ ไม่ใช่แค่ process ตอบ (health check ของ DB ผ่านได้ทั้งที่ init script ยังรันอยู่) ต้องเปิดได้จาก data dir ว่าง รวม migration และ seed พร้อมวิธีปิด
-   - **ตรวจสุขภาพ:** การเช็กอ่านอย่างเดียวหนึ่งอย่างที่ตอบว่า "instance นี้ควรขับไหม": process ขึ้น, build ถูกตัว, port เป็นของเรา, auth ใช้ได้
-   - **ขับ:** สูตรพร้อม selector หรือคำสั่งจริงจาก repo นี้ ใช้ตัวจับที่เสถียร (ARIA label, data attribute, prompt string, route) แทนพิกัดหรือลำดับ tab
-   - **หลักฐาน:** เก็บอะไร เก็บที่ไหน มาตรฐาน: ใช้เส้นทางของผู้ใช้จริง ไม่ใช่ setter ภายในหรือ endpoint สำหรับ test, เก็บทั้งการกระทำและ state ที่ได้, ตรวจผลข้างเคียง (ไฟล์ที่เขียน แถวที่เพิ่ม ข้อความที่ส่ง) คู่กับสิ่งที่เห็น, mock เฉพาะตรงที่ production แยกระบบภายนอกอยู่แล้ว ถ้าใช้ dry-run ให้สังเกตว่ามันข้ามอะไรจริง อย่าเชื่อชื่อ
-   - **เก็บกวาด:** ปิด instance ที่ตัวเองเปิด ห้าม kill ตามชื่อ process เก็บกวาดลบ instance และไฟล์ชั่วคราว ห้ามลบหลักฐาน หลักฐานต้องอยู่ต่อในที่ที่สกิลระบุ
-   - **ตัวช่วย:** script ที่แนบต้องรันได้และมีตัวอย่างการเรียกในสกิล
-3. **ทำแผนที่ฟีเจอร์** `features/README.md` เป็นสารบัญ และไฟล์ละฟีเจอร์ที่ผู้ใช้เห็น (เริ่ม 3–5 ตัวสำคัญจาก route คำสั่ง เมนู หรือเอกสาร) แต่ละไฟล์ตอบจากมุมผู้ใช้ด้วยหัวข้อ: ฟีเจอร์ย่อย, ไปถึงยังไง, ขับด้วย harness ยังไง, กับดัก ถ้า seed data ไม่มีเงื่อนไขที่ journey ต้องใช้ ให้ journey รายงานว่าไม่ผ่านและจดเหตุผลในกับดัก ห้ามลดความเข้มของ journey เพื่อให้ผ่าน
-4. **พิสูจน์สกิลก่อนส่ง** รันตามคำสั่งในสกิลเองครบหนึ่งรอบ: เปิด → ตรวจสุขภาพ → ขับฟีเจอร์หนึ่งตัวในแผนที่ → เก็บหลักฐาน → เก็บกวาด แล้วยืนยันว่าหลักฐานยังอยู่ แก้สิ่งที่พังและรันเก็บกวาดทุกครั้งที่ล้ม สกิลที่ไม่เคยรันคือร่าง ไม่ใช่ผลงาน ถ้าพิสูจน์ในสภาพแวดล้อมแทน (container แทน VM จริง) ให้ระบุขั้นที่สภาพแวดล้อมแทนทำให้แต่ของจริงไม่ทำ ขั้นเหล่านั้นยังไม่ได้ตรวจ
-5. **เพิ่มบรรทัดใน `CLAUDE.md`** ว่าการตรวจแอปจริงใช้สกิลนี้ และเสนอการดูแล: เมื่อแอปเปลี่ยน ให้รันทุกฟีเจอร์ในแผนที่ซ้ำและแก้สกิลให้ตรงกับของจริง ทำเป็น scheduled task ได้ถ้าผู้ใช้อยากได้
+1. **Interview the repo, not the user.** Answer from the codebase; ask the user only what cannot be observed:
+   - **Surface:** what users touch: web, CLI/TUI, desktop, API, mobile, library. If several, pick the main one and note the others.
+   - **Run:** how the app starts locally. Prefer the dev command the repo documents. Note port, env, seed data, auth.
+   - **Drive:** how an agent controls it. Prefer an existing harness (Playwright/Cypress, expect script, curl-able endpoint); otherwise the generic recipe: browser/CDP for web, tmux/PTY for CLI, HTTP for services.
+   - **Observe:** what evidence can be captured: screenshot, terminal transcript, response body, log, exit code, DB state.
+   - **Isolate:** can two instances run side by side (port, data dir, profile)? If not, say so in the skill. Refusing to drive the instance the user is using beats breaking their session.
+   If the checkout won't build or start, fix it or report it clearly first. A skill written on a broken base teaches wrong steps.
+2. **Write `SKILL.md`** with frontmatter (`name: verify-<app>` and a `description` naming the app, the surface, and when to use it; without frontmatter the skill is not loaded) and these sections (keep the Thai section names). Everything comes from what was actually found; no placeholders left:
+   - **เปิด:** the command that starts the app for verification, and how to tell it is ready. "Ready" means usable, not just a responding process (a DB health check can pass while an init script is still running). Must start from an empty data dir, including migration and seed, plus how to shut down.
+   - **ตรวจสุขภาพ:** one read-only check answering "should this instance be driven?": process up, correct build, port is ours, auth works.
+   - **ขับ:** recipes with real selectors or commands from this repo. Use stable handles (ARIA label, data attribute, prompt string, route), not coordinates or tab order.
+   - **หลักฐาน:** what to capture and where. Standard: go through the real user path, not internal setters or test-only endpoints; capture both the action and the resulting state; check side effects (files written, rows added, messages sent) alongside what is visible; mock only where production already separates the external system. If using dry-run, observe what it actually skips; don't trust the name.
+   - **เก็บกวาด:** shut down only the instances you started; never kill by process name. Cleanup removes instances and temp files, never evidence; evidence must remain where the skill specifies.
+   - **ตัวช่วย:** any bundled script must run and have an example invocation in the skill.
+3. **Build the feature map.** `features/README.md` is the index, plus one file per user-visible feature (start with the 3–5 most important, from routes, commands, menus, or docs). Each file answers from the user's view under the headings: ฟีเจอร์ย่อย, ไปถึงยังไง, ขับด้วย harness ยังไง, กับดัก. If seed data lacks a condition a journey needs, the journey reports ไม่ผ่าน and the reason goes in กับดัก. Never weaken a journey to make it pass.
+4. **Prove the skill before delivering.** Follow the skill's own commands through one full run: เปิด → ตรวจสุขภาพ → drive one mapped feature → collect evidence → เก็บกวาด, then confirm the evidence still exists. Fix whatever breaks and run cleanup after every failure. A never-run skill is a draft, not a deliverable. If proved in a substitute environment (container instead of the real VM), list the steps the substitute performs that the real one doesn't; those steps are still unverified.
+5. **Add a line to `CLAUDE.md`** saying real-app verification uses this skill, and propose maintenance: when the app changes, re-run every mapped feature and fix the skill to match reality. Can be a scheduled task if the user wants.
 
-**รายงาน:** surface ที่เลือก path ของสกิล ฟีเจอร์ในแผนที่ ผลการรันพิสูจน์ (path หลักฐาน) และสิ่งที่ยังไม่ได้ตรวจ
+**Report:** chosen surface, skill path, mapped features, proof-run result (evidence path), and what remains unverified.

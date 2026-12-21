@@ -2,7 +2,7 @@
 
 ## `~/.claude/learning/profile.md`
 
-บนคลาวด์ (`CLAUDE_CODE_REMOTE=true`) เก็บที่ `.learning/profile.md` แทน สร้างครั้งแรกโดยเดาจากสิ่งที่ผู้ใช้พูด (เช่น "รู้เบสิกแล้ว") แล้วปรับเมื่อมีหลักฐานเพิ่ม ห้ามถามเป็นชุดคำถามเพื่อกรอก
+In the cloud (`CLAUDE_CODE_REMOTE=true`), store it at `.learning/profile.md` instead. Create it the first time by inferring from what the user says (e.g. "รู้เบสิกแล้ว"), then adjust as evidence accrues. Never ask a questionnaire to fill it in.
 
 ```markdown
 # โปรไฟล์ผู้เรียน
@@ -32,13 +32,13 @@
 | state machine | เก็บสถานะเป็นค่าเดียวที่เปลี่ยนตามกฎ แทน boolean หลายตัว | `order/state.ts:10` | 2026-10-30 | เริ่มเข้าใจ | ตอบ "ทดสอบฉัน" ข้อ 2 ถูก |
 ```
 
-สถานะ: `เพิ่งเจอ` (เราอธิบายแล้ว) → `เริ่มเข้าใจ` (เขาตอบคำถามถูกหรืออธิบายกลับได้) → `คล่อง` (เขาเขียนหรือแก้ส่วนที่ใช้แนวคิดนี้ได้เอง) ขยับเฉพาะเมื่อมีหลักฐาน
+Statuses: `เพิ่งเจอ` (we explained it) → `เริ่มเข้าใจ` (they answered correctly or explained it back) → `คล่อง` (they wrote or changed code using it themselves). Advance only with evidence.
 
 ## `.learning/journal.md`
 
-ใช้เฉพาะเมื่อผู้ใช้สั่ง "จดบันทึก" หรือเปิดโหมดสอนละเอียด
+Use only when the user says "จดบันทึก" or deep-teaching mode is on.
 
-เพิ่มที่ท้ายไฟล์ งานละหนึ่งหัวข้อ:
+Append to the end of the file, one section per task:
 
 ```markdown
 ## 2026-10-30 แก้ช่องค้นหายิง API ทุกครั้งที่กดปุ่ม

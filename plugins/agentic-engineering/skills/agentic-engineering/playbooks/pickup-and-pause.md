@@ -1,26 +1,26 @@
 # รับงานต่อ / พักงาน
 
-สองครึ่งของเรื่องเดียวกัน พักให้ดี คนที่มาทำต่อ (หรือ session ใหม่ของเราเอง) จะไม่ต้องเดา
+Two halves of one thing. Pause well and whoever resumes (or our own new session) won't have to guess.
 
 ## พักงาน
 
-**เราเป็นเจ้าของการหยุดที่สะอาด** ทิ้ง checkpoint ที่ agent ที่เริ่มจากศูนย์หยิบต่อได้ ใช้เฉพาะเมื่อผู้ใช้สั่งพัก หรือบอกว่าจะปิดเครื่อง/รีสตาร์ต ถ้าผู้ใช้บอก "ทำต่อ" "ไปนอนแล้ว ทำต่อ" ห้ามพัก ถ้าแค่ context ใกล้เต็ม ให้ทำขั้น 4 (เขียนบันทึก) อย่างเดียวแล้วทำงานต่อ
+**We own a clean stop:** leave a checkpoint an agent starting from zero can pick up. Use only when the user says to pause, or says they'll shut down/restart. If the user says "ทำต่อ" or "ไปนอนแล้ว ทำต่อ", never pause. If context is merely near full, do only step 4 (write the note) and keep working.
 
-1. **หยุดที่รอยต่อที่ปลอดภัย** ทำขั้นปัจจุบันให้จบหรือถอยออก ไม่เริ่มอะไรใหม่ ยกเลิก agent ที่ซ้อนอยู่
-2. **ไม่ทำอะไรที่ย้อนไม่ได้เพื่อพัก** ไม่เปิด PR ไม่ push ถ้ายังไม่เคยมี
-3. **ทำให้งานไม่หาย** commit การแก้ที่ค้างเป็น commit `wip:` เดียวบน branch ปัจจุบัน ถ้า tree พังอยู่ให้เขียนบอกใน body หนึ่งบรรทัด
-4. **เขียนบันทึกสำหรับทำต่อลงไฟล์** `docs/progress.md` (หรือ path ที่ผู้ใช้กำหนด): เป้าหมาย, กำลังทำอะไร, ความคืบหน้าและอะไรตรวจแล้ว, สถานะปัจจุบัน, ขั้นต่อไป, ไฟล์สำคัญ, กับดักที่เจอ ถ้ามี decision log ให้ชี้ไปที่นั่นแทนเขียนซ้ำ
+1. **Stop at a safe seam.** Finish or back out the current step; start nothing new; cancel nested agents.
+2. **Do nothing irreversible to pause.** Don't open a PR; don't push if never pushed before.
+3. **Don't lose work.** Commit pending edits as a single `wip:` commit on the current branch. If the tree is broken, say so in one line of the body.
+4. **Write the resume note to a file** `docs/progress.md` (or a user-specified path): เป้าหมาย, กำลังทำอะไร, ความคืบหน้าและอะไรตรวจแล้ว, สถานะปัจจุบัน, ขั้นต่อไป, ไฟล์สำคัญ, กับดักที่เจอ. If a decision log exists, point to it instead of duplicating.
 
-**รายงาน:** อยู่ตรงไหนของงาน อะไรอยู่บน disk แล้ว อะไรยังอยู่แค่ในหัว (บอก path ไม่แปะ diff) commit ที่ทำ tree สะอาดไหม และการกระทำแรกเมื่อกลับมา นี่คือการพัก ไม่ใช่รายงานจบงาน
+**รายงาน:** where in the work we are, what's on disk, what's still only in our head (give paths, don't paste diffs), the commit made, whether the tree is clean, and the first action on return. This is a pause, not an end-of-work report.
 
 ## ทำต่อ
 
-**เราเป็นเจ้าของจุดเริ่มต่อ อ่านร่องรอยเดิม อย่าทำซ้ำ**
+**We own the resume point. Read the prior trail; don't redo.**
 
-1. **หาร่องรอยเดิม** `docs/progress.md`, decision log, branch ที่ push ไว้, `git log`, หรือสรุปที่ผู้ใช้ให้มา อ่านส่วนท้ายก่อนแล้วไล่ย้อนหาจุดตัดสินใจ ร่องรอยยาวให้ `scout` ย่อเป็นไทม์ไลน์
-2. **สร้าง state กลับมา** branch และ worktree อะไรลงไปแล้ว (`git log`, `git diff` เทียบ base) task ที่ค้าง การตัดสินใจที่ทำแล้ว ร่องรอยเดิมคือข้อมูลที่เชื่อได้ อย่าอยากพิสูจน์ใหม่หมด
-3. **เทียบเสร็จกับค้าง** ระบุจุดเริ่มต่อ ไม่รันการทำซ้ำเดิมใหม่ ไม่ทำงานที่เสร็จแล้วซ้ำ
-4. **ส่งงานที่เหลือให้ playbook ที่ตรง** และเลือกว่าจะ: ทำต่อ, ส่งคำแนะนำที่เสร็จแล้ว, รับรองหรือกลับคำตัดสินเดิม, หรือสรุปบทเรียนของงานที่ล้ม playbook นี้จบตรงนี้
-5. **ตรวจข้ออ้างที่รับมาเทียบเป้าหมายเดิมบนของจริง** รายงาน "ผ่าน" ของรอบก่อนไม่ใช่หลักฐาน
+1. **Find the prior trail:** `docs/progress.md`, decision log, pushed branch, `git log`, or a summary the user gave. Read the tail first, then walk back to decision points. Long trail → `scout` condenses it into a timeline.
+2. **Rebuild state:** branch and worktree, what's landed (`git log`, `git diff` vs base), pending tasks, decisions made. The prior trail is trustworthy data; don't try to re-prove everything.
+3. **Compare done vs pending.** Identify the resume point. Don't re-run old repro steps; don't redo finished work.
+4. **Hand remaining work to the matching playbook** and choose: continue, deliver the finished recommendation, uphold or reverse a prior verdict, or summarize lessons from failed work. This playbook ends here.
+5. **Verify inherited claims against the original goal on the real thing.** A prior round's "ผ่าน" report is not evidence.
 
-**รายงาน:** งานเดิมหยุดตรงไหน อะไรรับมา อะไรทำซ้ำ (ควรไม่มี) จุดเริ่มต่อ และผลลัพธ์
+**รายงาน:** where the old work stopped, what was inherited, what was redone (should be none), the resume point, and the outcome.

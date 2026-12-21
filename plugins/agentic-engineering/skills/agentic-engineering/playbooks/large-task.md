@@ -1,32 +1,32 @@
 # งานใหญ่ / ไม่เข้ากับ playbook ไหน
 
-**ผลงานแรกก่อนโค้ดคือ workflow** ลำดับเฟสที่ปรับความเข้มงวดตามงาน ทำแบบวิทยาศาสตร์ และทิ้งร่องรอยการตัดสินใจที่ผู้ใช้กลับมาตรวจได้หลังปล่อยให้ทำ
+**The first deliverable before code is the workflow:** a phase sequence with rigor tuned to the task, done scientifically, leaving a decision trail the user can audit after letting it run.
 
-งานที่แตะแค่ 1–2 ไฟล์และทางทำชัดอยู่แล้ว ไม่ต้องทำแผน ให้บอกผู้ใช้หนึ่งบรรทัดแล้วใช้ playbook ที่แคบกว่า
+Work touching only 1–2 files with an obvious approach needs no plan: tell the user in one line and use a narrower playbook.
 
-ใช้กับ: migration ข้ามหลายจุด, การเปลี่ยนหลายส่วนที่ทะเยอทะยาน, งานหลายเฟสหรือหลาย PR, งานที่ผู้ใช้ปล่อยไว้แล้วจะกลับมาเชื่อผลทีหลัง แม้ playbook ฟีเจอร์จะพอเข้า หรือเมื่อไม่มี playbook ไหนเข้าเลย
+Use for: migrations across many sites, ambitious multi-part changes, multi-phase or multi-PR work, work the user will leave and trust later even if the feature playbook would fit, or when no playbook fits.
 
 ## ขั้น
 
-1. **บอกผู้ใช้ก่อนว่างานนี้ใช้โควตามาก** แบ่งเป็นหนึ่งเฟสต่อ session แล้วเพิ่มเฟส A–E ลง task list (เปิด `references/principles.md` เฉพาะข้อที่ใช้)
-2. **A. ตั้งกรอบ** ทำความเข้าใจก่อนผูกมัด ห้ามเริ่มรันจนกว่าจะบอกได้ว่า:
-   - "เสร็จ" คือเงื่อนไขที่ตรวจได้และพิสูจน์ว่าผิดได้
-   - ขอบเขตเป็นตัวเลข: จำนวนหน่วยงานโดยประมาณ แรงงาน และสิ่งกีดขวางที่เจอตอนสำรวจ
-   - ระดับความเข้มงวด เอียงไปทางสูง ทางเดียวย้อนไม่ได้หรือกระทบกว้างได้มากขึ้น ขั้นที่ย้อนได้และเสี่ยงต่ำได้น้อยลง ความเข้มงวดคือด่านและหลักฐาน ไม่ใช่ "พยายามมากขึ้น"
-   ตั้งกรอบด้วย `playbooks/kickoff.md`: ถามเรื่องที่ผู้ใช้ต้องตัดสินให้ครบรอบเดียวตอนต้น เพื่อให้เฟสที่เหลือรันยาวได้ไม่ต้องหยุด และตกลง checkpoint ที่ผู้ใช้อยากเห็น นำเสนอกรอบและข้อแลกเปลี่ยนก่อนผูกมัดงานยาว ถ้าผู้ใช้อยู่ ให้รอยืนยันกรอบหนึ่งครั้งสำหรับงานหลายชั่วโมง ถ้าผู้ใช้ให้อิสระเต็มหรือไม่อยู่ ให้เขียนกรอบลง decision log เป็นแถวแรกแล้วเริ่มเลย ไม่ต้องรอ
-3. **B. ออกแบบ workflow** แตกเป็นหน่วยที่ลงได้เอง เรียงจากสิ่งที่ไม่รู้และเสี่ยงที่สุดก่อน scaffold และการตรวจมาก่อนฟีเจอร์
-   - สร้าง harness ตรวจก่อนลงมือ พร้อม baseline จาก state ก่อนเปลี่ยน ผลตรวจจะอ่านเป็น "ค่าเก่า vs ค่าใหม่"
-   - การตัดสินใจทางเดียวย้อนไม่ได้ ให้ร่างแบบตาม `references/design.md` งาน mechanical ที่รูปชัดแล้วข้ามได้ ร่างแบบซ้ำบนดีไซน์ที่ตกลงแล้วคือ over-engineering
-   - ตัดสินว่าอะไรแตกขนาน แตกเฉพาะตามรอยต่อจริง แต่ละ agent มี worktree ของตัวเอง อย่าแตกเกิน
-   - งานที่ทำซ้ำหลายหน่วย ให้สร้างคานงัด (codemod, script) ก่อนแตกงาน
-   - คำถามที่ยังเปิดและตอบได้ด้วยการรัน ให้ปิดด้วย prototype (`playbooks/prototype.md`) ก่อนเขียนแผน ถามผู้ใช้เฉพาะเรื่องผลิตภัณฑ์หรือรสนิยมที่ไม่มีการทดลองไหนตัดสินได้
-   - เขียนรายการเฟสที่ออกแบบลงไฟล์ (`docs/plans/<ชื่อ>.md`) นี่คือสิ่งที่ผู้ใช้รีวิว งานหลาย PR ให้เปิดไฟล์ด้วยลำดับ PR และกราฟการขึ้นต่อกัน (PR ไหนแยกจาก trunk ได้ ไหนต้องรอไหน) แล้วแต่ละ PR มีหัวข้อของตัวเองเป็น checkbox: ขึ้นกับอะไร ไฟล์ที่แตะ การเปลี่ยนหนึ่งเรื่องที่สร้าง สิ่งที่จะเห็น และวิธีตรวจ **PR นับว่าตรวจแล้วเมื่อติ๊กครบ 3 ช่อง: unit, ใช้จริง (เดิน surface จริงด้วยสถานการณ์และเงื่อนไขผ่านที่ชัด), และ perf (ถ้าเกี่ยว: metric, วิธีวัด, baseline ของ trunk ที่วัดก่อน, ตัวเลขที่ถือว่าไม่ผ่าน)** test อย่างเดียวไม่พอ PR ที่เปลี่ยนการโต้ตอบของผู้ใช้ต้องรอผู้ใช้ดูก่อน merge
-   แล้วใส่ขั้นที่ออกแบบลง task list ระหว่างเฟส C กับ D
-4. **C. วนลูป** แต่ละหน่วยคือการทดลอง: บอกสมมติฐาน เปลี่ยนเล็กที่สุด วัดเทียบเงื่อนไขบนของจริง เดินหน้าก็เก็บ ไม่เดินก็ถอย ตรวจทีละหน่วยก่อนเริ่มหน่วยถัดไป ไม่รวมไปตรวจตอนท้าย
-   - ตรวจจาก artifact เสมอ ไม่ใช่รายงานของ agent ผ่านง่ายเกินไปให้สงสัยวิธีตรวจก่อน
-   - งานที่ส่ง agent ต้องมีคนตัดสิน agent ที่โกงด่าน ให้รีเซ็ตและทำ brief ให้รัดกุมขึ้น ถ้าด่านเองผิด ให้แก้ด่านเป็นงานแยก ไม่ใช่อ้อมมัน
-   - คำตัดสิน: ผ่าน / ไม่ผ่าน / สรุปไม่ได้ ห้ามซ่อนผลลบ
-5. **D. เก็บร่องรอย** decision log ตาม `references/decision-log.md` บันทึกทีละแถวเมื่อแต่ละขั้นเสร็จ ไม่ใช่เขียนทีเดียวตอนจบ งานระดับนี้ควร commit log ไว้ให้ผู้รีวิวอ่านใน PR
-6. **E. ตรวจและส่งคืน** ตรวจทั้งก้อนเทียบเงื่อนไขของเฟส A บนผลิตภัณฑ์จริง ไม่ใช่แค่ harness การแก้ที่เกิดซ้ำระหว่างทางให้เปลี่ยนเป็นด่าน lint check หรือ script
+1. **First tell the user this task uses a lot of quota.** Split into one phase per session and add phases A–E to the task list (open `references/principles.md` only for the items used).
+2. **A. Frame.** Understand before committing. Don't start running until you can state:
+   - "Done" as a checkable, falsifiable condition.
+   - Scope in numbers: approximate unit count, effort, and obstacles found while exploring.
+   - Rigor level, biased high: more for one-way irreversible or wide-impact steps, less for reversible low-risk steps. Rigor means gates and evidence, not "try harder".
+   Frame with `playbooks/kickoff.md`: ask all questions the user must decide in one round up front so remaining phases can run long without stopping, and agree on the checkpoints the user wants. Present the frame and trade-offs before committing to long work. If the user is present, wait for one frame confirmation for multi-hour work. If the user gave full autonomy or is away, write the frame as the first decision-log row and start; don't wait.
+3. **B. Design the workflow.** Break into independently landable units, ordered most unknown and risky first; scaffold and verification before features.
+   - Build the verification harness before implementing, with a baseline from the pre-change state, so results read as "old vs new".
+   - One-way irreversible decisions: sketch designs per `references/design.md`. Mechanical work with a clear shape may skip. Re-sketching an agreed design is over-engineering.
+   - Decide what runs in parallel; split only along real seams, each agent in its own worktree. Don't over-split.
+   - For work repeated over many units, build leverage (codemod, script) before splitting.
+   - Open questions answerable by running: close them with a prototype (`playbooks/prototype.md`) before writing the plan. Ask the user only product or taste questions no experiment can settle.
+   - Write the designed phase list to a file (`docs/plans/<ชื่อ>.md`); this is what the user reviews. For multi-PR work, open the file with PR order and the dependency graph (which PRs branch from trunk, which wait on which), then give each PR its own heading as a checkbox: depends on, files touched, the one change it makes, what will be visible, how to verify. **A PR counts as verified only when all 3 boxes are ticked: unit, real use (walk the real surface with a clear scenario and pass condition), and perf (if relevant: metric, method, trunk baseline measured first, failing number).** Tests alone are not enough. PRs that change user interaction wait for the user to look before merge.
+   Then add the designed steps to the task list between phases C and D.
+4. **C. Loop.** Each unit is an experiment: state the hypothesis, make the smallest change, measure against the condition on the real thing; keep if it advances, revert if not. Verify each unit before starting the next; don't batch verification to the end.
+   - Always verify from artifacts, not agent reports. If it passes too easily, suspect the check first.
+   - Dispatched work needs a judge. An agent that games the gate: reset it and tighten the brief. If the gate itself is wrong, fix the gate as separate work, not by routing around it.
+   - Verdict: ผ่าน / ไม่ผ่าน / สรุปไม่ได้. Never hide negative results.
+5. **D. Keep the trail.** Decision log per `references/decision-log.md`, one row as each step finishes, not all at the end. At this scale, commit the log for reviewers to read in the PR.
+6. **E. Verify and hand back.** Verify the whole against phase A's conditions on the real product, not just the harness. Recurring fixes along the way become gates: lint, check, or script.
 
-**รายงาน:** workflow ที่ออกแบบ ระดับความเข้มงวดและเหตุผล path ของ plan และ decision log อะไรผ่านเงื่อนไขแล้ว อะไรยังค้าง และหัวข้อ "ควรดู"
+**รายงาน:** the designed workflow, rigor level and why, plan and decision-log paths, what met the conditions, what is outstanding, and a "ควรดู" section.

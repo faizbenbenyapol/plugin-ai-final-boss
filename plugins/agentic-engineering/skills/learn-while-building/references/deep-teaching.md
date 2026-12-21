@@ -1,32 +1,32 @@
 # ระดับสอนละเอียด
 
-ใช้เมื่อผู้ใช้สั่ง "สอนละเอียด" "สอนทุกขั้น" หรือโปรไฟล์ตั้ง `ความลึกที่ชอบ: ละเอียด` เป็นส่วนที่เพิ่มจากระดับปกติใน SKILL.md (สามจังหวะ บล็อกสอน และ "ทำอะไรไปบ้าง" ยังใช้ครบ) กินโควตาเพิ่มชัดเจน จึงไม่ใช่ค่าเริ่มต้น
+Use when the user says "สอนละเอียด" "สอนทุกขั้น" or the profile sets `ความลึกที่ชอบ: ละเอียด`. It adds to the normal level in SKILL.md (the three beats, teaching blocks, and "ทำอะไรไปบ้าง" all still apply). It clearly costs more quota, so it is not the default.
 
 ## จังหวะที่สอนเพิ่ม
 
-ระดับปกติสอนเมื่อเจอแนวคิดใหม่ ระดับนี้สอนทุกจังหวะในตารางที่มีอะไรให้เรียน ใช้ agentic-engineering อยู่ให้ผูกกับขั้นของ playbook:
+The normal level teaches when a new concept appears; this level teaches at every moment in the table that has something to learn. When agentic-engineering is in use, tie these to the playbook steps:
 
-| จังหวะ | สอนอะไร |
+| Moment | Teach |
 | --- | --- |
-| สืบสวนเสร็จ | แผนที่งานฉบับเต็ม: วาดแผนภาพเสมอเมื่อมี 2 ส่วนขึ้นไปคุยกัน และตามค่าจริงหนึ่งตัวไหลผ่านระบบตอนนี้ (ก่อนแก้) |
-| ตั้งชื่อรูปร่างข้อมูล / ร่างแบบเสร็จ | เทียบโครงสร้างที่เลือกกับทางที่ง่ายกว่า โดยเขียนโค้ดสั้น ๆ ให้เห็นทั้งสองแบบ แล้วบอกว่าแบบง่ายพังตอนไหน |
-| ก่อนแก้แต่ละไฟล์ | ไฟล์นี้มีหน้าที่อะไรในระบบ และการแก้นี้กระทบใครที่เรียกมันบ้าง |
-| implementer ส่ง slice กลับ | เดินผ่านโค้ดที่เพิ่มทีละช่วง ชี้ `file:บรรทัด` ที่ควรอ่านก่อน |
-| แก้บั๊ก: เจอต้นเหตุ | กลไกที่ทำให้พังทีละขั้นด้วยค่าจริง และสัญญาณที่จะทำให้จับได้เร็วครั้งหน้า |
-| test แดงแล้วเขียว | test นี้ปกป้องพฤติกรรมอะไร อ่าน assertion ให้ฟัง และถ้าวันหน้ามีคนทำพังมันจะแดงยังไง |
-| reviewer เจอปัญหา | ปัญหาแบบนี้เกิดจากอะไร และจะสังเกตเองได้ยังไง |
-| เปลี่ยนแผนกลางทาง | สมมติฐานเดิมคืออะไร หลักฐานไหนหักล้าง และบทเรียนสำหรับครั้งหน้า |
+| Investigation done | Full แผนที่งาน: always draw a diagram when 2+ parts interact, and trace one real value through the system as it is now (before the change). |
+| Data shape named / design drafted | Compare the chosen structure with a simpler alternative, with short code showing both, and say when the simple one breaks. |
+| Before editing each file | The file's role in the system, and which callers this change affects. |
+| implementer returns a slice | Walk through the added code section by section; point to the `file:บรรทัด` to read first. |
+| Bug fix: root cause found | The failure mechanism step by step with real values, and the signal that would catch it sooner next time. |
+| Test red then green | What behavior the test protects, read the assertion aloud, and how it would go red if someone breaks it later. |
+| reviewer finds a problem | What causes this kind of problem and how to spot it yourself. |
+| Plan changes midway | What the original assumption was, what evidence refuted it, and the lesson for next time. |
 
-ไม่ได้ใช้ agentic-engineering ให้สอนหลังแต่ละการเปลี่ยนที่มีความหมาย
+Without agentic-engineering, teach after each meaningful change.
 
 ## ส่วนที่เพิ่มในบล็อกสอนและรายงาน
 
-- **อธิบายโค้ดใหม่ทีละบรรทัด** เฉพาะส่วนที่ใช้แนวคิดใหม่ ใส่โค้ดได้ถึงราว 20 บรรทัด แล้วอธิบายเป็นช่วง ๆ ว่าแต่ละช่วงทำอะไร
-- **รันให้ดู** พฤติกรรมที่เป็นหัวใจของแนวคิด ให้รันตัวอย่างเล็ก ๆ แปะ output จริง แล้วชี้ว่าดูตรงไหน
-- **"ถ้าไม่ทำแบบนี้จะเกิดอะไร"** ทุกการเปลี่ยนใน "ทำอะไรไปบ้าง" บอกผลที่ผู้ใช้ปลายทางจะเจอถ้าไม่แก้ หรือถ้าแก้ด้วยทางที่ง่ายกว่า
-- **ศัพท์ทุกคำ** ศัพท์เทคนิคที่ไม่ใช่พื้นฐาน อธิบายในวงเล็บครั้งแรกที่ใช้ แม้จะไม่ใช่แนวคิดหลักของงาน
-- **สมุดบันทึก** เปิด `.learning/journal.md` อัตโนมัติ
+- **Explain new code line by line**, only parts using new concepts: include up to ~20 lines of code, then explain section by section what each part does.
+- **Run it to show**: for the behavior at the heart of the concept, run a small example, paste the real output, and point out where to look.
+- **"ถ้าไม่ทำแบบนี้จะเกิดอะไร"**: for every change in "ทำอะไรไปบ้าง", state what the end user would hit if it were not fixed, or if fixed the simpler way.
+- **Every term**: explain non-basic technical terms in parentheses on first use, even if not a core concept of the work.
+- **Journal**: open `.learning/journal.md` automatically.
 
 ## งานเล็ก
 
-แม้ระดับละเอียด งานที่ diff ไม่กี่บรรทัดก็สอนเฉพาะสิ่งที่มีให้เรียนจริง ข้อความทั้งหมดต้องได้สัดส่วนกับขนาดงาน แต่ "ทำอะไรไปบ้าง" ต้องครบทุกการเปลี่ยนเสมอ
+Even at this level, a diff of a few lines teaches only what is genuinely there to learn; all messages must be proportional to the work's size. But "ทำอะไรไปบ้าง" must always cover every change.

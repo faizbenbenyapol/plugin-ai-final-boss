@@ -1,14 +1,14 @@
 # แม่แบบไฟล์รีไควร์เมนต์ (`docs/requirements/<ชื่องาน>.md`)
 
-ไฟล์นี้คือ **แหล่งความจริงชุดเดียว** ของงาน ผู้ใช้กับ agent อ้างอิงที่นี่ ไม่อ้างแชท เพราะแชทหายเมื่อ `/clear` แต่ไฟล์อยู่ใน repo และ session ถัดไปอ่านต่อได้ทันทีโดยไม่ต้องเล่าใหม่ (ประหยัดโควตา)
+This file is the work's **single source of truth**. User and agents cite it, not the chat: chat is lost on `/clear`, but the file lives in the repo and the next session can read it immediately without re-explaining (saves quota).
 
-กฎการเขียน:
-- เขียนเป็นภาษาไทยธรรมดา ศัพท์เทคนิคใส่วงเล็บครั้งแรก
-- ทุกข้อที่ทดสอบได้มีรหัส `REQ-<เลข>` และเกณฑ์ยอมรับ (acceptance criteria) ที่ตรวจได้ด้วยการกดหรือรันจริง ห้ามเขียน "ทำงานได้ดี" "ใช้งานง่าย"
-- ไม่ใส่ path ไฟล์หรือโค้ดในส่วนรีไควร์เมนต์ เพราะเปลี่ยนเร็ว ใส่ได้เฉพาะส่วน "แผน"
-- ห้ามแก้ข้อที่ผู้ใช้ยืนยันแล้วเงียบ ๆ ทุกการเปลี่ยนผ่าน "คำขอเปลี่ยน" และลง "ประวัติการเปลี่ยน"
-- **ฉบับย่อ (ระดับกลาง):** ใช้เฉพาะหัวข้อ 1, 4, 5, 10, 11, 13, 14 และ 8 ถ้ามีหน้าจอ ลบหัวข้ออื่นทิ้ง ยาวราวครึ่งหน้า
-- **ฉบับเต็ม (งานใหญ่ โปรเจกต์ใหม่ ระดับเต็ม):** ทุกหัวข้อ หัวข้อที่ไม่มีเนื้อหาให้เขียน "ไม่มี" แทนการลบ จะได้รู้ว่าคิดแล้ว
+Writing rules (the file is written in Thai, template below verbatim):
+- Plain Thai; technical terms in parentheses on first use.
+- Every testable item has an ID `REQ-<เลข>` and acceptance criteria verifiable by actually clicking or running. Never write "ทำงานได้ดี" "ใช้งานง่าย".
+- No file paths or code in the requirements sections, since they change fast; allowed only in the "แผน" section.
+- Never silently edit an item the user confirmed. Every change goes through "คำขอเปลี่ยน" and is logged in "ประวัติการเปลี่ยน".
+- **ฉบับย่อ (medium level):** only sections 1, 4, 5, 10, 11, 13, 14, plus 8 if there are screens. Delete the others. About half a page.
+- **ฉบับเต็ม (large work, new project, full level):** all sections. Write "ไม่มี" in empty sections instead of deleting, to show they were considered.
 
 ```markdown
 # รีไควร์เมนต์: <ชื่องาน>

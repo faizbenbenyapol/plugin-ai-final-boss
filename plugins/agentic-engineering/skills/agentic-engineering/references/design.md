@@ -1,58 +1,58 @@
 # ร่างแบบก่อนเขียน
 
-ร่าง type, signature, รูปของ class และขอบโมดูล ด้วย body ที่ยังว่าง (`throw new Error("not implemented")`, `todo!()`, `raise NotImplementedError`) และ pseudocode แล้วค่อยเติมโค้ดตามร่าง
+Sketch types, signatures, class shapes and module boundaries with empty bodies (`throw new Error("not implemented")`, `todo!()`, `raise NotImplementedError`) and pseudocode, then fill in code per the sketch.
 
-ใช้เมื่อ: การเปลี่ยนข้ามขอบฟังก์ชันหรือโมดูล หรืองานที่ถ้ากระโดดไปเขียนโค้ดเลยจะล็อกรูปผิด
+Use when: the change crosses function or module boundaries, or jumping straight into code would lock in the wrong shape.
 
 ## A. ทำความเข้าใจระบบที่แตะ
 
-สืบสวนทุก subsystem ที่โค้ดใหม่จะแตะ (`playbooks/investigation.md`) การรู้ชื่อไฟล์ไม่นับว่าเข้าใจ ถ้าดีไซน์เปลี่ยนความเป็นเจ้าของหรือการแบ่งชั้น ให้ขุด "ทำไม" ของรูปเดิมด้วย (`git log`, PR) เหตุผลเดิมจะกลายเป็นข้อจำกัด ไม่ใช่การเดา ข้ามได้เฉพาะงานใหม่ล้วนที่ไม่มีระบบรอบข้าง
+Investigate every subsystem the new code touches (`playbooks/investigation.md`). Knowing file names isn't understanding. If the design changes ownership or layering, also dig up the "why" of the current shape (`git log`, PRs); old reasons become constraints, not guesses. Skip only for purely new work with no surrounding system.
 
 ## B. ร่าง
 
-1. **เขียนฝั่งผู้เรียกก่อน** ตัวอย่างโค้ดที่ caller จะเขียน แล้วค่อย derive type และ signature จากมัน
-2. **ออกแบบสองครั้ง** ระดับเต็มต้องมีอย่างน้อยสองร่างที่ต่างกันทั้งรูป ไม่ใช่ต่างแค่จุดเล็ก ๆ ในรูปเดียว แม้ร่างแรกจะดูพอแล้วก็ตาม หัวหน้าร่างเองสองแบบ (ใช้ agent ร่างแข่งเฉพาะเมื่อผู้ใช้สั่ง ตาม `references/parallel-and-review.md`)
-3. **คัดกรองทุกร่างด้วย red flags ข้างล่าง** สมมติว่าคนที่จะแก้โค้ดต่อคือ agent ที่เห็นแค่ไฟล์ที่เปิด ก๊อปตัวอย่างที่ใกล้ที่สุด และเลือกทางสั้นที่สุดที่คอมไพล์ผ่าน เลือกร่างที่การเปลี่ยนซึ่งดูถูกจากไฟล์เดียว ถูกสำหรับทั้ง repo
-4. **เทียบความลึกของ interface** เลือกร่างที่ซ่อนความซับซ้อนได้มากกว่าหลังผิวที่เล็กและง่ายกว่า interface ที่รวมความสามารถไว้ทำให้สายการเรียกสั้นได้ แทนที่จะกระจายไปหลายชั้น
-5. **สังเคราะห์** เลือกฐาน แล้วยกจุดดีของร่างอื่นมาใส่ด้วยมือ (ไม่ใช่แปะ) ให้ผลยังอยู่ใต้แนวคิดเดียว
+1. **Write the caller side first:** example code the caller will write, then derive types and signatures from it.
+2. **Design it twice:** full level needs at least two sketches differing in overall shape, not small details within one shape, even if the first seems enough. The lead drafts both itself (agents drafting competing sketches only when the user orders it, per `references/parallel-and-review.md`).
+3. **Screen every sketch against the red flags below.** Assume the next editor is an agent that sees only the open file, copies the nearest example, and takes the shortest path that compiles. Pick the sketch where a change that looks right from one file is right for the whole repo.
+4. **Compare interface depth:** pick the sketch hiding more complexity behind a smaller, simpler surface. An interface that consolidates capability keeps call chains short instead of spreading across layers.
+5. **Synthesize:** pick a base, then hand-integrate (not paste) good points from the other sketches so the result stays under one idea.
 
 ## C. ตกลง
 
-ระดับกลาง: เดินหน้าต่อเลยด้วยร่างที่สังเคราะห์แล้ว ระดับเต็ม หรือผู้ใช้ขอ ("ให้ดูก่อน"): แสดงร่างแล้วรอยืนยัน ร่างจะ commit เป็น scaffold แยกก่อนก็ได้ ถ้าผู้ใช้ค้านรูป ให้ถือเป็นข้อมูลของขั้น A แล้วร่างใหม่ก่อนเขียนโค้ดต่อ ถ้าต้องการแรงกดดันก่อนลงมือ ส่งร่างให้ `reviewer` แบบโจมตี
+Mid level: proceed with the synthesized sketch. Full level, or user asks ("ให้ดูก่อน"): show the sketch and wait for confirmation. The sketch may be committed first as a separate scaffold. If the user objects to the shape, treat it as input to step A and re-sketch before coding further. For pressure before building, send the sketch to an adversarial `reviewer`.
 
 ## D. เติมโค้ดตามร่าง
 
-ร่างคือสัญญา การเบี่ยงจากร่างคือสัญญาณที่ต้องบอก ไม่ใช่แรงเสียดทานที่กลืนเงียบ ๆ ถ้าฟังก์ชันต้องการ parameter ที่ร่างไม่ได้คาด ให้ถามว่าร่างผิด ความต้องการตกหล่น หรือ implementation เกินเลย
+The sketch is a contract. Deviating from it is a signal to report, not friction to swallow silently. If a function needs a parameter the sketch didn't anticipate, ask whether the sketch is wrong, a requirement is missing, or the implementation overreaches.
 
 ## E. ทิ้งร่างเมื่อสถาปัตยกรรมผิด
 
-ถ้าการเติมโค้ดสร้างแรงเสียดทานที่ร่างรับไม่ไหวซ้ำ ๆ ให้ทิ้งร่าง อย่าแปะแก้บนดีไซน์ที่ผิด สัญญาณคือ *รูปแบบ* ไม่ใช่ครั้งเดียว:
-- workaround รูปเดียวกันโผล่ซ้ำในโค้ดที่ไม่เกี่ยวกัน
-- edge case หลายตัวที่ไม่เกี่ยวกันต้องการ branch พิเศษ
-- type ต้องใช้ทางหนี (`any`, cast, field optional ที่ในทางปฏิบัติมีค่าเสมอ) จึงคอมไพล์ผ่าน
-- อยาก "ใส่ lock" ทั้งที่ร่างบอกว่า state ไม่ได้แชร์
-- caller ต้องรู้กฎภายในของ abstraction จึงใช้ได้
-- การเบี่ยงจากร่างรูปเดียวกันสองครั้งขึ้นไป
-ความซับซ้อนในข้อมูลไม่ใช่ความซับซ้อนในดีไซน์ edge case ไม่กี่ตัวไม่ได้ตัดสินสถาปัตยกรรม เมื่อทิ้ง: สืบสวนสิ่งที่สร้างไปแล้ว → ออกแบบใหม่ราวกับข้อจำกัดใหม่มีตั้งแต่วันแรก → ลบก่อนเพิ่ม ร่างใหม่ต้องเล็กกว่าร่างเก่าก่อนจะโต → กลับไปขั้น B
+If filling in code repeatedly creates friction the sketch can't absorb, discard the sketch; don't patch over a wrong design. The signal is a *pattern*, not a one-off:
+- the same workaround shape appears in unrelated code
+- several unrelated edge cases need special branches
+- types need escape hatches (`any`, casts, optional fields that in practice always have values) to compile
+- wanting to "add a lock" though the sketch says state isn't shared
+- callers must know the abstraction's internal rules to use it
+- the same kind of deviation from the sketch two or more times
+Complexity in data isn't complexity in design; a few edge cases don't decide architecture. When discarding: investigate what was built → redesign as if the new constraints existed from day one → delete before adding; the new sketch must be smaller than the old before it grows → back to step B.
 
 ## ผลงาน
 
-ตัวอย่างฝั่งผู้เรียก, ไฟล์ type/signature ใหม่ (งานเล็ก) หรือแผนที่โมดูล + type (งานใหญ่), และเหตุผลสั้น ๆ: ร่างที่พิจารณา, ฐานที่เลือกและทำไม, จุดที่ยกมาจากร่างอื่น, สิ่งที่ทิ้งและทำไม งานระดับเต็มบันทึกที่ `docs/decisions/`
+Caller-side example, new type/signature file (small work) or module map + types (large work), and a short rationale: sketches considered, base chosen and why, points taken from other sketches, what was dropped and why. Full level records it in `docs/decisions/`.
 
 ## Red flags
 
-**โมดูลตื้น** interface ใหญ่แต่ซ่อนได้น้อย สังเกต: caller ต้องเรียกหลาย method ประสานกันเพื่องานเดียว, option สาธารณะเปิดเผยขั้นภายใน, เรียน interface แล้วยังต้องเรียน implementation โมดูลลึกต่างจากสายการเรียกลึก สายการเรียกลึกกระจายความเข้าใจไปหลายชั้น
+**Shallow module:** large interface hiding little. Signs: callers must coordinate several methods for one job; public options expose internal steps; after learning the interface you must still learn the implementation. A deep module differs from a deep call chain; a deep call chain spreads understanding across layers.
 
-**ข้อมูลรั่ว** หลายโมดูลพึ่งการตัดสินใจภายในเดียวกัน (รูปแบบข้อมูล นโยบาย รายละเอียด protocol) จนเปลี่ยนแล้วต้องแก้ประสานหลายที่ การ re-export type ของ transport หรือ wire ก็นับ ให้ parse เป็น type ของ domain หลัง interface
+**Information leakage:** several modules depend on the same internal decision (data format, policy, protocol detail), so changing it needs coordinated edits in many places. Re-exporting transport or wire types counts. Parse into domain types behind the interface.
 
-**แบ่งตามลำดับเวลา** โมดูลจัดตามลำดับการทำงาน (load, validate, transform, save) แทนความรู้ที่เป็นเจ้าของ มักทำให้รูปแบบข้อมูลและ invariant เดียวกันซ้ำข้ามหลายขอบ
+**Temporal decomposition:** modules organized by execution order (load, validate, transform, save) instead of the knowledge they own. Usually duplicates the same data format and invariants across several boundaries.
 
-**method ส่งผ่าน** method ที่ส่ง argument เดิมไปหา method อื่นที่รูปเหมือนกัน เพิ่มชั้นโดยไม่ซ่อนอะไร ลบทิ้ง หรือย้ายหน้าที่ไปที่โมดูลที่ทำงานให้จบได้
+**Pass-through method:** a method forwarding the same arguments to another method of the same shape adds a layer hiding nothing. Delete it, or move the responsibility to a module that can finish the job.
 
-**ความเป็นเจ้าของแตก** มากกว่าหนึ่งโมดูลเขียน state เดียวกันหรือเก็บสำเนาของตัวเอง agent ที่แก้ writer ตัวหนึ่งมองไม่เห็นตัวอื่น กฎจึงแยกทางกัน ให้ state แต่ละชิ้นมีเจ้าของเดียว
+**Split ownership:** more than one module writes the same state or keeps its own copy. An agent editing one writer can't see the others, so rules diverge. Give each piece of state one owner.
 
-**สองทางทำงานเดียว** ดีไซน์รองรับหลายวิธีทำเรื่องเดียวกัน agent ก๊อปวิธีที่เจอก่อน ทุกวิธีจึงมี caller เพิ่มเรื่อย ๆ เก็บไว้ทางเดียว ย้าย caller แล้วลบทางอื่นในการเปลี่ยนเดียวกัน
+**Two ways to do one job:** the design supports several ways to do the same thing. Agents copy whichever they see first, so every way keeps gaining callers. Keep one way; migrate callers and delete the others in the same change.
 
-**import ไส้ในได้** caller import ส่วนภายในของโมดูลได้ agent เลือกทางสั้นที่สุดจึง import ตรง แล้วไส้ในกลายเป็นส่วนของ interface ทำให้ import จากนอกโมดูลแล้ว build พัง
+**Importable internals:** callers can import a module's internals. Agents take the shortest path and import directly, and the internals become part of the interface. Make importing them from outside the module break the build.
 
-**รายการที่ซิงก์ด้วยมือ** รายการเดียวกันอยู่สองที่ขึ้นไป เพิ่มของต้องแก้ทุกที่ agent ที่เห็นที่เดียวแก้ที่เดียว เก็บรายการเดียวแล้ว derive ที่เหลือ ถ้า derive ไม่ได้ ให้ build พังเมื่อรายการไม่ตรงกัน
+**Hand-synced lists:** the same list lives in two or more places; adding an item means editing all of them. An agent seeing one place edits one place. Keep one list and derive the rest; if it can't be derived, make the build fail when the lists disagree.

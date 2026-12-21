@@ -1,18 +1,18 @@
 # รีแฟกเตอร์
 
-**เราเป็นเจ้าของสัญญา โครงสร้างเปลี่ยน พฤติกรรมไม่เปลี่ยน** ต่างจากฟีเจอร์ (เพิ่มพฤติกรรม) และแก้บั๊ก (แก้พฤติกรรม)
+**We own the contract: structure changes, behavior doesn't.** Unlike a feature (adds behavior) or a bug fix (changes behavior).
 
-ถ้าระหว่างทางเจอฟีเจอร์ที่ขาดหรือบั๊กจริง ให้แยกออก ส่งการเปลี่ยนโครงสร้างก่อนโดยยึดสัญญาเดิม ถ้าจะออกแบบใหม่ทั้งก้อน ให้บอกตรง ๆ แล้วไปทาง playbook ฟีเจอร์ งานโครงสร้างใหญ่ข้ามหลายส่วนใช้ `playbooks/large-task.md`
+If you find a missing feature or a real bug along the way, split it out; ship the structural change first, holding to the old contract. If you'd redesign the whole thing, say so plainly and go the feature playbook. Large structural work across many parts uses `playbooks/large-task.md`.
 
 ## ขั้น
 
-1. **ตรึงพฤติกรรมก่อน** สืบสวนส่วนที่จะแตะเพื่อรู้สัญญา แล้วเขียน characterization test, snapshot หรือ harness เทียบ output ที่จับพฤติกรรมปัจจุบันไว้ก่อนขยับอะไร พื้นที่ที่ไม่มี test ต้องเขียนตัวตรึงก่อนแตะ type check และ lint ไม่นับเป็นตัวตรึง
-2. **ตั้งชื่อโครงสร้างที่โค้ดขาด** (หลักการ Model the Domain) โค้ดธรรมดาที่รูปชัดและอยู่ที่เดียวอยู่ต่อได้ การปรับรูปต้องลบ branch หรือ state ผิด ๆ ได้ ไม่ใช่เพิ่มชั้นอ้อม
-3. **ตั้งชื่อรูปเป้าหมาย** ถ้าสร้างวันนี้ โมดูล type และ call graph ควรเป็นยังไง ถ้าข้ามขอบฟังก์ชันให้ร่างแบบตาม `references/design.md` ก่อนย้าย
-4. **ลบก่อนเพิ่ม** เอาโค้ดตาย wrapper ที่มีผู้เรียกคนเดียว validator ซ้ำ และการอ้างอิงที่ไม่มีใช้ออกก่อน แล้วค่อยใส่รูปใหม่ ส่งแค่การเปลี่ยนที่เล็กที่สุดที่ถึงรูปเป้าหมาย การ cleanup ที่ "น่าจะช่วย" ให้ถอย
-5. **ขยับทีละขั้นเล็ก ๆ ที่ตัวตรึงยังเขียว** API ที่เปลี่ยนรูป ให้ย้าย caller ทั้งหมดแล้วลบของเก่าในรอบเดียว ไม่มี shim ไม่ปล่อยสองทางอยู่คู่กัน ตรวจทุกการเปลี่ยนชื่อกับไฟล์จริง การ rename มักพลาดชื่อในสตริง เอกสาร และการอ้างอิงย้อนกลับ งาน mechanical หลายจุดให้เขียน codemod หรือ script (คานงัด) แล้วรันเองพร้อมขอบเขต: path, ชื่อที่ย้าย, พฤติกรรมที่ต้องคงไว้
-6. **พิสูจน์ว่าพฤติกรรมเท่าเดิมบนของจริง** ไม่ใช่ "คอมไพล์ผ่าน" งานใหญ่ให้ทำ equivalence check: script เทียบ output เก่ากับใหม่ หรือ replay baseline ที่บันทึกไว้ test ชุดเดิมต้องผ่านโดยไม่แก้ test ถ้าต้องแก้ test แปลว่าพฤติกรรมเปลี่ยน ให้แจ้งผู้ใช้
-7. **ยืนยันว่าคุ้มเก็บ** ตัววัดคือภาระคนอ่านลดลง (จำนวนชั้นที่ต้องไล่ และ state ที่ต้องจำ) ถ้า diff ไม่ทำให้ภาระลดลงที่ไหนเลย ให้ถอย
-8. **ทำ `playbooks/delivery.md`** commit เล็กเรียงลำดับ: commit ลบก่อน ตามด้วยการปรับรูป แล้วค่อย cleanup ต่อเนื่อง
+1. **Pin behavior first.** Investigate the parts you'll touch to learn the contract, then write a characterization test, snapshot, or output-comparison harness capturing current behavior before moving anything. Areas without tests need a pin before being touched. Type check and lint don't count as pins.
+2. **Name the structure the code lacks** (Model the Domain principle). Plain code with a clear shape in one place may stay. A reshape must remove wrong branches or state, not add indirection.
+3. **Name the target shape:** if built today, what would the modules, types and call graph be? If it crosses function boundaries, sketch the design per `references/design.md` before moving.
+4. **Delete before adding.** Remove dead code, single-caller wrappers, duplicate validators, and unused references first, then add the new shape. Ship only the smallest change reaching the target shape. Back out "might help" cleanup.
+5. **Move in small steps with pins staying green.** For an API changing shape, migrate all callers and delete the old one in the same round: no shim, no two paths side by side. Verify every rename against real files; renames often miss names in strings, docs, and back-references. Mechanical multi-site work: write a codemod or script (leverage) and run it yourself with a scope: paths, names moved, behavior to preserve.
+6. **Prove behavior is unchanged on the real thing**, not "it compiles". Large work: an equivalence check — a script comparing old vs new output, or replaying a recorded baseline. The existing test suite must pass without editing tests; if tests must change, behavior changed — tell the user.
+7. **Confirm it's worth keeping.** The measure is reduced reader burden (layers to trace, state to remember). If the diff reduces burden nowhere, back out.
+8. **Do `playbooks/delivery.md`.** Small ordered commits: deletion commits first, then the reshape, then follow-up cleanup.
 
-**รายงาน:** โครงสร้างที่เปลี่ยน ตัวตรึงที่ใช้ยึด หลักฐานว่าเท่าเดิม ภาระคนอ่านที่ลดลง (ก่อน → หลัง) อะไรส่ง อะไรถอย ไม่มีพฤติกรรมใหม่
+**รายงาน:** structure changed, pins used, evidence of equivalence, reader burden reduced (before → after), what shipped and what was backed out. No new behavior.

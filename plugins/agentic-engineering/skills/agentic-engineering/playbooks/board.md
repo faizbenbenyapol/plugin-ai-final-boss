@@ -1,33 +1,33 @@
 # บันทึกให้ผู้ใช้อ่าน (จุดเชื่อมกับสกิลสมองกลาง)
 
-สกิลนี้เก็บร่องรอยงานไว้ใน repo อยู่แล้ว ได้แก่รีไควร์เมนต์ `docs/requirements/`, บันทึกพักงาน `docs/progress.md` และคู่มือส่งมอบ `docs/handoff/` ส่วน **บันทึกที่ผู้ใช้เปิดอ่านเองเพื่อตามงาน** (ภาพรวมระบบ ฟีเจอร์ สถานะ การบ้าน ผลเทส) เป็นหน้าที่ของสกิลแยก ซึ่งผู้ใช้เปิดหรือปิดเองได้ ไฟล์นี้กำหนดแค่ว่าจะเรียกสกิลนั้นเมื่อไร
+This skill already keeps work traces in the repo: requirements `docs/requirements/`, pause log `docs/progress.md`, handoff guides `docs/handoff/`. **Notes the user opens to follow the work** (system overview, features, status, homework, test results) belong to a separate skill the user turns on or off. This file only defines when to call it.
 
 ## เช็กครั้งเดียวต่อเซสชัน
 
-ดูรายการสกิลของเซสชันว่ามี `obsidian-brain` (หรือ `no-goldfish-memory:obsidian-brain` หรือ `obsidian-brain:obsidian-brain` ของรุ่นเก่า) ไหม
-- **มี:** เรียกตามตารางด้านล่าง แล้วทำตามสกิลนั้นทั้งหมด ทั้งที่อยู่ vault กติกาการเขียน และการถามนโยบายบริษัท
-- **ไม่มี:** ข้ามไฟล์นี้ทั้งหมด ห้ามสร้างบันทึกแบบอื่นแทนเอง และไม่ต้องพูดถึง Obsidian เว้นแต่ผู้ใช้ถาม
-- **repo ของทีมที่มีที่เก็บเอกสารของตัวเอง** (wiki, Confluence, Notion, `docs/` ที่ทีมใช้): ของทีมชนะ เขียนลงที่นั่นเฉพาะเมื่อผู้ใช้สั่ง และทำตามรูปแบบของทีม
+Check the session's skill list for `obsidian-brain` (or older `no-goldfish-memory:obsidian-brain` / `obsidian-brain:obsidian-brain`).
+- **Present:** call it per the table below and follow that skill fully, including vault location, writing rules, and asking about company policy.
+- **Absent:** skip this whole file. Don't create any substitute notes, and don't mention Obsidian unless the user asks.
+- **Team repo with its own doc store** (wiki, Confluence, Notion, team `docs/`): the team's wins. Write there only when the user says to, in the team's format.
 
 ## เรียกเมื่อไร (เมื่อมีสกิลสมองกลาง)
 
-| จังหวะในสกิลนี้ | เหตุการณ์ที่ส่งให้สกิลสมองกลาง |
+| Moment in this skill | Event sent to the brain skill |
 | --- | --- |
-| ผู้ใช้ยืนยันรีไควร์เมนต์แล้ว หรือก่อนแก้ไฟล์แรกของงานระดับกลางขึ้นไป | เริ่มงานใหม่ (ส่ง path ไฟล์รีไควร์เมนต์ไปด้วย) |
-| slice ตรวจผ่าน ก่อนส่ง "เสร็จขั้นที่ x/y" | ทำงานที่เปลี่ยนโค้ดเสร็จหนึ่งขั้น (ส่งผลตรวจจริงที่ได้ไปด้วย) |
-| ผู้ใช้ตัดสินใจ หรืออนุมัติคำขอเปลี่ยน | ผู้ใช้ตัดสินใจ |
-| หลังทำ `playbooks/pickup-and-pause.md` ส่วนพักงาน | พักงาน |
-| ผู้ใช้สั่ง "ทำต่อ" | ทำต่อ (อ่านการบ้านก่อน แล้วค่อยทำ `pickup-and-pause.md` ส่วนทำต่อ) |
-| หลังเขียนคู่มือส่งมอบตาม `playbooks/handoff.md` | ส่งมอบ (ส่ง path คู่มือเต็มไปด้วย) |
-| ผู้ใช้ถามเรื่องระบบ ความคืบหน้า หรือ "อันนี้ถูกไหม" | ผู้ใช้ถาม |
-| ผู้ใช้สั่ง "สำรวจระบบ" "ทำความเข้าใจ repo" "ซิงก์สมอง" "ซิงก์บอร์ด" | ตามคำสั่งนั้น (งานอ่านอย่างเดียว ไม่ต้องจัดระดับ) |
+| User confirmed requirements, or before the first file edit of medium-or-higher work | เริ่มงานใหม่ (send the requirements file path) |
+| Slice verified, before sending "เสร็จขั้นที่ x/y" | ทำงานที่เปลี่ยนโค้ดเสร็จหนึ่งขั้น (send the real check results) |
+| User decides, or approves a change request | ผู้ใช้ตัดสินใจ |
+| After the pause part of `playbooks/pickup-and-pause.md` | พักงาน |
+| User says "ทำต่อ" | ทำต่อ (read homework first, then do the resume part of `pickup-and-pause.md`) |
+| After writing the handoff guide per `playbooks/handoff.md` | ส่งมอบ (send the full guide path) |
+| User asks about the system, progress, or "อันนี้ถูกไหม" | ผู้ใช้ถาม |
+| User says "สำรวจระบบ" "ทำความเข้าใจ repo" "ซิงก์สมอง" "ซิงก์บอร์ด" | per that command (read-only, no level grading) |
 
-งานเบาไม่ต้องเรียก เว้นแต่สกิลสมองกลางกำหนดให้จดบรรทัดเดียว
+Light work: don't call, unless the brain skill requires a one-line note.
 
 ## ไม่มีสกิลสมองกลาง แต่ผู้ใช้สั่ง "สำรวจระบบ"
 
-อ่านอย่างเดียวแบบเดียวกัน (README, จุดเริ่มของแอป, สคีมาข้อมูล, CI, `git log --oneline -20` ค้นกว้างเกินราว 5 ไฟล์ส่ง `scout`) แล้วสรุปในแชทไม่เกิน 15 บรรทัด: ระบบทำอะไร ส่วนหลักและข้อมูลไหลยังไง (แผนภาพ ASCII หรือ Mermaid) รันยังไง และคำถามสำหรับ mentor จากนั้นเสนอหนึ่งบรรทัดว่าจะเก็บเป็นไฟล์ส่วนตัว `docs/system-overview.md` ไหม ถ้าเป็น repo ของทีมต้อง exclude ตาม `playbooks/team-work.md` หัวข้อ 1 ข้อ 4
+Same read-only pass (README, app entry point, data schema, CI, `git log --oneline -20`; searching more than ~5 files → `scout`), then summarize in chat in at most 15 lines: what the system does, main parts and data flow (ASCII or Mermaid diagram), how to run it, and questions for a mentor. Then offer in one line to save it as a personal file `docs/system-overview.md`; in a team repo it must be excluded per `playbooks/team-work.md` section 1 item 4.
 
 ## รายงาน
 
-ใน "เสร็จขั้นที่ x/y" และรายงานจบงาน ใส่บรรทัด `- บันทึก: <ตามที่สกิลสมองกลางกำหนด>` เฉพาะเมื่อเรียกสกิลนั้นจริงในเซสชันนี้ เขียนไม่สำเร็จให้บอกตรง ๆ ห้ามบอกว่าอัปเดตแล้วถ้าไม่ได้เขียนจริง ไม่มีสกิลสมองกลางให้ตัดบรรทัดนี้ทิ้ง
+In "เสร็จขั้นที่ x/y" and the end-of-work report, add the line `- บันทึก: <ตามที่สกิลสมองกลางกำหนด>` only when that skill was actually called this session. If writing failed, say so plainly; never claim it was updated if it wasn't written. No brain skill → drop this line.

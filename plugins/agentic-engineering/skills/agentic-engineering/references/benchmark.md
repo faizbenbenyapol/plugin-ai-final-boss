@@ -1,28 +1,28 @@
 # Checklist ก่อนเชื่อตัวเลข performance
 
-ใช้เมื่อได้ตัวเลข performance ที่วัดเอง: ก่อน/หลังของ PR, การอ้าง regression, harness ของ hillclimb, การเลือก library หรือ config ตอบทุกข้อด้วยหลักฐานจากการรัน ไม่ใช่การเดาจากโค้ด
+Use when you have self-measured performance numbers: PR before/after, a regression claim, a hillclimb harness, choosing a library or config. Answer every item with evidence from running, not guesses from code.
 
-ผู้ใช้ขอแค่ตัวเลขคร่าว ๆ: รันรอบเดียวพอ แต่ยังต้องเช็กข้อ 4 และ 7 และบอกว่ารอบเดียว การเลือกระหว่างตัวเลือกไม่ใช่ตัวเลขคร่าว ๆ
+If the user wants only a rough number: one run is enough, but still check items 4 and 7 and say it was one run. Choosing between options is not a rough number.
 
 ## ก่อนรัน
 
-- เขียนประโยคที่จะรายงานไว้ก่อน เช่น "export เร็วขึ้น 30% ที่ p50 บนข้อมูล 60k แถว" คำถามข้างล่างทดสอบประโยคนี้
-- อ่าน script ที่วัด จดว่ามันจับเวลา นับ และไม่สนใจอะไร
-- เช็กโหลดเครื่อง (`uptime`) และจำนวน core (`nproc`) ถ้าเครื่องยุ่ง หาว่าอะไรรัน หยุดไม่ได้ให้สลับรันสองฝั่งให้เจอ noise เท่ากัน และบอกในรายงาน
+- Write the sentence you'll report first, e.g. "export เร็วขึ้น 30% ที่ p50 บนข้อมูล 60k แถว". The questions below test that sentence.
+- Read the measuring script; note what it times, counts, and ignores.
+- Check machine load (`uptime`) and core count (`nproc`). If busy, find what's running; if it can't be stopped, interleave both sides so they see equal noise, and say so in the report.
 
 ## 7 คำถาม
 
-1. **ทำไมไม่ดีกว่านี้สองเท่า** ระบุตัวจำกัด profile ในรอบที่ไม่ได้รายงาน (profiler ทำให้ช้าลง) ใช้ CPU ต่อ process, profiler ของ runtime (`node --cpu-prof`, `py-spy`, `perf`), I/O wait, จำนวน syscall แล้วชี้ไปที่ source ดูตัวสร้างโหลดด้วย ถ้ามันอิ่มก่อน แปลว่าวัดตัวสร้างโหลด ถ้าการเปลี่ยนไม่ขยับตัวเลข ตัวจำกัดคือคำอธิบาย หาให้เจอก่อนจะบอกว่าการเปลี่ยนไม่มีประโยชน์
-2. **tune แล้วหรือยัง** รันทุกฝั่งแบบที่ production รัน: release build, flag และ env ของ production, batch และ transaction, connection pool, cache อุ่นหรือเย็นแบบ production, version และข้อมูลเดียวกัน ถ้าฝั่งหนึ่งใช้ค่าเริ่มต้น แปลว่าเทียบ config ไม่ใช่ implementation ตัวจำกัดที่เป็นการตั้งค่า (commit ทีละแถว, debug build, ขาด index) แปลว่าฝั่งนั้นยังไม่ tune tune แล้ววัดใหม่ก่อนตัดสิน
-3. **เกินขีดจำกัดไหม** คิดเลข: byte ต่อวินาทีเทียบแบนด์วิดท์ disk/network, operation ต่อวินาที × ต้นทุนต่อ operation เทียบจำนวน core, เวลาที่ประหยัดเทียบเวลาที่ชิ้นที่เปลี่ยนใช้ ลบชิ้นที่กิน 10% ของเวลา ทำให้เร็วขึ้นได้มากสุดประมาณ 11% ผลที่เกินขีดจำกัดวัดอย่างอื่น เช่น cache, no-op, บั๊ก
-4. **มี error ไหม** นับความล้มเหลวและ response ที่ไม่สำเร็จ เช็กว่า output ถูก ไม่ใช่แค่มี การปฏิเสธมักเร็ว timeout และ retry มักช้า ถ้า script ไม่นับ error ให้เพิ่ม
-5. **ทำซ้ำได้ไหม** แต่ละฝั่งอย่างน้อย 5 รอบ สลับกัน (A B A B ...) ให้ warmup, lazy init, cache และ drift ไม่เข้าข้างฝั่งไหน รายงาน median และช่วง ความต่างที่เล็กกว่าความต่างระหว่างรอบคือ "ไม่ต่างอย่างวัดได้"
-6. **มีผลจริงไหม** วัดเส้นทางปลายทางที่ผู้ใช้รอ ด้วยขนาดข้อมูลและ concurrency จริง คู่กับผลระดับย่อย แล้วรายงานผลย่อยเป็นสัดส่วนของทั้งหมด helper ที่กิน 1% ของ request ทำให้ request เร็วขึ้นได้มากสุด 1%
-7. **งานเกิดขึ้นจริงไหม** ยืนยันว่างานรันในช่วงที่จับเวลา: request ถึง server, แถวถูกเขียน, byte ถูกอ่าน, โค้ดใช้ผลลัพธ์ โค้ด lazy (generator ที่ไม่มีใคร iterate, promise ที่ไม่มีใคร await, ผลที่ JIT ทิ้งได้) และ timeout ให้ตัวเลขของงานที่ไม่เคยเกิด
+1. **Why isn't it 2x better?** Identify the limiter. Profile in runs you don't report (profilers slow things down). Use per-process CPU, runtime profilers (`node --cpu-prof`, `py-spy`, `perf`), I/O wait, syscall counts, then point to source. Check the load generator too; if it saturates first, you're measuring the load generator. If a change doesn't move the number, the limiter is the explanation; find it before claiming the change is useless.
+2. **Is it tuned?** Run every side as production does: release build, production flags and env, batching and transactions, connection pool, warm/cold cache as in production, same version and data. If one side uses defaults, you're comparing configs, not implementations. A configuration limiter (row-at-a-time commit, debug build, missing index) means that side is untuned; tune and re-measure before judging.
+3. **Does it exceed a hard limit?** Do the math: bytes/sec vs disk/network bandwidth, ops/sec × cost per op vs core count, time saved vs time the changed part takes. Removing a part that takes 10% of time gives at most ~11% speedup. A result beyond the limit is measuring something else, e.g. cache, no-op, bug.
+4. **Any errors?** Count failures and unsuccessful responses. Check output is correct, not merely present. Rejections tend to be fast; timeouts and retries slow. If the script doesn't count errors, add it.
+5. **Reproducible?** At least 5 runs per side, interleaved (A B A B ...) so warmup, lazy init, cache, and drift favor neither side. Report median and range. A difference smaller than run-to-run variation is "ไม่ต่างอย่างวัดได้".
+6. **Does it matter?** Measure the end-to-end path the user waits on, with real data size and concurrency, alongside micro results, then report the micro result as a fraction of the total. A helper taking 1% of a request can speed the request by at most 1%.
+7. **Did the work actually happen?** Confirm the work ran during the timed window: request reached the server, rows were written, bytes were read, code used the result. Lazy code (un-iterated generators, un-awaited promises, results the JIT can discard) and timeouts produce numbers for work that never happened.
 
 ## รายงาน
 
-- นำด้วยคำตัดสิน: เร็วขึ้น / ช้าลง / ไม่ต่างอย่างวัดได้ / สรุปไม่ได้
-- ตัวเลขพร้อมหน่วย จำนวนรอบ ช่วง และตัวจำกัด เช่น "p50 41 ms → 33 ms, median ของ 7 รอบต่อฝั่ง, ช่วงหลังแก้ 32–35 ms, ถูกจำกัดด้วย JSON parsing บน core เดียว"
-- ตัดสินว่า "สรุปไม่ได้" เมื่ออ้างความต่างแต่ระบุตัวจำกัดไม่ได้ ฝั่งหนึ่งไม่ได้ tune หรือเช็กข้อ 4 และ 7 ไม่ได้ บอกช่องว่างนั้น
-- PR ใส่ตัวเลขหลักตัวเดียว รายละเอียดอื่นไว้ใน artifact
+- Lead with the verdict: เร็วขึ้น / ช้าลง / ไม่ต่างอย่างวัดได้ / สรุปไม่ได้
+- Numbers with units, run count, range, and limiter, e.g. "p50 41 ms → 33 ms, median ของ 7 รอบต่อฝั่ง, ช่วงหลังแก้ 32–35 ms, ถูกจำกัดด้วย JSON parsing บน core เดียว"
+- Verdict is "สรุปไม่ได้" when a difference is claimed but the limiter can't be identified, one side is untuned, or items 4 and 7 can't be checked; state the gap.
+- PR gets one headline number; other details go in an artifact.

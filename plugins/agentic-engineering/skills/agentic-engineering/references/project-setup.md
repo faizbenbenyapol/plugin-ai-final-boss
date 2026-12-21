@@ -2,15 +2,15 @@
 
 ## เปลี่ยนบทเรียนเป็นระบบ
 
-- **บอก AI เรื่องเดิมเป็นครั้งที่ 2** ให้เปลี่ยนเป็นของที่บังคับได้ เรียงจากสูงไปต่ำ: สถาปัตยกรรมที่ทำให้ผิดไม่ได้ → type → lint/CI ที่ข้อความ error บอกว่าให้ใช้อะไรแทน → test → กฎใน `CLAUDE.md` (สุดท้าย ใช้กับเรื่องที่ต้องใช้วิจารณญาณเท่านั้น) ขั้นตอนเต็มใน `playbooks/correct.md` คำสั่งที่ต้องพูดซ้ำคืออาการ โครงสร้างคือการรักษา
-- **lint ก่อนเขียนกฎเอง** ก่อนเขียน lint rule ใหม่ ให้ดูชุดกฎสำเร็จรูปที่จับ pattern ของโค้ด AI ก่อน เช่นชุดกฎ anti-slop ของ Dillon Mulroy หรือ ESLint plugin ของ Factory (ค้นชื่อแพ็กเกจและสถานะล่าสุดก่อนเสนอ) เปิดเป็น warning ก่อน แล้วค่อยยกเป็น error เฉพาะกฎที่ไม่แจ้งผิด การเพิ่ม dependency ทำได้เลยตาม SKILL.md ข้อ 5 แล้วบอกในรายงาน
-- **การตัดสินใจต้องอยู่ข้างโค้ด** เหตุผลที่คุยกันในแชท Slack หรือเอกสารนอก repo วันหนึ่งจะมีคนถามว่า "ทำไมแต้มคิดแบบนี้" แล้วคำตอบหายอยู่ในแชทเมื่อสามเดือนก่อน ให้จดลงไฟล์รีไควร์เมนต์ (ใครตัดสินอะไร) หรือ `docs/decisions/` ใน commit เดียวกับโค้ด ทั้งคนและ agent ตัวถัดไปจะได้อ่านเจอ
-- **งานไม่จิ๊บจ๊อยให้สร้างคานงัด** codemod, script, generator หรือ script ตรวจ ทำหน่วยแรกด้วยมือเพื่อเรียนสูตร แล้วเขียนเครื่องมือ พิสูจน์โดยรันกับหน่วยแรกแล้ว diff กับของที่ทำมือ ถ้าอ้างหลักการนี้แต่ไม่มีไฟล์เครื่องมือใน diff แปลว่ายังไม่ได้ทำ
-- **งานตรวจที่ทำเป็นรอบ** (test ทุกคืน, รีวิว PR ตาม checklist, เช็กเอกสารล้าสมัย) ทำเป็น scheduled task หรือ routine
+- **Telling the AI the same thing a 2nd time** means turn it into something enforceable, highest to lowest: architecture that makes the mistake impossible → type → lint/CI whose error message says what to use instead → test → a rule in `CLAUDE.md` (last; only for matters needing judgment). Full procedure in `playbooks/correct.md`. An instruction you must repeat is the symptom; structure is the cure.
+- **Lint before writing your own rules.** Before writing a new lint rule, check ready-made rule sets that catch AI-code patterns, e.g. Dillon Mulroy's anti-slop rules or Factory's ESLint plugin (search the package name and current status before proposing). Enable as warnings first, then promote to error only the rules with no false positives. Adding the dependency is allowed without asking per SKILL.md item 5; mention it in the report.
+- **Decisions live next to the code.** Reasons discussed in chat, Slack, or docs outside the repo get lost; one day someone asks "ทำไมแต้มคิดแบบนี้" and the answer is buried in a three-month-old chat. Record them in the requirements file (who decided what) or `docs/decisions/` in the same commit as the code, so people and the next agent find them.
+- **Non-trivial work: build leverage.** Codemod, script, generator, or check script. Do the first unit by hand to learn the recipe, then write the tool; prove it by running on the first unit and diffing against the hand-made result. Citing this principle with no tool file in the diff means it wasn't done.
+- **Recurring checks** (nightly tests, checklist PR review, stale-doc checks) become a scheduled task or routine.
 
 ## ของที่โปรเจกต์ควรมี
 
-ถ้ายังไม่มี ให้เสนอสร้างหนึ่งครั้งต่อโปรเจกต์ (ถามก่อน งานระดับเบาไม่ต้องเสนอ ถ้าผู้ใช้ไม่อยู่ ให้เขียนข้อเสนอหนึ่งบรรทัดในรายงาน ไม่ต้องรอ):
+If missing, propose creating once per project (ask first; don't propose for light-level work; if the user is away, write a one-line proposal in the report and don't wait). The template is written into the user's repo as-is (Thai):
 
 ```markdown
 # CLAUDE.md
@@ -33,9 +33,9 @@
 | ... | เอกสารเท่านั้น (ต้องใช้วิจารณญาณ) |
 ```
 
-**บรรทัดภาษาใน `CLAUDE.md` สำคัญที่สุดในเทมเพลตนี้** เพราะ `CLAUDE.md` ถูกโหลดทุก session และอยู่รอดหลัง `/compact` ขณะที่คำสั่งในสกิลอาจหายไปเมื่อ context ถูกย่อ ถ้า `CLAUDE.md` มีอยู่แล้วแต่ไม่มีบรรทัดนี้ ให้เพิ่มได้เลยโดยไม่ต้องถาม (งานเบาด้วย) แล้วบอกในรายงาน
+**The language lines in `CLAUDE.md` are the most important part of this template**, because `CLAUDE.md` loads every session and survives `/compact`, while skill instructions may be lost when context is compacted. If `CLAUDE.md` exists but lacks these lines, add them without asking (light work too) and mention it in the report.
 
-ถ้ายังหลุดอยู่ เสนอ hook ใน `.claude/settings.json` (ถามก่อน เพราะแก้ config ของเครื่องมือ) ข้อความจาก hook ถูกใส่เข้า context ทุกครั้งที่ผู้ใช้ส่งข้อความ และหลังย่อ context:
+If language still slips, propose a hook in `.claude/settings.json` (ask first, since it changes tool config). Hook output is injected into context on every user message and after compaction:
 
 ```json
 {
@@ -46,4 +46,4 @@
 }
 ```
 
-และ `docs/requirements/`, `docs/handoff/`, `docs/decisions/`, `docs/progress.md`, `.claude/skills/verify-<app>/` ตามที่งานต้องใช้ ไม่ต้องสร้างทั้งหมดตั้งแต่วันแรก
+Also `docs/requirements/`, `docs/handoff/`, `docs/decisions/`, `docs/progress.md`, `.claude/skills/verify-<app>/` as the work needs; don't create them all on day one.

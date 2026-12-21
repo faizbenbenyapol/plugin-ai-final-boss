@@ -1,17 +1,17 @@
 # รันยาวจนจบ
 
-**เราเป็นเจ้าของเงื่อนไขจบ กำหนด "เสร็จ" ก่อน แล้วขับไปถึงโดยไม่หยุด**
+**We own the end condition. Define "done" first, then drive there without stopping.**
 
-ใช้กับ: "ทำจนกว่า test จะเขียว" "ไปนอนแล้ว ทำต่อ" "วนจนกว่าจะผ่าน" งานเดียวที่มีเงื่อนไขจบชัด (งานโปรแกรมหลาย PR ใช้ `playbooks/large-task.md`)
+Use for: "ทำจนกว่า test จะเขียว" "ไปนอนแล้ว ทำต่อ" "วนจนกว่าจะผ่าน" — a single job with a clear end condition (multi-PR programs use `playbooks/large-task.md`).
 
 ## ขั้น
 
-1. **ถ้าผู้ใช้ยังอยู่ ทำ `playbooks/kickoff.md` ก่อนปล่อยรัน** ถามเรื่องที่จะต้องตัดสินระหว่างทางให้หมดตอนนี้ เพราะหลังปล่อยรันแล้วจะไม่มีใครตอบ
-2. **เขียนเงื่อนไขจบเป็นประโยคที่ตรวจได้ และเพดานรอบ** (ค่าเริ่มต้น 5 รอบ เว้นแต่ผู้ใช้กำหนดเอง) ก่อนรอบแรก เช่น test เขียวทั้งหมด, ขั้นตอนทำซ้ำบั๊กผ่าน, PR ทั้ง N ผ่าน CI, pixel diff เป็น 0
-3. **เลือกกลไกปลุก** ถ้ามีเหตุการณ์ให้รอ (CI, merge) ใช้คำสั่งที่รอเหตุการณ์ หรือ agent เบื้องหลังที่แจ้งเมื่อเกิด ถ้าไม่มี ใช้รอบเวลาที่ห่างที่สุดเท่าที่รับได้ (`/loop` หรือ scheduled task ตามที่มี) เพราะแต่ละรอบใน session ส่ง context ทั้งหมดซ้ำ
-4. **แต่ละรอบเปลี่ยนเล็กที่สุดที่หลักฐานรองรับ** ตรวจเทียบเงื่อนไข ขยับก็ commit ไม่ช่วยก็ทิ้ง ของ "เผื่อไว้" ให้ถอย ไม่ปล่อยติดไป ตรวจทีละหน่วยก่อนไปหน่วยถัดไป
-5. **ปัญหาที่เจอระหว่างทางที่ขวางเป้าหมายเป็นของเรา** สกิลพัง บั๊กที่เกี่ยว ตัวตรวจที่ flaky เครื่องมือล้ม แก้เองเป็นงานแยก (commit หรือ PR ของมันเอง) แล้วกลับมาที่เป้าหมายหลัก ไม่จอดงานที่ย้อนได้ไว้รอผู้ใช้ แจ้งเฉพาะ: การเปิด PR, merge และของที่ย้อนไม่ได้ (ถามก่อนตาม SKILL.md ข้อ 5 ระหว่างรอให้ทำส่วนอื่นต่อ), เรื่องที่ผู้ใช้ต้องตัดสินซึ่งข้อตกลงงานไม่ได้ครอบ (ใช้ทางที่ย้อนได้ จดเป็นสมมติฐานรอยืนยัน แล้วทำต่อ ตาม kickoff), และทางตันจริง
-6. **บันทึกทุกรอบ** ลง decision log (`references/decision-log.md`) แถวละรอบ: เปลี่ยนอะไร เงื่อนไขขยับไหม
-7. **หยุดเมื่อถึงเงื่อนไขหรือเพดานรอบ** ที่ราบให้เปลี่ยนวิธีภายในเพดาน ถึงเพดานหรือทางตันให้รายงาน ไม่วนเปล่า ห้ามลดเงื่อนไขเพื่อประกาศชัยชนะ
+1. **If the user is still here, do `playbooks/kickoff.md` before launching.** Ask every question that will need deciding along the way now, since no one will answer after launch.
+2. **Before round 1, write the end condition as a checkable sentence, plus a round cap** (default 5 unless the user sets one). E.g. all tests green, bug repro steps pass, all N PRs pass CI, pixel diff is 0.
+3. **Choose a wake mechanism.** If there's an event to wait on (CI, merge), use a command that waits on the event or a background agent that notifies when it happens. Otherwise use the longest acceptable time interval (`/loop` or a scheduled task, whichever exists), since each in-session round resends the whole context.
+4. **Each round: the smallest change evidence supports.** Check against the condition; progress → commit; no help → discard. Back out "just in case" changes; don't let them ride along. Verify one unit before moving to the next.
+5. **Problems found along the way that block the goal are ours:** broken skill, related bug, flaky checker, failing tool. Fix it ourselves as separate work (its own commit or PR), then return to the main goal. Don't park reversible work waiting for the user. Notify only for: opening a PR, merge, and irreversible actions (ask first per SKILL.md item 5; meanwhile continue other parts); decisions the user must make that the work agreement doesn't cover (take the reversible path, log it as an assumption awaiting confirmation, continue, per kickoff); and genuine dead ends.
+6. **Log every round** in the decision log (`references/decision-log.md`), one row per round: what changed, did the condition move.
+7. **Stop at the condition or the round cap.** On a plateau, change approach within the cap. At the cap or a dead end, report; don't spin. Never weaken the condition to declare victory.
 
-**รายงาน:** เงื่อนไขจบ จำนวนรอบ อะไรลง อะไรทิ้ง สถานะเงื่อนไขสุดท้าย path ของ decision log และหัวข้อ "ควรดู"
+**รายงาน:** end condition, round count, what landed, what was discarded, final condition status, decision log path, and a "ควรดู" section.

@@ -1,19 +1,19 @@
 # แก้นิสัยพลาดซ้ำ
 
-ผู้ใช้ต้องแก้ AI ในโปรเจกต์นี้เรื่องเดิมซ้ำ ๆ เป้าหมายคือเปลี่ยน repo จน agent ตัวถัดไปพลาดแบบนั้นไม่ได้
+The user keeps correcting the AI on the same thing in this project. Goal: change the repo so the next agent can't make that mistake.
 
-ให้สมมติว่าคนแก้โค้ดทุกคนคือ agent ที่เห็นแค่ไฟล์ที่ตัวเองเปิด ก๊อปตัวอย่างที่ใกล้ที่สุด และเลือกทางที่สั้นที่สุดที่คอมไพล์ผ่าน ออกแบบ repo ให้การเปลี่ยนที่ดูถูกจากไฟล์เดียว ถูกสำหรับทั้ง repo
+Assume every code editor is an agent that sees only the files it opens, copies the nearest example, and takes the shortest path that compiles. Design the repo so a change that looks right from one file is right for the whole repo.
 
 ## ขั้น
 
-1. **หาประเภทของความผิดพลาด** อ่าน commit ล่าสุด, revert, คอมเมนต์รีวิว, `CLAUDE.md` และคอมเมนต์ที่อธิบาย workaround จัดกลุ่มเป็นประเภท ประเภทที่เกิด 2 ครั้งขึ้นไปนับ
-2. **แก้แต่ละประเภทที่ชั้นสูงสุดที่ใช้ได้** ลองจากบนลงล่าง:
-   1. **สถาปัตยกรรมทำให้ผิดไม่ได้** state แต่ละชิ้นมีเจ้าของเดียว งานแต่ละอย่างมีทางเดียวที่รองรับ ซ่อนไส้ในจน import ผิดแล้วพัง ใช้แหล่งความจริงเดียวแทนรายการที่ต้องซิงก์มือ ลบทางเก่าและโค้ดตายที่ agent จะก๊อป
-   2. **type ทำให้เขียน state ผิดไม่ได้** ถ้ายังคอมไพล์ผ่าน ให้เพิ่ม lint หรือ CI check ที่ข้อความ error บอกไฟล์ type หรือฟังก์ชันที่ต้องใช้แทน ถ้ารูปแบบผิดมีเยอะอยู่แล้ว ให้ fail เฉพาะเมื่อการเปลี่ยนเพิ่มจำนวน
-   3. **test พฤติกรรม** แก้หรือลบ test ที่ยังผ่านเมื่อพฤติกรรมพัง หรือพังเมื่อแค่ไส้ในเปลี่ยน
-   4. **เอกสารหรือกฎใน `CLAUDE.md` เป็นทางสุดท้าย** ใช้เฉพาะเรื่องที่ต้องใช้วิจารณญาณ เพราะ agent ข้ามแล้วไม่มีอะไรพัง กฎที่ต้องใช้วิจารณญาณให้เขียนให้เด่นและแนบตัวอย่างความผิดพลาดจริง
-3. **แก้และพิสูจน์** แก้ประเภทที่เกิดบ่อยที่สุดก่อน commit ละประเภท พิสูจน์ว่า check ใหม่ fail กับความผิดพลาดจริงในอดีต (checkout commit เก่าหรือใส่โค้ดผิดกลับเข้าไปแล้วรัน) คำสั่งเดียวกันต้องรันได้ทั้งในเครื่องและ CI ข้อยกเว้นให้ใส่ที่บรรทัดนั้นพร้อมเหตุผล วันหมดอายุ และการอนุมัติของมนุษย์
-4. **รักษาตารางกฎ** ใน `CLAUDE.md` จับคู่กฎแต่ละข้อกับสิ่งที่บังคับใช้ (ดูแม่แบบใน `references/project-setup.md`) เมื่อผู้ใช้แก้เรา ให้แก้ความผิดพลาดแล้วเพิ่มกฎ ถ้ากฎมีอยู่แล้วแต่ไม่มีอะไรบังคับ นั่นคือการพลาดซ้ำ ให้แก้ที่ชั้นสูงสุดในการเปลี่ยนเดียวกัน ลบกฎเมื่อความผิดพลาดนั้นเกิดไม่ได้แล้ว เก็บเฉพาะบทเรียนที่ยังจริงในอีกหลายเดือนและเปลี่ยนสิ่งที่ agent ตัวถัดไปทำ ไม่ใส่รายละเอียดที่เปลี่ยนเร็ว (SHA เลขเวอร์ชัน จำนวน) กฎใน `CLAUDE.md` ที่เครื่องมือบังคับอยู่แล้ว (รวมกฎเดิมที่ lint หรือ formatter ของ repo จับได้) ย้ายเป็นแถวในตารางได้เลยแล้วบอกในรายงาน ส่วนการแก้ไฟล์สกิลที่ผู้ใช้ไม่ได้สั่ง ให้เสนอรายการก่อนแล้วรออนุมัติ
-5. ทำ `playbooks/delivery.md`
+1. **Find mistake categories.** Read recent commits, reverts, review comments, `CLAUDE.md`, and comments explaining workarounds. Group into categories; a category counts if it occurred 2+ times.
+2. **Fix each category at the highest workable layer.** Try top-down:
+   1. **Architecture makes it impossible.** Each piece of state has one owner; each task has one supported path; hide internals so a wrong import breaks; one source of truth instead of hand-synced lists; delete old paths and dead code agents would copy.
+   2. **Types make wrong state unwritable.** If it still compiles, add a lint or CI check whose error message names the file, type, or function to use instead. If the wrong pattern is already widespread, fail only when a change increases its count.
+   3. **Behavior tests.** Fix or delete tests that still pass when behavior breaks, or break when only internals change.
+   4. **Docs or `CLAUDE.md` rules are the last resort.** Use only for judgment calls, since an agent can skip them and nothing breaks. Make judgment rules prominent and attach a real past mistake as an example.
+3. **Fix and prove.** Most frequent category first, one commit per category. Prove the new check fails on the real past mistake (checkout the old commit or reinsert the bad code, then run). The same command must run both locally and in CI. Exceptions go on that line with a reason, expiry date, and human approval.
+4. **Maintain the rule table** in `CLAUDE.md`, mapping each rule to what enforces it (template in `references/project-setup.md`). When the user corrects us, fix the mistake and add a rule. A rule that exists but nothing enforces = a repeat mistake: fix at the highest layer in the same change. Delete a rule once the mistake can no longer happen. Keep only lessons still true months later that change what the next agent does; no fast-changing details (SHA, version numbers, counts). `CLAUDE.md` rules already enforced by tooling (including existing rules the repo's lint or formatter catches) may move straight into table rows; say so in the report. Edits to skill files the user didn't request: propose a list first and wait for approval.
+5. Do `playbooks/delivery.md`.
 
-**รายงาน:** แต่ละประเภทพร้อมหลักฐาน (commit/คอมเมนต์ที่เกิด) ชั้นที่เลือก และทำไมชั้นที่สูงกว่าใช้ไม่ได้ พร้อม output ที่แสดงว่า check ใหม่ fail กับความผิดพลาดเก่า
+**รายงาน:** each category with evidence (commits/comments where it occurred), the layer chosen and why higher layers didn't work, plus output showing the new check fails on the old mistake.

@@ -1,66 +1,66 @@
 # แผนโมเดลและโควตา Claude Pro
 
-ผู้ใช้ใช้แพลน Pro โควตาจำกัดและใช้ร่วมกันทั้งแชทและ Claude Code สกิลนี้ดัดแปลงจาก pstack ซึ่งผู้เขียนแทบไม่มีข้อจำกัดเรื่องโทเค็น จึงต้องปรับทุกจุดที่เผาโควตาโดยไม่ได้เพิ่มคุณภาพ **ประหยัดที่การอ่าน จำนวนรอบ และการเลือกโมเดล ห้ามประหยัดที่การตรวจหรือคำอธิบายถึงผู้ใช้**
+The user is on the Pro plan: limited quota shared between chat and Claude Code. This skill is adapted from pstack, whose author has almost no token limits, so every spot that burns quota without adding quality is adjusted. **Save on reading, number of rounds, and model choice. Never save on verification or explanations to the user.**
 
 ## ทำไมไฟล์ใน repo ช่วยประหยัด
 
-ทุก request ส่งบริบททั้งหมดซ้ำ แชทยิ่งยาวยิ่งแพงทุกรอบ ไฟล์รีไควร์เมนต์ `docs/progress.md` และคู่มือส่งมอบทำให้ **`/clear` ได้ระหว่างเฟสโดยไม่เสียความเข้าใจ** session ใหม่อ่านไฟล์สั้น ๆ แทนการแบกแชทยาวทั้งก้อน
+Every request resends the whole context; the longer the chat, the more each round costs. The requirements file, `docs/progress.md` and the handoff guide let you **`/clear` between phases without losing understanding**: a new session reads short files instead of carrying a long chat.
 
 ## ตารางเฟส → โมเดล
 
-agent เปลี่ยน `/model` ของเซสชันหลักเองไม่ได้ ให้ **บอกผู้ใช้หนึ่งบรรทัดตอนเปลี่ยนเฟส** เฉพาะเมื่อโมเดลที่แนะนำต่างจากตอนนี้
+The agent cannot change the main session's `/model` itself. **Tell the user in one line at a phase change**, only when the recommended model differs from the current one.
 
-| เฟส | โมเดลเซสชันหลัก | หมายเหตุ |
+| Phase | Main-session model | Notes |
 | --- | --- | --- |
-| เก็บรีไควร์เมนต์ งานกลาง | Sonnet | คำถามส่วนใหญ่มาจาก playbook ไม่ต้องใช้ Opus |
-| เก็บรีไควร์เมนต์และออกแบบ ระดับเต็ม หรือตัดสินสถาปัตยกรรม | Opus หรือ `/model opusplan` | `opusplan` ใช้ Opus ตอนวางแผน และสลับเป็น Sonnet ตอนลงมือเอง |
-| design plan ของ UI | Sonnet | ใช้ Opus เมื่อผู้ใช้ไม่พอใจทิศทางหลังจบหนึ่งรอบแล้ว |
-| ลงมือเขียนโค้ดตามแผน | Sonnet | ค่าเริ่มต้นของงานส่วนใหญ่ |
-| ค้นกว้างเกินราว 5 ไฟล์ หรือย่อ log ยาว | agent `scout` (Haiku) | ส่งเฉพาะเมื่อคุ้ม ส่งเองทุกครั้งไม่คุ้ม |
-| แก้ 2 รอบไม่ผ่าน (โจมตีสมมติฐาน) | Sonnet ต่อ ถ้ายังติดค่อยเขียน `docs/progress.md` แล้ว `/clear` และสลับ Opus | ห้ามสลับกลางแชทยาว (ดูหัวข้อถัดไป) |
-| ตรวจระดับเต็ม | agent `reviewer` (Sonnet, เงิน/auth/ข้อมูลจริงใช้ Opus) | งานกลางหัวหน้าอ่าน diff เอง |
-| คู่มือส่งมอบ commit และเอกสาร | Sonnet | ประกอบจาก artifact ที่มี ไม่อ่านโค้ดใหม่ |
+| Requirements gathering, medium tier | Sonnet | Most questions come from the playbook; Opus not needed |
+| Requirements and design, full tier, or architecture decisions | Opus or `/model opusplan` | `opusplan` uses Opus for planning and switches to Sonnet for execution |
+| UI design plan | Sonnet | Opus when the user is unhappy with the direction after one full round |
+| Implementing code per plan | Sonnet | Default for most work |
+| Searching wider than ~5 files, or condensing a long log | agent `scout` (Haiku) | Dispatch only when worth it; dispatching every time is not |
+| 2 failed fix rounds (attack assumptions) | Stay on Sonnet; if still stuck, write `docs/progress.md`, then `/clear` and switch to Opus | Never switch mid long chat (see next section) |
+| Full-tier review | agent `reviewer` (Sonnet; Opus for money/auth/real data) | Medium tier: lead reads the diff itself |
+| Handoff guide, commits, docs | Sonnet | Assemble from existing artifacts; don't reread code |
 
-ใส่โมเดลที่แนะนำลงคอลัมน์ "โมเดลที่แนะนำ" ในตารางแผนของไฟล์รีไควร์เมนต์ ผู้ใช้จะได้เห็นทั้งงานในครั้งเดียว
+Put the recommended model in the "โมเดลที่แนะนำ" column of the plan table in the requirements file so the user sees the whole job at once.
 
 ## สลับโมเดลเฉพาะตอนเริ่มบริบทใหม่
 
-แคชของ prompt ผูกกับโมเดล สลับ `/model` กลางแชทยาวทำให้บริบททั้งก้อนถูกประมวลผลใหม่บนโมเดลใหม่ ซึ่งเป็นจังหวะที่แพงที่สุด จึงแนะนำให้สลับคู่กับ `/clear` เสมอ ยกเว้นแชทยังสั้น
+Prompt cache is bound to the model. Switching `/model` mid long chat reprocesses the whole context on the new model, the most expensive moment. So always recommend switching together with `/clear`, unless the chat is still short.
 
-โมเดลที่แพลน Pro ใช้ใน Claude Code ได้เปลี่ยนไปตามช่วงเวลา และค่าเริ่มต้นอาจไม่ใช่ Sonnet ตอนเริ่มงานแรกของ session ให้ผู้ใช้ดู `/model` หนึ่งครั้ง ถ้าแพลนไม่มี Opus ให้ใช้ Sonnet ทุกเฟส แล้วชดเชยด้วยการแบ่งงานเล็กลงและเขียนแผนในไฟล์ให้ละเอียดขึ้น
+Models available to the Pro plan in Claude Code change over time, and the default may not be Sonnet. At the first task of a session, have the user check `/model` once. If the plan has no Opus, use Sonnet for every phase and compensate with smaller slices and a more detailed plan in the file.
 
 ## จุดที่ควร `/clear`
 
-1. หลังรีไควร์เมนต์ได้รับการยืนยันและ commit แล้ว
-2. ระหว่างเฟสของงานใหญ่ หลังเขียน `docs/progress.md` (`playbooks/pickup-and-pause.md`)
-3. หลังส่งมอบ ก่อนเริ่มงานเรื่องใหม่
+1. After requirements are confirmed and committed.
+2. Between phases of a large task, after writing `docs/progress.md` (`playbooks/pickup-and-pause.md`).
+3. After handoff, before starting a new topic.
 
-ตอนแนะนำ ให้เตรียมข้อความเริ่มใหม่ให้ผู้ใช้คัดลอกไปวางได้เลย:
+When recommending, prepare a restart message the user can copy-paste:
 
 ```
 แนะนำ: /model sonnet แล้ว /clear จากนั้นพิมพ์:
 "ทำงานต่อตาม docs/requirements/<ชื่อ>.md ขั้น <n> (บันทึกล่าสุดอยู่ใน docs/progress.md)"
 ```
 
-แนะนำไม่เกินหนึ่งครั้งต่อการเปลี่ยนเฟส ผู้ใช้ไม่ทำตามก็ทำงานต่อได้ ห้ามหยุดรอ
+Recommend at most once per phase change. If the user doesn't follow it, keep working; never stop to wait.
 
 ## ปรับจาก pstack ให้เข้ากับ Pro
 
-| pstack / สกิลต้นทาง (โทเค็นไม่จำกัด) | ที่นี่ (Pro) |
+| pstack / source skill (unlimited tokens) | Here (Pro) |
 | --- | --- |
-| ส่ง implementer agent ทุก slice | หัวหน้าเขียนเอง ส่งเฉพาะ slice ใหญ่และแยกขาด |
-| ประลองหลายแบบด้วยหลาย agent | ร่างสองแบบในหัวเฉพาะระดับเต็ม (`references/design.md`) ประลองเมื่อผู้ใช้สั่ง |
-| reviewer ขนานหลายตัว หรือวน review-fix หลายรอบ | reviewer หนึ่งตัวเฉพาะระดับเต็ม วนซ้ำเฉพาะข้อระดับบล็อก |
-| รัน test ทั้งชุดหลายรอบหลาย seed | รัน test ที่เกี่ยวก่อน ชุดเต็มครั้งเดียวตอนท้าย รันซ้ำหลาย seed เฉพาะงาน concurrency หรือ test ที่ไม่นิ่ง |
-| UI prototype 3–5 แบบ | 2–3 แบบในไฟล์เดียวหรือ route เดียว (`plugin-kill-generic-ui` references/variants.md) |
-| screenshot ทุกสถานะ | screenshot สถานะหลักกับมือถือ สถานะที่เหลือ assert ผ่าน DOM/Playwright |
-| อ่าน repo กว้างเพื่อทำความเข้าใจ | grep ก่อน อ่านช่วงบรรทัด ไม่อ่านไฟล์ซ้ำ |
-| เอกสารแยกหลายไฟล์ (intent, spec, plan) | ไฟล์รีไควร์เมนต์ไฟล์เดียวรวมแผน + คู่มือส่งมอบหนึ่งไฟล์ |
-| Opus effort xhigh เป็นค่าเริ่มต้นของทุกงานโค้ด (pstack 0.15.43) | Sonnet เป็นค่าเริ่มต้น Opus ตามตารางบน ไม่มีบทบาทไหนใช้ effort `max` งานยากที่สุดขยับขึ้นได้หนึ่งขั้นสูงสุดถึง `xhigh` |
-| โมเดลบนสุดเหนือ Opus ใช้เมื่อผู้ใช้สั่ง หรือ Opus ทำ brief เดิมไม่ผ่าน 2 รอบ | เหมือนกัน ถ้า `/model` ของแพลนมีโมเดลที่สูงกว่า Opus ใช้เฉพาะเมื่อผู้ใช้สั่งชื่อ หรือ Opus ทำ brief เดิมไม่ผ่านด่านเดิม 2 รอบ ความยากอย่างเดียวไม่นับ และบอกผู้ใช้ว่าใช้เพราะเงื่อนไขไหน |
+| Dispatch an implementer agent every slice | Lead writes it; dispatch only large, fully separable slices |
+| Multi-agent bake-off of several designs | Sketch two designs mentally, full tier only (`references/design.md`); bake-off when the user asks |
+| Several parallel reviewers, or multiple review-fix loops | One reviewer, full tier only; loop only on blocking-level items |
+| Run the full test suite many times, many seeds | Run relevant tests first, full suite once at the end; multi-seed reruns only for concurrency work or flaky tests |
+| 3–5 UI prototypes | 2–3 variants in one file or one route (`plugin-kill-generic-ui` references/variants.md) |
+| Screenshot every state | Screenshot main states and mobile; assert remaining states via DOM/Playwright |
+| Read the repo broadly to understand | grep first, read line ranges, never reread a file |
+| Separate docs (intent, spec, plan) | One requirements file including the plan + one handoff guide |
+| Opus effort xhigh default for all code work (pstack 0.15.43) | Sonnet default, Opus per table above. No role uses effort `max`; hardest work may go up one level, at most to `xhigh` |
+| Top model above Opus used when the user says so, or Opus fails the same brief 2 rounds | Same: if the plan's `/model` has a model above Opus, use it only when the user names it, or Opus fails the same brief at the same gate 2 rounds. Difficulty alone doesn't count; tell the user which condition triggered it |
 
 ## โควตาใกล้หมด
 
-ผู้ใช้บอกว่าโควตาใกล้หมด หรือ `/usage` แสดงว่าใกล้เต็ม: ทำ slice ปัจจุบันให้จบที่จุดที่ commit ได้ เขียน `docs/progress.md` แล้วบอกผู้ใช้ว่าจะกลับมาทำต่อด้วยข้อความไหน ห้ามเริ่ม slice ใหม่ครึ่ง ๆ กลาง ๆ
+If the user says quota is nearly out, or `/usage` shows near full: finish the current slice to a committable point, write `docs/progress.md`, and tell the user what message to resume with. Never start a new slice halfway.
 
-ผู้ใช้สั่ง **"เต็มกำลัง"** ให้ยกเลิกข้อจำกัดในไฟล์นี้สำหรับงานนั้น แต่ยังต้องบอกโมเดลที่แนะนำ
+If the user says **"เต็มกำลัง"**, lift this file's limits for that task, but still state the recommended model.

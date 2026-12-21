@@ -1,20 +1,20 @@
 # Prototype
 
-**เราเป็นเจ้าของการตัดสินใจ ไม่ใช่โค้ด** prototype คือเครื่องมือทิ้ง ของจริงสร้างต่อด้วย playbook ฟีเจอร์
+**We own the decision, not the code.** A prototype is a throwaway tool; the real thing is built afterward with the feature playbook.
 
-playbook เดียวที่ "diff เล็กที่สุด" และมาตรฐานคุณภาพโค้ดกลับหัว ความเร็วสำคัญกว่าความเนี้ยบ ไม่ต้องวางแผน ความเข้มงวดอยู่ที่การเลือกดีไซน์ที่ถูกด้วยต้นทุนต่ำ เสนอทางเลือกที่ผู้ใช้ไม่ได้ขอได้ ทิ้งแนวหนึ่งแล้วลองอีกแนวได้
+The one playbook where "smallest diff" and code-quality standards are inverted: speed over polish, no planning. Rigor goes into picking the right design cheaply. You may propose options the user didn't ask for, and drop one direction to try another.
 
-ใช้เมื่อ: มีทางเลือกที่ตอบได้ด้วยการลองรัน (layout, interaction, ความหนาแน่น, พฤติกรรม, timing, แนวทางไหนเร็วกว่า) แทนการถามผู้ใช้
+Use when: a choice can be answered by trying it (layout, interaction, density, behavior, timing, which approach is faster) instead of asking the user.
 
 ## ขั้น
 
-1. **ตั้งการตัดสินใจที่ prototype นี้มีไว้ตอบ** ให้ชัด ไม่มีการตัดสินใจ = ไม่ต้องทำ prototype ไปทาง playbook ฟีเจอร์
-2. **หาตัวอย่างอ้างอิงเมื่อพื้นที่ดีไซน์ยังเปิดกว้าง** หา prior art สรุปธีม สี layout ให้ผู้ใช้เลือกทิศก่อนสร้าง ข้ามได้ถ้าทิศชัดแล้ว
-3. **สร้างของทิ้งในโฟลเดอร์ scratch แยกจาก source จริง** งานภาพใช้ HTML/CSS/JS ล้วนหรือ stack ที่เบาที่สุด dependency จาก CDN และ dev server ที่ hot reload งานพฤติกรรมหรือ timing ใช้ script เล็กที่สุดที่ถามคำถามนั้นได้ ไม่ใช้ framework จริง ไม่มี test ไม่มี abstraction เขียนชัดว่าเป็นของทิ้ง
-4. **ถ้าเทียบหลายแบบ ให้รวมไว้หลังตัวสลับเดียว** (ปุ่มหรือคีย์ลัด) แต่ละแบบมีป้ายชื่อ นี่คือการสำรวจทางเลือกให้สุดแบบต้นทุนต่ำ
-5. **ตรวจบน surface จริง** งานภาพ: screenshot ทุกแบบและลองใช้ interaction งานพฤติกรรม: log เวลา พิมพ์ output หรือดู render การสังเกตคือ test ของ playbook นี้
-6. **นำเสนอทางเลือก ข้อแลกเปลี่ยน และคำแนะนำ** เก็บข้อสรุปไว้ ทิ้งโค้ด ส่งทิศที่เลือกให้ playbook ฟีเจอร์สร้างจริง
+1. **State the decision this prototype exists to answer**, clearly. No decision = no prototype; go the feature playbook.
+2. **Find references when the design space is still wide open.** Gather prior art, summarize themes, colors, layouts for the user to pick a direction before building. Skip if the direction is already clear.
+3. **Build throwaway work in a scratch folder separate from real source.** Visual work: plain HTML/CSS/JS or the lightest stack, CDN dependencies, a hot-reload dev server. Behavior or timing work: the smallest script that asks the question. No real framework, no tests, no abstractions. Label it clearly as throwaway.
+4. **Comparing several variants: put them behind one switcher** (button or hotkey), each labeled. This explores options exhaustively at low cost.
+5. **Verify on the real surface.** Visual: screenshot every variant and try the interactions. Behavior: log timings, print output, or watch the render. Observation is this playbook's test.
+6. **Present options, trade-offs, and a recommendation.** Keep the conclusion, discard the code, hand the chosen direction to the feature playbook to build for real.
 
-**คำถามที่ต้องให้ผู้ใช้จริงตอบ** (เช่น "ลูกค้าชอบโปรวันเกิดไหม" "หน้าแต้มแบบไหนคนกดมากกว่า") prototype ลวก ๆ ซ่อนหลัง feature flag แล้วเปิดให้คนไม่กี่คนลองได้ ถ้า repo มีระบบ flag อยู่แล้ว การเปิดให้ผู้ใช้จริงคือ deploy ให้บอกในรายงานชัด ๆ ว่าเปิดให้ใครเห็น ตั้งเกณฑ์ไว้ก่อนว่าดูตัวเลขอะไรและเมื่อไรทิ้ง ไม่มีคนใช้ให้ลบ flag และโค้ดทิ้ง ถ้าจะเก็บ ให้สร้างใหม่ด้วย playbook ฟีเจอร์ ไม่ขัดเกลาของลวกให้กลายเป็นของจริง
+**Questions only real users can answer** (e.g. "ลูกค้าชอบโปรวันเกิดไหม" "หน้าแต้มแบบไหนคนกดมากกว่า"): a rough prototype may be hidden behind a feature flag and opened to a few people. If the repo already has a flag system, opening it to real users is a deploy; state clearly in the report who can see it. Set criteria up front: which numbers to watch and when to discard. No usage → delete the flag and the code. To keep it, rebuild with the feature playbook; never polish the rough version into the real thing.
 
-**รายงาน:** แบบที่ลอง หลักฐาน (screenshot หรือ output/timing ที่สังเกตได้) ข้อแลกเปลี่ยน คำแนะนำของเรา path ของ scratch และบอกตรง ๆ ว่าเป็นของทิ้ง
+**รายงาน:** variants tried, evidence (screenshots or observed output/timing), trade-offs, our recommendation, the scratch path, and a plain statement that it's throwaway.

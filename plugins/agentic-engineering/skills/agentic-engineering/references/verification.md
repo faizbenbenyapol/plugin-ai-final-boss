@@ -1,31 +1,31 @@
 # การตรวจแบบละเอียด
 
-**บันไดความมั่นใจ** ทุกข้ออ้างที่ความถูกต้องของงานพึ่งพา ให้ไต่ให้สูงที่สุดเท่าที่ทำได้ไม่แพง แล้วบอกว่าหยุดที่ขั้นไหน:
+**Confidence ladder.** For every claim the work's correctness depends on, climb as high as is cheap, then state where you stopped:
 
-| ขั้น | ความหมาย | ป้าย |
+| ขั้น | Meaning | ป้าย |
 | --- | --- | --- |
-| 1 | พูดเอง ไม่มีอะไรรองรับ | เดา |
-| 2 | ชี้ `file:บรรทัด` จริงได้ | อนุมาน |
-| 3 | ไล่ทีละขั้นให้เห็นว่ากรณีเสียเกิดไม่ได้ | อนุมาน |
-| 4 | เขียน script/test ที่เรียกโค้ดจริงและพังดังถ้าเราผิด แล้วรัน | รันแล้ว |
-| 5 | ทำให้เกิดในแอปที่รันจริง | รันแล้ว |
+| 1 | Asserted, nothing backing it | เดา |
+| 2 | Can point to a real `file:บรรทัด` | อนุมาน |
+| 3 | Traced step by step showing the failure case can't happen | อนุมาน |
+| 4 | Wrote and ran a script/test that calls real code and fails loudly if we're wrong | รันแล้ว |
+| 5 | Reproduced in the real running app | รันแล้ว |
 
-**คำตัดสินมี 3 แบบ:** ผ่าน / ไม่ผ่าน / สรุปไม่ได้ "สรุปไม่ได้" หรือตรวจผิด surface ไม่ใช่ "ผ่าน" ห้ามซ่อนผลลบ
+**Three verdicts:** ผ่าน / ไม่ผ่าน / สรุปไม่ได้. "สรุปไม่ได้" or checking the wrong surface is not "ผ่าน". Never hide negative results.
 
-**ตรวจบน surface เดียวกับที่ปัญหาเกิด** ถ้าโค้ดเป็น library หรือโมดูลที่ไม่มีแอปใน repo surface คือการเรียก API สาธารณะของมันด้วย input จริง (ขั้น 4 นับเป็นผ่านได้ และให้บอกว่าแอปที่ใช้มันยังไม่ได้ตรวจ) CLI ต้องรันคำสั่งจริง UI ต้องเดิน flow ที่เปลี่ยน ใช้ screenshot กับสถานะหลักและมือถือ สถานะที่เหลือ assert ผ่าน Playwright หรือ DOM เพราะรูปกินโควตา API ต้องเรียกจริง migration ต้อง replay ข้อมูลจริง storage ต้องอ่านค่ากลับมาดู performance ต้องเทียบ trace unit test บอกพฤติกรรมของ branch ไม่ได้พิสูจน์ว่าบั๊กหาย
+**Verify on the same surface where the problem occurs.** Library or module with no app in the repo: the surface is calling its public API with real input (step 4 can count as pass; state that apps using it weren't checked). CLI: run the real command. UI: walk the changed flow; screenshot only the main state and mobile, assert other states via Playwright or DOM since images eat quota. API: call it for real. Migration: replay real data. Storage: read the value back. Performance: compare traces. A unit test shows branch behavior; it doesn't prove the bug is gone.
 
-**สงสัยวิธีสังเกตก่อน** ตรวจแล้ว fail แปลก ๆ หรือผ่านง่ายเกินไป ให้สงสัยวิธีตรวจก่อนสงสัยระบบ อ่านค่าจริง exit code จริง ไม่ใช่ log ที่ตัดมาหรือสรุปของ agent test ที่ fail ต้อง fail ด้วยเหตุผลที่คาดไว้
+**Suspect the observation first.** A check that fails oddly or passes too easily: suspect the check before the system. Read real values and real exit codes, not trimmed logs or an agent's summary. A failing test must fail for the expected reason.
 
-**เขียน script ตรวจแทนการดูด้วยตา** script รันซ้ำได้และให้คนอื่นตรวจได้ เก็บ output ไว้เป็นหลักฐาน
+**Write check scripts instead of eyeballing.** Scripts are re-runnable and let others verify. Keep output as evidence.
 
-**test พฤติกรรม ไม่ใช่ไส้ใน** ลองนึกการแก้สองแบบ: ทำพฤติกรรมพัง (test ต้องแดง) และเปลี่ยนไส้ในโดยผลเท่าเดิม (test ต้องยังเขียว) test ที่ไม่ผ่านทั้งสองข้อให้แก้หรือลบ
+**Test behavior, not internals.** Imagine two edits: one breaks behavior (test must go red), one changes internals with the same result (test must stay green). Fix or delete tests that fail either.
 
-**รีวิวแยก (ระดับเต็ม หรือผู้ใช้ขอ)** ส่ง `reviewer` เฉพาะสเปกกับช่วง commit มันต้องพยายามทำให้พังและรายงานเฉพาะข้อที่มีคำสั่ง + output พิสูจน์ หัวหน้ารันคำสั่งของทุกข้อค้นพบซ้ำก่อนเชื่อ รีวิวตัวเองหรือ test ผ่านไม่นับเป็นรีวิวแยก
+**Separate review (full level, or user asks).** Send `reviewer` only the spec and commit range. It must try to break the change and report only findings with command + output proof. The lead re-runs every finding's command before believing it. Self-review or passing tests don't count as separate review.
 
-**โจมตีสมมติฐาน** เมื่อแก้ 2 ครั้งแล้วยังพังที่ด่านเดิม:
-1. เขียนเป็นประโยคเดียวว่าการแก้ทั้งสองครั้ง "เชื่อ" อะไรร่วมกัน
-2. หาการสังเกตที่ผลจะต่างออกไปถ้าความเชื่อนั้นผิด แล้วรัน ดูการกระจายของ failure ไม่ใช่แค่ขนาด ทำเป็น script รันซ้ำได้
-3. ความเชื่อผิด ต้นเหตุอยู่ที่อื่น หาสิ่งที่ failure มีร่วมกันที่ความเชื่อเดิมไม่ได้ทำนาย ความเชื่อถูก ให้ถาม "ทำไม" ต่ออีกชั้น
-4. แก้โดยลบเงื่อนไขที่ทำให้เกิด ไม่ใช่เพิ่มกลไกตามเก็บกวาด
+**Attack the assumption** when 2 fixes still fail at the same gate:
+1. Write in one sentence what both fixes jointly "believe".
+2. Find an observation whose result would differ if that belief were wrong, and run it. Look at the distribution of failures, not just magnitude. Make it a re-runnable script.
+3. Belief wrong → root cause is elsewhere; find what the failures share that the old belief didn't predict. Belief right → ask "why" one level deeper.
+4. Fix by removing the condition that causes it, not by adding a cleanup mechanism.
 
-ห้ามเริ่มแก้รอบใหม่ก่อนเขียนและทดสอบสมมติฐาน
+Never start a new fix round before writing down and testing the assumption.

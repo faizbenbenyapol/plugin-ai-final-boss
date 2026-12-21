@@ -1,29 +1,29 @@
 # ทีมและการมอบงาน
 
-agent ทุกตัวเริ่มจากศูนย์ ต้องอ่านโค้ดใหม่ และคำขอของมันนับเข้าโควตาเพิ่มจากเซสชันหลัก ส่งเมื่อคุ้มเท่านั้น ถ้าเซสชันหลักทำได้ในไม่กี่ไฟล์ ให้ทำเอง
+Every agent starts from zero, must re-read the code, and its requests count against quota on top of the main session. Dispatch only when worth it; if the main session can do it in a few files, do it yourself.
 
-| บทบาท | ใคร | ทำอะไร | ห้ามทำ |
+| Role | Who | Does | Must not |
 | --- | --- | --- | --- |
-| หัวหน้า | เซสชันหลัก: Sonnet สำหรับงานทั่วไป, Opus เฉพาะสเปกและดีไซน์ระดับเต็ม | ทวนโจทย์ วางแผน เขียนโค้ดระดับเบาและกลาง ตรวจ diff รายงาน | เชื่อคำว่าเสร็จของ agent โดยไม่ตรวจ |
-| `scout` | Haiku, effort low | สำรวจโค้ดหรือย่อ log ส่งสรุปสั้นพร้อม path:บรรทัด | แก้ไฟล์ |
-| `implementer` | Sonnet, effort medium (high เมื่อ slice ยาก) | ทำ slice เดียวตาม brief รัน test commit ส่งหลักฐาน | ทำนอก brief |
-| `reviewer` | Sonnet, effort high งานเงิน/auth/ข้อมูลจริงส่ง `model: opus` ห้ามแก้ไฟล์โปรเจกต์ (บังคับด้วย prompt ตรวจ `git status` หลังมันจบ) | ได้แค่สเปก + diff พยายามทำให้พัง รายงานเฉพาะที่พิสูจน์ด้วยการรัน | ดูแชทของ implementer, แก้โค้ด |
+| Lead | Main session: Sonnet for general work, Opus only for full-level spec and design | Restates the task, plans, writes light/medium-level code, reviews diffs, reports | Trust an agent's "done" without checking |
+| `scout` | Haiku, effort low | Explores code or condenses logs; returns a short summary with path:line | Edit files |
+| `implementer` | Sonnet, effort medium (high for hard slices) | Does one slice per brief, runs tests, commits, returns evidence | Work outside the brief |
+| `reviewer` | Sonnet, effort high; for money/auth/real-data work pass `model: opus`. Must not edit project files (enforced by prompt; check `git status` after it finishes) | Gets only spec + diff, tries to break it, reports only what it proved by running | See the implementer's chat, edit code |
 
-**effort:** high กับงานที่ผิดแล้วแพง medium/low กับงานที่ brief ชัดหรืองานอ่านค้น ขยับ implementer เป็น high เฉพาะ slice ที่ซับซ้อน (concurrency, migration, เงิน, auth) ถ้าตั้ง env `CLAUDE_CODE_EFFORT_LEVEL` ไว้ ค่านั้นจะทับ effort ในไฟล์ agent
+**effort:** high for work that is costly if wrong; medium/low for clear briefs or read/search work. Raise implementer to high only for complex slices (concurrency, migration, money, auth). If env `CLAUDE_CODE_EFFORT_LEVEL` is set, it overrides the effort in agent files.
 
-**ถ้าเซสชันมีสกิล `opencode-worker`:** งานที่จะส่ง `implementer` หรือ `scout` ให้ส่ง opencode ก่อนตามสกิลนั้น (ไม่กินโควตา Claude) เมื่องานอยู่ในรายการ "ส่งได้" ของมัน ใช้ `implementer`/`scout` ของ Claude เมื่องานอยู่ในรายการ "ไม่ส่ง" หรือ slice ต้องใช้วิจารณญาณ `reviewer` เป็น Claude เสมอ กฎ "agent ตัวใหม่เป็นค่าเริ่มต้น" ด้านล่างใช้กับ agent ของ Claude ส่วน opencode สั่งแก้ต่อด้วย `-s` ได้เพราะไม่กินโควตา Claude brief ของ opencode ต้องมีบรรทัดบังคับเรื่องภาษาไทยเหมือนกัน
+**If the session has the `opencode-worker` skill:** work bound for `implementer` or `scout` goes to opencode first per that skill (no Claude quota) when the work is on its "ส่งได้" list. Use Claude's `implementer`/`scout` when the work is on the "ไม่ส่ง" list or the slice needs judgment. `reviewer` is always Claude. The "fresh agent by default" rule below applies to Claude agents; opencode can be continued with `-s` since it uses no Claude quota. opencode briefs need the same mandatory Thai line.
 
-**วิธีเรียก (ลองตามลำดับ):**
-1. เรียกตามชื่อ `implementer`, `reviewer`, `scout` (ถ้าระบบแสดงพร้อม prefix เช่น `agentic-engineering:implementer` ให้ใช้ชื่อนั้น)
-2. เรียกไม่ได้ ให้ใช้ agent ทั่วไป ระบุ `model` ตามตาราง แล้ววางกติกาจาก `references/agents.md` ไว้หัว brief สั่ง reviewer ชัด ๆ ว่าห้ามแก้ไฟล์
-3. เรียกไม่ได้เลย หัวหน้าทำเอง แต่ระดับเต็มต้องบอกผู้ใช้ว่ายังขาดการตรวจอิสระ
+**How to invoke (try in order):**
+1. By name: `implementer`, `reviewer`, `scout` (if shown with a prefix, e.g. `agentic-engineering:implementer`, use that).
+2. If that fails, use a general agent with `model` per the table, put the rules from `references/agents.md` at the top of the brief, and tell the reviewer explicitly not to edit files.
+3. If nothing works, the lead does it, but at full level must tell the user independent review is still missing.
 
-**กติกา:**
-- **brief ครบในตัวแต่สั้น** agent ไม่เห็นแชทหลัก ใส่: เป้าหมายของผู้ใช้, ไฟล์ที่แตะได้/ห้ามแตะ, รูปร่างข้อมูล, เกณฑ์เสร็จ, คำสั่ง test ชี้ไปที่ไฟล์ ไม่แปะเนื้อหายาว
-- **บรรทัดบังคับในทุก brief:** "รายงานกลับเป็นภาษาไทย (ชื่อ symbol, path, output ที่แปะตรงตัวเป็นอังกฤษได้) เกณฑ์ใน brief นี้คือเกณฑ์ทั้งหมด ห้ามเพิ่มด่านตรวจเอง ห้ามถามคำถามผู้ใช้ ทางที่ย้อนได้ให้เลือกเองแล้วบอกว่าเลือกอะไรเพราะอะไร ปัญหาที่มีอยู่ก่อนแล้วใน base รายงานบรรทัดเดียว ไม่ต้องแก้" agent ที่รายงานเป็นอังกฤษคือต้นเหตุอันดับต้นที่ทำให้หัวหน้าหลุดภาษาตาม
-- **brief ของ `implementer` และ `reviewer` ต้องมี path เต็ม (absolute) ของ `references/code-quality.md`** ประกอบจาก base directory ที่ได้ตอนโหลดสกิลนี้ agent ทำงานในโฟลเดอร์โปรเจกต์ จึงหา path แบบสัมพัทธ์ของปลั๊กอินไม่เจอ
-- **รอบแก้ งานต่อเนื่อง หรือคิวถัดไป ให้ agent ตัวใหม่เป็นค่าเริ่มต้น** ส่ง brief เดิม + คำสั่งที่เพิ่มทีหลัง + รายงานและ branch ของตัวก่อน agent ตัวเดิมที่ทำมานานพก context ยาวที่ถูกส่งซ้ำทุก request จึงมักแพงกว่าตัวใหม่ที่ได้ brief สั้น และ context สะอาดหลงทางน้อยกว่า สั่งต่อตัวเดิมเฉพาะเมื่องานต้องใช้ state ที่อยู่ในตัวมันและย้ายยาก: checkout ของมัน การแก้ที่ยังไม่ commit หรือ process ที่มันรันค้างไว้
-- **ผู้ตรวจต้องไม่ใช่ผู้เขียน** context ที่สะอาดคือประโยชน์หลัก ถ้าคุ้มให้ใช้คนละโมเดลด้วย
-- **ขนานเมื่อผู้ใช้สั่งและงานแยกขาดจริง** แต่ละตัวต้องแยก worktree (`isolation: worktree`) ห้ามเขียนไฟล์เดียวกัน
-- **หัวหน้าเป็นเจ้าของผลงาน** อ่าน diff เอง เขียนสรุปเอง "เสร็จแล้ว" จาก agent ไม่ใช่หลักฐาน
-- รีวิวแยกไม่ได้ในระดับเต็ม ให้บอกผู้ใช้ว่ายังขาดขั้นนี้ หัวหน้ารันคำสั่งของทุกข้อค้นพบซ้ำก่อนเชื่อ
+**Rules:**
+- **Brief is self-contained but short.** Agents don't see the main chat. Include: user goal, files allowed/forbidden, data shapes, done criteria, test command. Point to files; don't paste long content.
+- **Mandatory line in every brief:** "รายงานกลับเป็นภาษาไทย (ชื่อ symbol, path, output ที่แปะตรงตัวเป็นอังกฤษได้) เกณฑ์ใน brief นี้คือเกณฑ์ทั้งหมด ห้ามเพิ่มด่านตรวจเอง ห้ามถามคำถามผู้ใช้ ทางที่ย้อนได้ให้เลือกเองแล้วบอกว่าเลือกอะไรเพราะอะไร ปัญหาที่มีอยู่ก่อนแล้วใน base รายงานบรรทัดเดียว ไม่ต้องแก้" Agents reporting in English are a top cause of the lead slipping out of Thai.
+- **`implementer` and `reviewer` briefs must include the absolute path of `references/code-quality.md`**, built from the base directory received when this skill loaded. Agents work in the project folder and can't resolve the plugin's relative paths.
+- **Fix rounds, follow-up work, or the next queue item: fresh agent by default.** Send the original brief + later instructions + the previous agent's report and branch. A long-running agent carries a long context resent on every request, so it is usually costlier than a fresh agent with a short brief, and clean context strays less. Continue the same agent only when the work needs state that lives in it and is hard to move: its checkout, uncommitted edits, or processes it left running.
+- **Reviewer must not be the author.** Clean context is the main benefit; use a different model too when worth it.
+- **Parallel only when the user asks and the work is truly independent.** Each agent gets its own worktree (`isolation: worktree`); never write the same file.
+- **The lead owns the result.** Read the diff yourself, write the summary yourself. An agent's "done" is not evidence.
+- If separate review isn't possible at full level, tell the user this step is missing. The lead re-runs the command behind every finding before believing it.

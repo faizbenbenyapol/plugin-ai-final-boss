@@ -1,21 +1,21 @@
 # Decision log
 
-ร่องรอยการตัดสินใจที่ผู้ใช้กลับมาตรวจได้ ใช้กับงานยาว งานที่ปล่อยรัน งานหลายเฟส และงานที่ผู้ใช้จะกลับมาดูทีหลัง playbook อื่นที่ต้องมีร่องรอยให้ใช้ไฟล์นี้ ไม่คิดรูปแบบใหม่
+A decision trail the user can come back and audit. Use for long tasks, unattended runs, multi-phase work, and work the user will review later. Other playbooks needing a trail use this file; don't invent a new format.
 
 ## รูปแบบ
 
-ไฟล์ TSV เดียว แถวละการตัดสินใจ ทุกช่องอยู่บรรทัดเดียว หลักฐานเป็นตัวชี้ ไม่ใช่ย่อหน้า
+One TSV file, one row per decision, every field on one line. Evidence is a pointer, not a paragraph. Cell values are written in Thai (see example).
 
-| คอลัมน์ | ความหมาย |
+| Column | Meaning |
 | --- | --- |
-| `ts` | เวลา ISO8601 |
-| `phase` | เฟสหรือสายงาน |
-| `decision` | เลือกหรือทำอะไร หนึ่งบรรทัด |
-| `why` | เหตุผลด้วยคำธรรมดา ถ้าหลักการไหนพาไป ให้พูดตรง ๆ ไม่ใช่แปะป้ายศัพท์ |
-| `evidence` | ตัวชี้ที่พิสูจน์ได้: SHA, เลข PR, `file:บรรทัด`, path ของ artifact/trace/screenshot |
-| `result` | ผล: `test เขียว`, `ถอย`, `pixel-diff 0`, `สรุปไม่ได้`, `ค้าง` |
+| `ts` | ISO8601 time |
+| `phase` | Phase or workstream |
+| `decision` | What was chosen or done, one line |
+| `why` | Reason in plain words; if a principle drove it, say it directly, not as a jargon label |
+| `evidence` | Verifiable pointer: SHA, PR number, `file:บรรทัด`, artifact/trace/screenshot path |
+| `result` | Outcome: `test เขียว`, `ถอย`, `pixel-diff 0`, `สรุปไม่ได้`, `ค้าง` |
 
-ตัวอย่าง (เขียนแบบเล่าให้เพื่อนร่วมทีมฟัง):
+Example (written as if telling a teammate):
 
 ```
 ts	phase	decision	why	evidence	result
@@ -26,28 +26,28 @@ ts	phase	decision	why	evidence	result
 
 ## การบันทึก
 
-ใช้ `scripts/log.sh` ในโฟลเดอร์ของสกิลนี้:
+Use `scripts/log.sh` in this skill's folder:
 
 ```bash
 bash <path-ของสกิล>/scripts/log.sh decisions.tsv widget "ย้าย style ของ widget โดยหน้าตาเท่าเดิม" "เปลี่ยนน้อยและผลเหมือนเดิม" "commit 7c21e0a, pixel-diff 0" "เหมือนเดิม test ผ่าน"
 ```
 
-script ใส่ `ts` ให้ เขียนหัวตารางตอนสร้างไฟล์ ลบ tab/ขึ้นบรรทัดใหม่ในช่อง และเติม `'` หน้าช่องที่ขึ้นต้นด้วย `= + - @` (กันสูตรทำงานเมื่อเปิดใน spreadsheet)
+The script fills `ts`, writes the header when creating the file, strips tabs/newlines from fields, and prefixes `'` to fields starting with `= + - @` (prevents formulas executing when opened in a spreadsheet).
 
-บันทึกจุดตัดสินใจและ checkpoint ไม่ใช่ทุกการกระทำ: ทางแยกที่เลือก หน่วยงานที่เสร็จพร้อมผลตรวจ การเปลี่ยนทิศหรือถอยพร้อมสาเหตุ สิ่งกีดขวาง ด่านที่แก้ งาน loop บันทึกรอบละแถว
+Log decision points and checkpoints, not every action: forks taken, units finished with their check results, changes of direction or rollbacks with cause, blockers, gates fixed. Loop work: one row per iteration.
 
 ## กฎ
 
-- **เพิ่มอย่างเดียว** ตัดสินผิด ให้เพิ่มแถวใหม่ที่แทนที่ ห้ามแก้หรือลบประวัติ
-- หลักฐานจาก script ที่ commit ไว้ ดีกว่าการทำมือครั้งเดียว
-- ค่าเริ่มต้น: เก็บที่ `decisions.tsv` ใน work dir หรือ `.audit/<งาน>.tsv` เมื่อมีหลายงานพร้อมกัน ไม่ commit commit เฉพาะงานใหญ่ที่ผู้รีวิวต้องใช้ร่องรอยเพื่อเชื่อผล
-- session ที่มาทำต่อ log ของคนอื่น ให้แถวแรกเป็น phase `start` และระบุช่วง `ts` ของแถวก่อนหน้าที่ไม่ได้เขียนเอง
+- **Append-only.** A wrong decision gets a new superseding row; never edit or delete history.
+- Evidence from a committed script beats a one-off manual action.
+- Default location: `decisions.tsv` in the work dir, or `.audit/<งาน>.tsv` when several jobs run at once. Not committed; commit only for large work where reviewers need the trail to trust the result.
+- A session continuing someone else's log makes its first row phase `start` and states the `ts` range of prior rows it did not write.
 
 ## ตรวจ log ก่อนส่งคืน
 
-1. **เทียบ log กับสิ่งที่เกิดจริง** ทุกแถวตรงกับการตัดสินใจหรือการกระทำจริง หลักฐานของทุกแถวเปิดได้และแสดงสิ่งที่แถวอ้าง ทางแยก การเปลี่ยนทิศ หรือแนวทางที่ทิ้งที่มีผลต่องานแต่ไม่ได้บันทึก คือช่องว่าง ให้เพิ่ม แก้ด้วยแถวใหม่ ไม่ใช่แก้แถวเดิม
-2. **หาสิ่งที่ผู้ใช้ควรดู** หัวหน้าทำเองเป็นค่าเริ่มต้น งานระดับเต็มหรือเมื่อผู้ใช้ขอ ให้ส่ง log และสรุปงานให้ `reviewer` โดยไม่ทำงานใหม่ มองหา: การตัดสินใจที่หลักฐานอ่อนหรือไม่มี, การตรวจที่อ้างว่าทำแต่ไม่มีหลักฐาน, ทางเลือกที่ดูเสี่ยงเมื่อมองย้อน (เร็วเกินไป, ขยาย scope, ปิดอาการแทนต้นเหตุ), ช่องว่างที่อ่านผ่าน ๆ จะพลาด
+1. **Check the log against what actually happened.** Every row matches a real decision or action; every row's evidence opens and shows what the row claims. Forks, direction changes, or abandoned approaches that affected the work but weren't logged are gaps: add them. Fix with new rows, not by editing old ones.
+2. **Find what the user should look at.** Lead does this by default; at full level or when the user asks, send the log and work summary to `reviewer` without doing new work. Look for: decisions with weak or no evidence, checks claimed without evidence, choices that look risky in hindsight (too fast, scope creep, treating symptoms not causes), gaps a skim would miss.
 
-รายงานของงานที่มี log ต้องปิดด้วยหัวข้อ **"ควรดู"** บรรทัดแรกคือ `ตรวจโดย <โมเดล>` หรือ `ตรวจโดยหัวหน้าเอง (ไม่อิสระ)` แล้วตามด้วยแต่ละประเด็นเป็นภาษาคน บอกว่าเกิดอะไรตอนไหน ไม่อ้างชื่อไฟล์ log หรือเลขแถว ประเด็นที่อยู่ใน "เรื่องที่รอคุณ" แล้วไม่ต้องเขียนซ้ำ "ไม่มีประเด็นเพิ่ม" เป็นคำตอบที่ใช้ได้
+A report for work with a log must close with a **"ควรดู"** section. First line is `ตรวจโดย <โมเดล>` or `ตรวจโดยหัวหน้าเอง (ไม่อิสระ)`, then each issue in plain human language saying what happened when, without citing the log filename or row numbers. Issues already in "เรื่องที่รอคุณ" are not repeated. "ไม่มีประเด็นเพิ่ม" is a valid answer.
 
-อ่าน log ในเทอร์มินัล: `column -s$'\t' -t decisions.tsv` บน GitHub TSV ที่ commit แล้วแสดงเป็นตาราง
+Read the log in a terminal: `column -s$'\t' -t decisions.tsv`. On GitHub, a committed TSV renders as a table.
