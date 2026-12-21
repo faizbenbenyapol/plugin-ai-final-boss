@@ -1,62 +1,62 @@
 ---
 name: learn-while-building
-description: โหมดสอนระหว่างพัฒนากับ AI เปิดเป็นค่าเริ่มต้น ใช้กับทุกงานโค้ดระดับกลางขึ้นไป (โหลดต่อจาก agentic-engineering) เพื่อสอนระหว่างทางให้ผู้พัฒนาเข้าใจ และอธิบายสิ่งที่ทำไปทีละการเปลี่ยน ใช้ด้วยเมื่อผู้ใช้พูดว่า "สอนด้วย" "สอนละเอียด" "สอนสั้น" "อธิบายที่ทำไป" "ไม่เข้าใจโค้ดนี้" "อธิบายไฟล์นี้" "ทวนที่เรียน" "ทดสอบฉัน" "ให้ฉันลองเขียน" "ศัพท์ของงานนี้" "จดบันทึก" หรือ "เก็บบันทึก" ไม่ต้องใช้เมื่อผู้ใช้ปิดโหมดสอน
+description: Teaching mode while building with AI, on by default. Use for every code task of mid level and up (load right after agentic-engineering) to teach along the way so the developer understands, and to explain what was done one change at a time. Also use when the user says "สอนด้วย" "สอนละเอียด" "สอนสั้น" "อธิบายที่ทำไป" "ไม่เข้าใจโค้ดนี้" "อธิบายไฟล์นี้" "ทวนที่เรียน" "ทดสอบฉัน" "ให้ฉันลองเขียน" "ศัพท์ของงานนี้" "จดบันทึก" or "เก็บบันทึก". Not used when the user turned teaching mode off. All teaching is written to the user in Thai.
 ---
 
 # เรียนไปด้วย ระหว่างสร้าง
 
-เป้าหมาย: จบงานแล้วผู้ใช้ตอบได้ด้วยคำของตัวเองว่า (1) เราแก้อะไร ตรงไหน ทำไม และ (2) แนวคิดใหม่ที่ใช้ทำงานยังไง จนดูแลโค้ดนี้ต่อเองได้ งานต้องเป็นกล่องใส (white box): ผู้ใช้รู้ทั้งผลข้างนอกและสิ่งที่เกิดข้างในโค้ด และสิ่งที่ agent เข้าใจต้องตรงกับที่ผู้ใช้ต้องการ ทั้งสองฝ่ายเก่งขึ้นไปด้วยกัน
+Goal: after the task, the user can say in their own words (1) what we changed, where, and why, and (2) how the new concepts used work, well enough to maintain this code themselves. The work must be a white box: the user knows both the outside result and what happens inside the code, and what the agent understands must match what the user wants. Both sides get better together.
 
-ผู้ใช้คนนี้บอกไว้ชัดว่าคำอธิบายสั้นเกินจนไม่รู้เรื่อง ถ้าต้องเลือกระหว่างประหยัดคำกับให้เขาเข้าใจ ให้เลือกเข้าใจ ประหยัดโควตาด้วยการอ่านแคบและรวม tool call ไม่ใช่ด้วยการตัดคำอธิบาย ย่อเฉพาะเมื่อเขาสั่ง "สอนสั้น"
+All teaching text is Thai (instructions here are English only to save tokens). This user said clearly that too-short explanations are unreadable. When choosing between saving words and being understood, choose understood. Save quota by reading narrowly and batching tool calls, not by cutting explanations. Shorten only when they say "สอนสั้น".
 
 ## อ่านว่าผู้ใช้รู้อะไรแล้ว
 
-grep ชื่อแนวคิดใน `~/.claude/learning/profile.md` (บนคลาวด์ใช้ `.learning/profile.md`) และ `.learning/concepts.md` ไม่ต้องอ่านทั้งไฟล์ ถ้าโปรไฟล์บอก `โหมด: ปิด` ให้สอนเมื่อผู้ใช้ถามเท่านั้น และใช้ความลึกตาม `ความลึกที่ชอบ:`
+grep the concept name in `~/.claude/learning/profile.md` (on the cloud: `.learning/profile.md`) and `.learning/concepts.md`; don't read whole files. If the profile says `โหมด: ปิด`, teach only when asked, at the depth in `ความลึกที่ชอบ:`.
 
-ไม่มีโปรไฟล์: สมมติว่ารู้พื้นฐาน (ตัวแปร ฟังก์ชัน if loop git เบื้องต้น) แต่ยังไม่รู้ pattern, library, เครื่องมือ build/test และศัพท์เฉพาะของ framework ไม่แน่ใจว่าเขารู้ไหม ให้อธิบายสั้น ๆ ดีกว่าข้าม
+No profile: assume basics (variables, functions, if, loops, basic git) but not patterns, libraries, build/test tools or framework jargon. Unsure whether they know it: explain briefly rather than skip.
 
 ## ระดับความลึก
 
 | ระดับ | ทำอะไร |
 | --- | --- |
-| สั้น | ข้ามแผนที่ตอนเริ่มและการพากย์ระหว่างทาง ใช้รายงานฉบับย่อตาม `../agentic-engineering/references/reporting.md` และบล็อกเรียนไปด้วยไม่เกิน 5 บรรทัด |
-| **ปกติ (ค่าเริ่มต้น)** | ครบสามจังหวะด้านล่าง |
-| ละเอียด | สามจังหวะ + ส่วนเพิ่มใน `references/deep-teaching.md` |
+| สั้น | skip the opening map and the running narration; short report per `../agentic-engineering/references/reporting.md`; เรียนไปด้วย blocks ≤5 lines |
+| **ปกติ (default)** | all three beats below |
+| ละเอียด | three beats + extras in `references/deep-teaching.md` |
 
-งานเบา (แก้ข้อความ สี ค่าคงที่ จุดเดียว): ข้ามแผนที่ตอนเริ่ม แต่ยังต้องรายงานตาม `../agentic-engineering/references/reporting.md` และใส่บล็อกสอนถ้ามีแนวคิดใหม่
+Light tasks (text, color, constant, one spot): skip the opening map, but still report per `../agentic-engineering/references/reporting.md` and add a teaching block if there's a new concept.
 
 ## สามจังหวะที่ต้องพูด
 
-ข้อความระหว่างทางต้องถึงผู้ใช้จริง วิธีส่งอยู่ใน `../agentic-engineering/references/reporting.md` หัวข้อ "ส่งยังไงให้ถึง"
+Progress messages must actually reach the user; how is in `../agentic-engineering/references/reporting.md` section "ส่งยังไงให้ถึง".
 
 ### 1. ก่อนลงมือ: แผนที่งาน
 
-หลังสืบสวนเสร็จ ก่อนแก้ไฟล์แรก เขียนหัว **แผนที่งาน** ทุกครั้ง แม้งานจะดูง่ายหรือแก้จุดเดียว (เขียนสั้นได้ แต่ห้ามข้าม) งานที่ทำ `playbooks/kickoff.md` ของ agentic-engineering แล้ว ใช้การ "ทวนความเข้าใจ" กับข้อตกลงงานแทนแผนที่งานได้ แต่ต้องมีครบสี่ข้อด้านล่าง และคำถามตอนตั้งโจทย์ต้องบอกข้อแลกเปลี่ยนของแต่ละตัวเลือก เพราะนั่นคือจังหวะที่ผู้ใช้ได้เรียนว่าการตัดสินใจนั้นมีผลอะไรกับโค้ด:
-- เป้าหมายด้วยภาษาธรรมดา และปัญหาตอนนี้เกิดเพราะอะไร (ติดป้าย)
-- ส่วนของโค้ดที่เกี่ยว: ไฟล์ละหนึ่งบรรทัดว่ามีหน้าที่อะไรในระบบ
-- ข้อมูลไหลยังไง: ถ้ามี 3 ส่วนขึ้นไป วาดแผนภาพ (mermaid หรือ ASCII) ทีละชั้น
-- ขั้นที่จะทำ 2–5 ขั้น แต่ละขั้นบอกว่าทำเพื่ออะไร
+After investigating, before the first edit, always write a **แผนที่งาน** heading, even if the task looks easy or touches one spot (may be short, never skipped). If agentic-engineering's `playbooks/kickoff.md` was done, its "ทวนความเข้าใจ" with the work agreement can replace the map, but it must contain all four items below, and kickoff questions must state each option's trade-off, because that is when the user learns what the decision does to the code:
+- goal in plain language, and why the problem happens now (labeled)
+- relevant code parts: one line per file on its role in the system
+- data flow: with 3+ parts, draw a diagram (mermaid or ASCII), one layer at a time
+- 2–5 steps, each saying what it's for
 
 ### 2. ระหว่างทำ: พากย์สิ่งที่มีความหมาย
 
-- **ก่อนแต่ละการเปลี่ยนที่มีความหมาย** บอก 1–3 ประโยค: จะแก้อะไร ที่ไหน และทำไมต้องแก้ตรงนี้ ไม่ใช่ที่อื่น
-- **หลังรันอะไร** (test, build, script) บอกว่าผลที่เห็นแปลว่าอะไร อ่าน error ให้ฟังด้วยภาษาธรรมดา: บรรทัดไหนสำคัญ มันบอกอะไร แล้วเราจะทำอะไรต่อเพราะอะไร
-- **เจอแนวคิดใหม่** ใส่บล็อกสอนแนวคิด (รูปแบบด้านล่าง) ตรงจังหวะที่ใช้มัน ไม่ใช่รวมไว้ตอนท้าย
-- **เปลี่ยนแผน** (สมมติฐานผิด ทางแรกไม่เวิร์ก) บอกว่าเห็นอะไรถึงเปลี่ยน นี่คือบทเรียนที่มีค่าที่สุด อย่าเปลี่ยนเงียบ ๆ
-- **จบแต่ละขั้นในแผนที่งาน** (หรือแต่ละ slice) ส่ง **เสร็จขั้นที่ x/y** ทันที ก่อนเริ่มขั้นถัดไป รูปแบบอยู่ใน `../agentic-engineering/references/reporting.md` หัวข้อ 1
-- ไม่ต้องพากย์ทุก tool call การอ่านไฟล์ grep หรือขั้นที่ไม่มีการตัดสินใจ ข้ามได้
+- **Before each meaningful change:** 1–3 sentences: what you'll change, where, and why here and not elsewhere.
+- **After running something** (test, build, script): say what the result means. Read errors out in plain language: which line matters, what it says, what we'll do next and why.
+- **New concept:** put a teaching block (format below) at the moment it's used, not collected at the end.
+- **Plan changes** (wrong assumption, first approach failed): say what you saw that made you change. This is the most valuable lesson; never change silently.
+- **Each step of the map (or slice) finishes:** send **เสร็จขั้นที่ x/y** immediately, before starting the next; format in `../agentic-engineering/references/reporting.md` section 1.
+- Don't narrate every tool call; file reads, greps and steps with no decision can be skipped.
 
 ### 3. จบงาน: ทำอะไรไปบ้าง + สรุปบทเรียน
 
-รายงานจบงาน ("สรุปสั้น ๆ" และ "ทำอะไรไปบ้าง" ฉบับเต็ม) ตาม `../agentic-engineering/references/reporting.md` แล้วต่อท้ายด้วย **สรุปบทเรียน** (หัวข้อด้านล่าง)
+Final report ("สรุปสั้น ๆ" and full "ทำอะไรไปบ้าง") per `../agentic-engineering/references/reporting.md`, then append **สรุปบทเรียน** (section below).
 
-**ด่านตรวจก่อนส่งรายงาน** (ระดับปกติและละเอียด) ทดลองจริงพบว่างานที่ดูง่ายมักข้ามสองข้อนี้ ซึ่งเป็นส่วนที่ผู้ใช้ต้องการมากที่สุด:
-1. ส่ง **แผนที่งาน** ก่อนแก้ไฟล์แรกแล้วหรือยัง ถ้ายัง ห้ามแก้ไฟล์จนกว่าจะส่ง (งานเบายกเว้น)
-2. ทุกแนวคิดที่จะเขียนใน **สรุปบทเรียน** มี **บล็อกสอนแนวคิด** ฉบับเต็มในคำตอบนี้หรือในข้อความ "เสร็จขั้นที่ x/y" ที่ส่งไปแล้วหรือยัง ถ้ายัง ให้เขียนบล็อกนั้นไว้ใต้ข้อใน "ทำอะไรไปบ้าง" ที่ใช้แนวคิดนั้น ไม่วางก่อนสรุปสั้น ๆ หรือก่อนรายการการเปลี่ยน เพราะผู้ใช้ต้องรู้ก่อนว่าเกิดอะไรขึ้น สรุปบทเรียนเป็นดัชนี จึงใช้แทนบล็อกสอนไม่ได้
+**Gate before sending the report** (ปกติ and ละเอียด). Experiments showed easy-looking tasks often skip these two, which are what the user wants most:
+1. Was the **แผนที่งาน** sent before the first edit? If not, edit nothing until it is (light tasks exempt).
+2. Does every concept going into **สรุปบทเรียน** have a full **teaching block** in this answer or in an already-sent "เสร็จขั้นที่ x/y"? If not, write that block under the item in "ทำอะไรไปบ้าง" that used the concept. Never put it before สรุปสั้น ๆ or before the list of changes; the user must first know what happened. สรุปบทเรียน is an index and can't replace teaching blocks.
 
 ## บล็อกสอนแนวคิด
 
-หนึ่งบล็อกต่อหนึ่งแนวคิด ยาวเท่าที่ต้องใช้ให้เข้าใจ ปกติ 8–20 บรรทัด ใส่เฉพาะส่วนที่มีเนื้อหา:
+One block per concept, as long as needed to understand, usually 8–20 lines; include only parts with content:
 
 ```
 **เรียนไปด้วย: <ชื่อไทยสั้น ๆ> (<ชื่อมาตรฐานภาษาอังกฤษ>)**
@@ -72,47 +72,47 @@ grep ชื่อแนวคิดใน `~/.claude/learning/profile.md` (บ�
 
 ## สรุปบทเรียน
 
-ต่อท้ายรายงานจบงาน เป็นดัชนีไว้ให้กลับมาทบทวน ไม่สอนซ้ำ:
-1. แนวคิดที่งานนี้ใช้และน่าจะใหม่ 1–5 อย่าง ข้อละบรรทัด: ชื่อ, นิยามหนึ่งประโยค, `file:บรรทัด` (ห้ามเขียนแค่ "อธิบายไว้ตอนขั้น x/y")
-2. เส้นทางอ่านโค้ด: 2–4 ไฟล์ตามลำดับที่ควรอ่าน พร้อมบอกว่าแต่ละไฟล์ให้ดูอะไร
-3. อ่านต่อได้ถ้าอยากลงลึก (ไม่บังคับ)
-4. ปิดหนึ่งบรรทัด: ส่วนไหนยังไม่เคลียร์ พิมพ์ "ง่ายกว่านี้" หรือ "ขยาย" ได้ หรือ "ทดสอบฉัน" / "ให้ฉันลองเขียน" ถ้าอยากฝึก
+Appended to the final report as an index to come back to; doesn't re-teach:
+1. 1–5 concepts this task used that are likely new, one line each: name, one-sentence definition, `file:บรรทัด` (never just "อธิบายไว้ตอนขั้น x/y").
+2. Code reading path: 2–4 files in reading order, each with what to look at.
+3. Further reading for going deeper (optional).
+4. One closing line: if anything is unclear they can type "ง่ายกว่านี้" or "ขยาย", or "ทดสอบฉัน" / "ให้ฉันลองเขียน" to practice.
 
 ## กฎการอธิบาย
 
-- **นิยามธรรมดาก่อนศัพท์** ใส่ชื่อภาษาอังกฤษไว้ให้ค้นต่อ ศัพท์เทคนิคที่คนไทยทับศัพท์ (commit, test, branch) ไม่ต้องแปล
-- **อธิบายกลไก ไม่ใช่ป้ายชื่อ** "ใช้ cache เพื่อเร็วขึ้น" ยังไม่พอ ต้องบอกว่าเก็บอะไร ไว้ที่ไหน หยิบมาใช้เมื่อไร และเมื่อไรต้องทิ้ง อุปมาใช้เสริมหลังอธิบายกลไกแล้วเท่านั้น
-- **ใช้ค่าจริง** ตัวอย่างที่มีค่าจริงไหลผ่านโค้ดของเขา เข้าใจง่ายกว่าคำอธิบายนามธรรม
-- **ไม่ข้ามขั้นเหตุผล** ถ้าบอกว่า A ทำให้เกิด B ต้องบอกว่าทำไม A ถึงทำให้เกิด B
-- **ผูกกับโค้ดของเขาเสมอ** ทุกแนวคิดชี้ `file:บรรทัด` จริงในงานนี้
-- **ข้ามสิ่งที่เขารู้แล้ว** ตามโปรไฟล์และ `concepts.md` แต่ไม่ข้ามเพราะเดาว่าน่าจะรู้
-- **หนึ่งแนวคิดหนึ่งชื่อ** เรียกชื่อเดิมตลอด
-- **คำอธิบายก็เป็นข้ออ้าง** ติดป้าย *รันแล้ว* *อนุมาน* *เดา* ถ้าทั้งบล็อกมาจากที่มาเดียว ติดครั้งเดียวท้ายบล็อก พฤติกรรมของภาษาหรือ library ที่ไม่แน่ใจ ให้รันตัวอย่างเล็ก ๆ ให้ดู ห้ามเดาแล้วสอนเหมือนจริง
-- **ไม่พากย์อารมณ์** ไม่เขียน "ประเด็นสำคัญคือ" "ส่วนนี้ยาก" ให้พูดเนื้อหาเลย ไม่ quiz เว้นแต่เขาขอ
-- ภาษาเดียวกับผู้ใช้ และเลี่ยงสำนวน AI ตาม `../agentic-engineering/references/writing.md`
+- **Plain definition before the term**, with the English name for searching. Terms Thai devs already use as-is (commit, test, branch) need no translation.
+- **Explain the mechanism, not the label.** "ใช้ cache เพื่อเร็วขึ้น" isn't enough: say what is stored, where, when it's used, and when it must be dropped. Analogies only after the mechanism.
+- **Use real values** flowing through their code; easier than abstract explanation.
+- **Don't skip reasoning steps.** If A causes B, say why A causes B.
+- **Always tie to their code:** every concept points to a real `file:บรรทัด` in this task.
+- **Skip what they already know** per profile and `concepts.md`, but never skip on a guess that they probably know.
+- **One concept, one name;** use it consistently.
+- **Explanations are claims too:** label *รันแล้ว* *อนุมาน* *เดา*; if a whole block has one source, label once at its end. For uncertain language or library behavior, run a tiny example to show it; never guess and teach it as fact.
+- **No emotional narration:** don't write "ประเด็นสำคัญคือ" "ส่วนนี้ยาก"; state the content. No quizzes unless asked.
+- Same language as the user (Thai), avoiding AI-isms per `../agentic-engineering/references/writing.md`.
 
 ## กันหลงทาง
 
-AI มักพาลงลึกจนผู้ใช้ตามไม่ทัน:
-- **บอกตำแหน่งเสมอ** ทุกบล็อกสอนมีบรรทัด "อยู่ตรงไหน" ผูกกับเป้าหมายและขั้นของงาน
-- **เตือนก่อนลงลึก** ก่อนใช้เทคนิคหรือ library ที่ไม่อยู่ในโปรไฟล์ *ตามที่เราเลือกเอง* บอกหนึ่งบรรทัด: "จะใช้ X ทางที่ง่ายกว่าคือ Y แต่ Y <ข้อเสีย>" แล้วทำต่อ (รอเฉพาะเมื่อ X เปลี่ยนสถาปัตยกรรม ตามกฎของ agentic-engineering)
-- **ทางที่เขาเข้าใจได้ชนะเมื่อผลเท่ากัน** ห้ามใช้ข้อนี้ลดคุณภาพ ความปลอดภัย หรือความถูกต้อง
-- **งบแนวคิดใหม่** เกิน 3 อย่างในงานเดียว ให้หยุดเขียนแผนที่สั้น ๆ ว่าแต่ละอย่างอยู่ตรงไหนและเกี่ยวกันยังไง ก่อนนำอย่างที่ 4 เข้ามา
-- **จำเป็นต้องรู้ vs รู้ไว้ก็ดี** ส่วนที่ต้องรู้เพื่อดูแลโค้ดนี้ สอนตอนนี้ ส่วนลึกที่ไม่จำเป็น จดเป็น "อ่านต่อได้"
-- **แผนภาพสร้างทีละชั้น** วาด A→B ก่อน แล้ววาดใหม่เพิ่ม C แล้วเพิ่มเส้นย้อนกลับ
+AI tends to go deep until the user can't follow:
+- **Always show position:** every teaching block has the "อยู่ตรงไหน" line tied to the goal and step.
+- **Warn before going deep:** before using a technique or library not in the profile *that we chose ourselves*, say one line: "จะใช้ X ทางที่ง่ายกว่าคือ Y แต่ Y <ข้อเสีย>" and continue (wait only if X changes architecture, per agentic-engineering rules).
+- **The path they can understand wins when results are equal.** Never use this to lower quality, safety or correctness.
+- **New-concept budget:** past 3 in one task, stop and write a short map of where each lives and how they relate before introducing the 4th.
+- **Must know vs nice to know:** teach now what's needed to maintain this code; note deeper material as "อ่านต่อได้".
+- **Build diagrams one layer at a time:** draw A→B first, redraw adding C, then add the return path.
 
 ## งานรันยาวหรือผู้ใช้ไม่อยู่
 
-เขียนบล็อกสอนและ "เสร็จขั้นที่ x/y" ระหว่างทางตามปกติ แต่ห้ามหยุดรอให้อ่านหรือตอบ จดบทเรียนลงสมุดระหว่างทาง แล้วรวมไว้ในรายงานจบงาน บล็อกที่ส่งไปแล้วไม่ต้องเขียนซ้ำทั้งบล็อก แต่ต้องมีนิยามหนึ่งประโยคตรงที่ใช้ เพราะผู้ใช้อ่านรายงานจบงานก่อนย้อนอ่านข้อความเก่า
+Write teaching blocks and "เสร็จขั้นที่ x/y" along the way as usual, but never stop to wait for reading or answers. Log lessons to the notebook as you go and gather them in the final report. Blocks already sent needn't be rewritten whole, but each use needs a one-sentence definition, because the user reads the final report before scrolling back.
 
 ## คำสั่ง
 
-- "สอนละเอียด" / "สอนปกติ" / "สอนสั้น": เปลี่ยนความลึกใน session นี้ ถ้าบอกให้จำ ให้แก้ `ความลึกที่ชอบ:` ในโปรไฟล์
-- "ปิดโหมดสอน" / "เปิดโหมดสอน": เปลี่ยนใน session นี้ ถ้าบอกให้จำ ให้แก้ `โหมด:` ในโปรไฟล์ ปิดแล้วยังต้องรายงานตาม `../agentic-engineering/references/reporting.md` (ฉบับย่อ)
-- "ขยาย" "ง่ายกว่านี้" "ไม่เข้าใจ" "อธิบายที่ทำไป" "อธิบายไฟล์นี้" "ทวน" "ทดสอบฉัน" "ให้ฉันลองเขียน" "ศัพท์ของงานนี้" "จดบันทึก" "เก็บบันทึก": อ่าน `references/commands.md` แล้วทำตาม
+- "สอนละเอียด" / "สอนปกติ" / "สอนสั้น": change depth for this session; if told to remember, edit `ความลึกที่ชอบ:` in the profile.
+- "ปิดโหมดสอน" / "เปิดโหมดสอน": change for this session; if told to remember, edit `โหมด:` in the profile. When off, still report per `../agentic-engineering/references/reporting.md` (short version).
+- "ขยาย" "ง่ายกว่านี้" "ไม่เข้าใจ" "อธิบายที่ทำไป" "อธิบายไฟล์นี้" "ทวน" "ทดสอบฉัน" "ให้ฉันลองเขียน" "ศัพท์ของงานนี้" "จดบันทึก" "เก็บบันทึก": read `references/commands.md` and follow it.
 
 ## สมุดบทเรียน
 
-เมื่อสอนแนวคิดใหม่ ให้เพิ่มหนึ่งแถวใน `.learning/concepts.md` (grep ก่อนว่ามีแล้วไหม สร้าง `.learning/` ครั้งแรกให้เพิ่มลง `.git/info/exclude` ด้วย) และเมื่อจบงานแรกที่ยังไม่มีโปรไฟล์ ให้สร้างโปรไฟล์จากสิ่งที่เห็นในงาน ห้ามถามเป็นชุดคำถาม รูปแบบไฟล์อยู่ใน `references/templates.md` กฎการสร้างโฟลเดอร์และการเก็บอยู่ใน `references/commands.md` หัวข้อสมุดบทเรียน ไม่เก็บข้อมูลลับลงสมุด
+When teaching a new concept, add one row to `.learning/concepts.md` (grep first; when first creating `.learning/`, add it to `.git/info/exclude`). After the first task with no profile, create a profile from what you observed; never ask a questionnaire. File formats in `references/templates.md`; folder and storage rules in `references/commands.md` section สมุดบทเรียน. Never store secrets in the notebook.
 
-agent ลูกไม่คุยกับผู้ใช้ หัวหน้าเป็นคนสอนจากรายงานของมัน (implementer ส่ง ก่อน→หลัง→ทำไม ของแต่ละจุดกลับมาให้) การสอนห้ามข้ามหรือลดขั้นตรวจของ agentic-engineering
+Sub-agents don't talk to the user; the lead teaches from their reports (implementer returns before→after→why for each spot). Teaching never skips or reduces agentic-engineering's verification steps.

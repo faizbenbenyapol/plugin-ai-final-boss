@@ -1,28 +1,28 @@
 # ส่งมอบ (commit และ PR)
 
-ทำท้ายทุก playbook ที่แก้โค้ด playbook ที่อ่านอย่างเดียวไม่ต้องทำ ระดับเบาทำแค่หัวข้อ Commit **ระดับกลางและเต็ม ทำต่อด้วย `playbooks/handoff.md` (คู่มือส่งมอบ) เสมอ** ก่อนรายงานจบงาน
+Run at the end of every playbook that changes code; read-only playbooks skip it. Light level: only the Commit section. **Mid and full level: always continue with `playbooks/handoff.md` (handoff manual)** before reporting done.
 
-**commit บน branch งาน แล้ว push branch งานได้เลยไม่ต้องถาม** (บนคลาวด์ `CLAUDE_CODE_REMOTE=true` ต้อง push ก่อนจบเสมอ เพราะ VM ถูกเรียกคืนได้) **เปิด PR และ merge ต้องถามก่อน** ตาม SKILL.md ข้อ 5 เปิด PR ใช้ `playbooks/pull-request.md`
+**Commit on the work branch and push the work branch without asking** (on cloud, `CLAUDE_CODE_REMOTE=true`, always push before finishing — the VM can be reclaimed). **Opening a PR and merging require asking first** per SKILL.md item 5. Open PRs with `playbooks/pull-request.md`.
 
 ## Worktree และ branch
 
-- ทำงานบน branch แยกจาก main ไม่แก้บน main ตรง ๆ (ยกเว้นผู้ใช้หรือ repo บอกให้ทำบน main) agent ที่ทำขนานได้ worktree คนละอัน
-- branch สกปรกด้วยงานอื่นที่ไม่เกี่ยว: แยก patch ออก เปิด worktree ใหม่ แล้วค่อย apply
-- worktree พันกันจนแก้ยาก: เริ่มใหม่จาก main แล้วทำซ้ำแบบน้อยที่สุด
+- Work on a branch off main; never edit main directly (unless the user or repo says to work on main). Parallel agents each get their own worktree.
+- Branch dirty with unrelated work: extract a patch, open a new worktree, then apply.
+- Worktree too tangled to fix: restart from main and redo minimally.
 
 ## Commit
 
-- commit บ่อย แต่ละ commit ควรลงได้เอง และอ่านเรียงแล้วเป็นเหตุผล: test ที่ fail ก่อนการแก้, commit ลบก่อนการปรับรูป, baseline ก่อนการเปลี่ยน, scaffold ก่อนฟีเจอร์ วางลำดับนี้ตั้งแต่ตอน commit จะได้ไม่ต้องจัดใหม่ทีหลัง
-- การแก้ทีหลังให้เป็น commit ใหม่ ถ้าเป็นของ commit ก่อนหน้าให้ใช้ `git commit --fixup=<sha>` แล้วก่อนส่งค่อยรวมด้วย `GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash <base>` (ไม่ต้องโต้ตอบ) จัดลำดับใหม่ทั้งชุดเมื่อจำเป็นด้วย `git reset --soft <base>` แล้ว commit ใหม่ทีละกลุ่มไฟล์ ห้ามเขียนประวัติใหม่บน branch ที่ push ไปแล้วโดยผู้ใช้ไม่ได้ขอ
-- stage เฉพาะไฟล์ที่ตั้งใจ (`git add <files>`)
-- ก่อน commit อ่าน diff ทั้งหมดอีกรอบตาม "เช็กก่อนส่ง" ใน `references/code-quality.md`: ลบโค้ดดีบัก ของ "เผื่อไว้" ที่ไม่มีหลักฐาน และ import ที่ไม่ใช้ ตรวจว่าฟังก์ชันที่แก้มีคอมเมนต์ภาษาไทยที่ยังตรงกับโค้ด
-- รัน lint และ typecheck ของ repo ก่อน push ห้ามข้าม hook คำเตือนที่มีอยู่ก่อนแล้วและไม่เกี่ยวกับงานนี้ ไม่ต้องแก้ (จะทำให้ diff บวม) ให้รายงานไว้บรรทัดเดียว repo ที่ไม่มี config lint ไม่ต้องเพิ่มเอง
+- Commit often. Each commit should stand alone and the sequence should read as reasoning: failing test before fix, deletion before reshape, baseline before change, scaffold before feature. Set this order while committing so you needn't reorder later.
+- Later fixes go in new commits. If one belongs to an earlier commit, use `git commit --fixup=<sha>`, then before shipping squash with `GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash <base>` (non-interactive). Reorder the whole set when needed with `git reset --soft <base>` and recommit file group by file group. Never rewrite history on an already-pushed branch unless the user asked.
+- Stage only intended files (`git add <files>`).
+- Before committing, reread the whole diff per "เช็กก่อนส่ง" in `references/code-quality.md`: remove debug code, unevidenced "just in case" code, and unused imports; check that edited functions have Thai comments that still match the code.
+- Run the repo's lint and typecheck before pushing; never skip hooks. Pre-existing warnings unrelated to this work: don't fix (bloats the diff); report them in one line. Repos without lint config: don't add one.
 
 ## ข้อความ commit: หัวข้ออังกฤษ รายละเอียดไทย
 
-**หัวข้อ (บรรทัดแรก) เป็นภาษาอังกฤษ** แบบ Conventional Commits `type(scope): subject` ไม่มีจุดท้าย ไม่เกินราว 72 ตัวอักษร type เช่น `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `perf` scope คือส่วนของระบบ subject เป็นคำสั่ง และใส่ชื่อ symbol จริงถ้ามันคือแกนของการเปลี่ยน เช่น `fix(cart): stop double charge when retrying checkout`
+**Title (first line) in English**, Conventional Commits `type(scope): subject`, no trailing period, ≤ ~72 chars. Types e.g. `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `perf`. Scope = part of the system. Subject is imperative and names the real symbol if it's the core of the change, e.g. `fix(cart): stop double charge when retrying checkout`
 
-**รายละเอียด (body) เป็นภาษาไทย** เว้นหนึ่งบรรทัดหลังหัวข้อ เขียนให้คนที่เปิด `git log` อีกครึ่งปีข้างหน้ารู้เรื่องโดยไม่ต้องอ่าน diff ไม่ทวนหัวข้อ ใช้โครงนี้ ข้อไหนไม่มีให้ตัด:
+**Body in Thai**, one blank line after the title. Write so someone opening `git log` half a year later understands without reading the diff; don't repeat the title. Use this structure; drop sections that don't apply:
 
 ```
 fix(cart): stop double charge when retrying checkout
@@ -38,9 +38,9 @@ fix(cart): stop double charge when retrying checkout
 Co-Authored-By: ...
 ```
 
-- ศัพท์เทคนิคทับศัพท์ได้ ชื่อ symbol, path และคำสั่งเป็นภาษาอังกฤษตามจริง
-- trailer ท้าย commit (`Co-Authored-By:`, `Claude-Session:`, `Fixes #12`) เป็นภาษาอังกฤษตามรูปแบบเดิม ห้ามแปล
-- commit เล็กมาก (แก้ typo, import) body ภาษาไทยบรรทัดเดียวพอ
-- ส่ง message หลายบรรทัดด้วย heredoc หรือ `git commit -F <ไฟล์>` ไม่ใช้ `-m` ซ้อนหลายอันจนบรรทัดว่างหาย
-- **ข้อยกเว้น:** `CLAUDE.md`, `CONTRIBUTING.md` หรือ commitlint ของ repo กำหนดภาษาไว้ชัด ให้ทำตาม repo แล้วบอกผู้ใช้หนึ่งบรรทัด repo ส่วนตัวไม่เดาจากประวัติ commit เก่าว่าเป็นภาษาอังกฤษ
-- **repo ของทีม:** ใช้รูปแบบและภาษาตาม `docs/team-rules.md` (`playbooks/team-work.md`) ถ้ายังไม่มีกติกาเขียนไว้ ให้ตามประวัติ commit ของทีม (`git log --oneline -20`) เพราะคนอื่นต้องอ่าน log เดียวกัน แล้วใส่เป็นคำถามสำหรับ mentor
+- Technical terms may be transliterated; symbol names, paths, and commands stay in their real English.
+- Commit trailers (`Co-Authored-By:`, `Claude-Session:`, `Fixes #12`) stay English in their standard form; never translate.
+- Very small commits (typo, import): a one-line Thai body is enough.
+- Pass multi-line messages via heredoc or `git commit -F <ไฟล์>`, not stacked `-m` flags that lose blank lines.
+- **Exception:** if the repo's `CLAUDE.md`, `CONTRIBUTING.md`, or commitlint explicitly sets a language, follow the repo and tell the user in one line. In personal repos, don't infer English from old commit history.
+- **Team repos:** follow format and language in `docs/team-rules.md` (`playbooks/team-work.md`). If no rule is written yet, follow the team's commit history (`git log --oneline -20`), since others read the same log, and add it as a question for the mentor.

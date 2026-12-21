@@ -1,33 +1,33 @@
 # คู่มือส่งมอบ (handoff manual)
 
-**ทุกงานที่แก้โค้ดระดับกลางและเต็มต้องจบด้วยคู่มือส่งมอบเป็นไฟล์ `.md` ใน repo** ผู้ใช้จะนำไฟล์นี้ไปทำเป็นเอกสารส่งมอบจริงเอง จึงต้องเขียนให้คนที่ไม่ได้อยู่ในแชทอ่านแล้วติดตั้ง ใช้งาน ดูแล และตรวจย้อนได้ ทำหลัง `playbooks/delivery.md` และก่อนรายงานจบงาน งานที่ยังไม่มีคู่มือยังไม่นับว่าเสร็จ
+**Every mid- and full-level code-changing task must end with a handoff manual as a `.md` file in the repo.** The user turns it into the real handoff document, so write it so someone not in the chat can install, use, maintain, and trace it. Do it after `playbooks/delivery.md` and before reporting done. A task without its manual isn't done.
 
-| งาน | ทำอะไร | ไฟล์ |
+| Task | What to do | File |
 | --- | --- | --- |
-| ผ่าน kickoff (ฟีเจอร์ งานใหญ่ รันยาว prototype ที่จะใช้จริง) | ฉบับเต็ม | `docs/handoff/<ชื่องาน>.md` ชื่อเดียวกับไฟล์รีไควร์เมนต์ |
-| ระดับกลางที่ไม่ผ่าน kickoff (แก้บั๊ก รีแฟกเตอร์ performance) | ส่วนที่แก้มีคู่มือแล้ว: แก้หัวข้อที่กระทบในคู่มือนั้น และเพิ่มแถวในประวัติเวอร์ชัน ยังไม่มี: เพิ่มหนึ่งรายการ (วันที่ อาการหรือเป้าหมาย สาเหตุ แก้อะไร ตรวจยังไง ย้อนยังไง) | คู่มือเดิม หรือ `docs/handoff/CHANGELOG.md` ไฟล์เดียว ไม่สร้างไฟล์ใหม่ทุกครั้ง |
-| ระดับเบา | ไม่ต้องทำ ถ้าส่วนที่แก้มีคู่มืออยู่แล้ว เพิ่มหนึ่งแถวใน "ประวัติเวอร์ชัน" ของคู่มือนั้น | — |
-| งานอ่านอย่างเดียว | ไม่ต้องทำ | — |
+| Went through kickoff (feature, large task, long-running, prototype for real use) | Full version | `docs/handoff/<ชื่องาน>.md`, same name as the requirements file |
+| Mid level without kickoff (bug fix, refactor, performance) | Changed part already has a manual: update affected sections in it and add a row to its version history. None yet: add one entry (date, symptom or goal, cause, what changed, how verified, how to roll back) | The existing manual, or a single `docs/handoff/CHANGELOG.md`; don't create a new file each time |
+| Light level | Skip; if the changed part already has a manual, add one row to its "ประวัติเวอร์ชัน" | — |
+| Read-only task | Skip | — |
 
-ผู้ใช้สั่ง "ไม่ต้องทำคู่มือ" ในงานนั้นให้ข้ามได้ งานต่อเนื่องหลายเฟส ให้อัปเดตไฟล์เดิม เพิ่มแถวในประวัติเวอร์ชัน ไม่สร้างไฟล์ใหม่ทุกเฟส
+If the user says "ไม่ต้องทำคู่มือ" for that task, skip it. Multi-phase work: update the same file and add a version-history row; no new file per phase.
 
 ## เขียนแบบประหยัดโควตา
 
-คู่มือประกอบจากหลักฐานที่มีอยู่แล้ว **ห้ามอ่านโค้ดทั้ง repo ใหม่เพื่อเขียนคู่มือ**
+Build the manual from evidence you already have. **Never reread the whole repo to write it.**
 
-1. รวบรวมใน turn เดียว: ไฟล์รีไควร์เมนต์ (ถ้ามี), `git log --oneline <base>..HEAD`, `git diff --stat <base>..HEAD`, decision log หรือ `docs/progress.md` (ถ้ามี), `.env.example` / ไฟล์ config ที่ diff แตะ และ output ของ test/build ที่รันไปแล้วใน session
-2. ส่วนที่ต้องอ่านโค้ด (โครงสร้างระบบ ตัวแปร env) ให้ grep เฉพาะจุด
-3. คำสั่งติดตั้งและรันที่เขียนในคู่มือต้องเคยรันผ่านจริงใน session นี้ ถ้ายังไม่เคย ให้รันหนึ่งครั้ง รันไม่ได้ (เช่น deploy จริง) ให้ติดป้าย *ยังไม่ได้รัน*
-4. งานใหญ่ที่บริบทใกล้เต็ม ให้ส่ง `scout` ย่อ git log และ diff stat แทนการอ่านเอง
+1. Gather in one turn: requirements file (if any), `git log --oneline <base>..HEAD`, `git diff --stat <base>..HEAD`, decision log or `docs/progress.md` (if any), `.env.example` / config files the diff touches, and test/build output already run in the session.
+2. Parts needing code (system structure, env vars): targeted grep only.
+3. Install and run commands in the manual must have actually passed in this session. If not yet, run once. If they can't be run (e.g. real deploy), label *ยังไม่ได้รัน*.
+4. Large task with context near full: dispatch `scout` to summarize git log and diff stat instead of reading yourself.
 
 ## กฎการเขียน
 
-- ภาษาไทยธรรมดา ศัพท์เทคนิคใส่ภาษาอังกฤษในวงเล็บครั้งแรก เขียนให้คนนอกทีมเข้าใจ
-- Markdown ล้วน หัวข้อมีเลขกำกับ ตารางธรรมดา ไม่ใช้ HTML ไม่ใช้ emoji ในหัวข้อ เพื่อให้แปลงเป็น Word/PDF ได้ตรง
-- ทุกข้ออ้างสำคัญมีป้าย *รันแล้ว* *อนุมาน* หรือ *ยังไม่ได้รัน* ห้ามเขียนสิ่งที่ไม่ได้เห็นจริงใน session
-- **ห้ามใส่ความลับ** (API key รหัสผ่าน token ข้อมูลส่วนบุคคล) ใส่แค่ชื่อตัวแปรและบอกว่าเอาค่ามาจากไหน
-- อ้างไฟล์อื่นด้วย path แทนการคัดลอกเนื้อหาซ้ำ (รีไควร์เมนต์ ADR decision log)
-- ใช้คำเดียวกับที่ใช้ในไฟล์รีไควร์เมนต์และหน้าจอจริง
+- Plain Thai; technical terms get English in parentheses on first use. Write for people outside the team.
+- Pure Markdown: numbered headings, plain tables, no HTML, no emoji in headings, so it converts cleanly to Word/PDF.
+- Every important claim is labeled *รันแล้ว*, *อนุมาน*, or *ยังไม่ได้รัน*. Never write anything not actually seen in the session.
+- **No secrets** (API keys, passwords, tokens, personal data): only variable names and where to get the value.
+- Reference other files by path instead of copying content (requirements, ADR, decision log).
+- Use the same terms as the requirements file and the real screens.
 
 ## แม่แบบ
 
@@ -108,7 +108,7 @@
 
 ## ปิดงาน
 
-1. เปลี่ยนสถานะไฟล์รีไควร์เมนต์เป็น "ส่งมอบแล้ว"
-2. commit คู่มือแยก: หัวข้อ `docs(handoff): <task name in English>` body ภาษาไทยหนึ่งบรรทัดบอกว่าคู่มือนี้ใช้ทำอะไร (`playbooks/delivery.md`)
-3. รายงานจบงานบอก path คู่มือ ถ้าสภาพแวดล้อมมีเครื่องมือส่งไฟล์ให้ผู้ใช้ ให้ส่งไฟล์คู่มือด้วย
-4. อ่านคู่มือทวนหนึ่งรอบก่อน commit: ทุก REQ อยู่ในหัวข้อ 2, ไม่มีความลับ, คำสั่งในหัวข้อ 4–5 ตรงกับที่รันจริง
+1. Set the requirements file status to "ส่งมอบแล้ว".
+2. Commit the manual separately: title `docs(handoff): <task name in English>`, one-line Thai body stating what the manual is for (`playbooks/delivery.md`).
+3. The done report states the manual's path. If the environment has a tool for sending files to the user, send the manual file too.
+4. Reread the manual once before committing: every REQ is in section 2, no secrets, commands in sections 4–5 match what was actually run.

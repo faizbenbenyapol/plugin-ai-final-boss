@@ -1,51 +1,51 @@
 # ตั้งโจทย์ร่วม และถามกลับระหว่างทาง
 
-**ผู้ใช้กับ agent ต้องเข้าใจงานตรงกันก่อนลงมือ** ทั้งข้างนอก (ผลที่ผู้ใช้จะเห็น) และข้างใน (โค้ดส่วนไหนจะเปลี่ยน อย่างไร ทำไม) งานจึงเป็นกล่องใส (white box) ไม่ใช่กล่องดำที่ผู้ใช้สั่งแล้วไม่รู้ว่า agent ทำอะไรลงไป เมื่อตกลงกันแล้ว agent ทำงานยาวได้โดยไม่ต้องหยุดถามเรื่องที่ตกลงไว้
+**User and agent must share the same understanding before work starts**, both outside (what the user will see) and inside (which code changes, how, why). The work is a white box, not a black box where the user can't tell what the agent did. Once agreed, the agent may work long without stopping to re-ask agreed points.
 
-ใช้กับ: ฟีเจอร์, งานใหญ่, งานรันยาว, รีแฟกเตอร์ที่เปลี่ยนสิ่งที่ผู้ใช้เห็น, บั๊กที่ "พฤติกรรมที่ถูก" ยังไม่ชัด และคำขอที่ตีความได้หลายแบบ
+Use for: features, large work, long runs, refactors that change what the user sees, bugs where the "correct behavior" is unclear, and requests with multiple readings.
 
-ข้ามได้: งานเบา, บั๊กที่พฤติกรรมที่ถูกชัดอยู่แล้ว (test หรือสเปกบอกไว้), งานอ่านอย่างเดียว และเมื่อผู้ใช้สั่ง "ตัดสินใจเองได้"
+Skip for: light work, bugs whose correct behavior is already clear (a test or spec states it), read-only work, and when the user says "ตัดสินใจเองได้".
 
 ## คำขอกำกวม
 
-ถ้าคำอธิบายของผู้ใช้อาจหมายถึงปัญหาได้มากกว่าหนึ่งแบบ ก่อนถามรอบแรกให้ลิสต์ปัญหาที่เป็นไปได้ 2–3 แบบ แต่ละแบบบอก **ชื่อเรียกที่คนในวงการใช้** หนึ่งคำ และ **สัญญาณที่แยกมันออกจากแบบอื่น** แล้วบอกว่าเราคิดว่าเป็นแบบไหนและทำไม ผู้ใช้จะได้คำที่ใช้สั่งงานต่อได้แม่นขึ้น และคำถามรอบแรกจะตรงจุด (ดัดแปลงจาก `/reframe` ของ pstack 0.15.47)
+If the user's description could mean more than one problem, before the first question round list 2–3 possible problems, each with **the industry term** for it (one term) and **the signal that distinguishes it from the others**, then say which one we think it is and why. The user gains a precise term for future requests, and the first round hits the point. (Adapted from pstack 0.15.47 `/reframe`.)
 
 ## ขั้น
 
-1. **สำรวจก่อนถาม** อ่านโค้ดส่วนที่เกี่ยวแบบแคบ เพื่อถามเฉพาะสิ่งที่โค้ดตอบไม่ได้ ห้ามถามสิ่งที่หาเองได้ (ภาษา framework มี test ไหม ใครเรียกฟังก์ชันนี้)
+1. **Explore before asking.** Read the relevant code narrowly so you ask only what code can't answer. Never ask what you can find yourself (language, framework, whether tests exist, who calls this function).
 
-2. **ทวนความเข้าใจ** เขียน "ผมเข้าใจว่า" ด้วยภาษาธรรมดา: ทำเพื่อใคร เสร็จแล้วผู้ใช้จะเห็นอะไร และส่วนของระบบที่จะแตะ (ไฟล์ละหนึ่งบรรทัดว่ามีหน้าที่อะไร) ส่วนนี้ใช้แทน "แผนที่งาน" ของ learn-while-building ได้
+2. **Restate understanding.** Write "ผมเข้าใจว่า" in plain language: who it's for, what the user will see when done, and the parts of the system to be touched (one line per file stating its role). This can replace learn-while-building's "แผนที่งาน".
 
-3. **ถามเป็นรอบ** เรียงตามต้นทุนถ้าเดาผิด เรื่องที่แก้ทีหลังแพงถามก่อน ครอบคลุมหมวดเหล่านี้เท่าที่งานมีเรื่องเปิด:
-   - **เป้าหมายและผู้ใช้:** ใครใช้ ใช้ตอนไหน ปัญหาจริงคืออะไร
-   - **ขอบเขต:** ทำอะไร ไม่ทำอะไรในรอบนี้ ฟีเจอร์ย่อยที่เราคิดว่าควรมีแต่ผู้ใช้ไม่ได้พูด ต้องถามว่า "อันนี้ทำด้วยไหม" ทุกข้อ
-   - **พฤติกรรมและกรณีขอบ:** ค่าว่าง ค่าผิดรูป ข้อมูลซ้ำ ทำพร้อมกัน error แล้วผู้ใช้เห็นอะไร
-   - **ข้อมูลและกฎธุรกิจ:** ตัวเลข การปัดเศษ สิทธิ์ เงิน เวลาและเขตเวลา
-   - **ข้อจำกัด:** library ที่ห้ามหรือต้องใช้ ความเร็ว ความเข้ากันได้กับของเดิม
-   - **เกณฑ์เสร็จ:** ผู้ใช้จะตรวจยังไงว่าเสร็จ (ขั้นตอนที่กดหรือคำสั่งที่รัน)
-   - **วิธีทำงาน:** ให้ถามระหว่างทาง หรือทำยาวแล้วสรุปทีเดียว อยากเห็น checkpoint ตรงไหน
+3. **Ask in rounds**, ordered by cost of guessing wrong: things expensive to fix later go first. Cover these categories as far as the work has open points:
+   - **Goal and users:** who uses it, when, what the real problem is
+   - **Scope:** what's in and out this round. Every sub-feature we think is needed but the user didn't mention must be asked as "อันนี้ทำด้วยไหม"
+   - **Behavior and edge cases:** empty values, malformed values, duplicates, concurrency, what the user sees on error
+   - **Data and business rules:** numbers, rounding, permissions, money, time and time zones
+   - **Constraints:** forbidden/required libraries, speed, backward compatibility
+   - **Done criteria:** how the user will verify it's done (steps to click or commands to run)
+   - **Working style:** ask along the way, or run long and summarize once; where they want checkpoints
 
-   ทุกคำถามมี 3 ส่วน ผู้ใช้จึงตอบได้เร็วและเรียนไปด้วย:
-   - **ทำไมต้องถาม:** ถ้าเลือกผิด จะเกิดอะไร
-   - **ตัวเลือก 2–4 ข้อ** พร้อมข้อแลกเปลี่ยนสั้น ๆ
-   - **คำแนะนำของเรา** เป็นตัวเลือกแรก พร้อมเหตุผล
+   Every question has 3 parts, so the user answers fast and learns:
+   - **Why ask:** what happens if chosen wrong
+   - **2–4 options** with short trade-offs
+   - **Our recommendation** as the first option, with reason
 
-   มีเครื่องมือถามแบบตัวเลือก (เช่น AskUserQuestion) ให้ใช้ ครั้งละไม่เกิน 4 ข้อ เกินให้แบ่งรอบ ผู้ใช้ตอบ "ตามที่แนะนำ" แปลว่ารับค่าแนะนำทุกข้อที่ยังไม่ได้ตอบ
+   If a multiple-choice tool exists (e.g. AskUserQuestion), use it, max 4 questions per call; split into rounds if more. User answering "ตามที่แนะนำ" means accept the recommendation for every unanswered question.
 
-   **ถามเป็นต้นไม้การตัดสินใจ (design tree)** ผู้ใช้ต้องการให้เก็บรีไควร์เมนต์ละเอียดที่สุด: การตัดสินใจหนึ่งข้อแตกเป็นข้อย่อยที่ขึ้นกับมัน แต่ละรอบให้ถามเฉพาะ **แนวหน้า (frontier)** คือข้อที่ข้อก่อนหน้าตอบครบแล้ว ข้อที่คำตอบขึ้นกับข้อที่ยังเปิดในรอบเดียวกันให้รอรอบหลัง รวมคำถามทั้งแนวหน้าไว้ในข้อความเดียวต่อรอบ เพราะทุกรอบส่งบริบททั้งหมดซ้ำ ผู้ใช้ตอบแล้วคำนวณแนวหน้าใหม่ **ระดับกลางไม่เกิน 2 รอบ** เรื่องที่เหลือจดในหัวข้อ "คำถามที่ยังเปิด" พร้อมคำแนะนำให้ผู้ใช้แก้ในไฟล์ได้ **งานใหญ่หรือโปรเจกต์ใหม่** ถามต่อจนแนวหน้าว่าง คือทุกกิ่งถูกตัดสินหรือถูกจดเป็นสมมติฐานอย่างเปิดเผย ไม่มีข้อไหนถูกเดาเงียบ ๆ เรื่องที่เป็น **ข้อเท็จจริง** (โค้ดทำอะไร library รองรับไหม) เป็นหน้าที่เราหาเอง ส่วน **การตัดสินใจ** เป็นของผู้ใช้ ถ้าไม่ใช้ AskUserQuestion ให้ใช้รูปแบบนี้ และเขียนให้คำว่า "ใช่" แปลว่ารับคำแนะนำ:
+   **Ask as a design tree.** The user wants requirements captured in maximum detail: one decision branches into dependent sub-decisions. Each round ask only the **frontier**: questions whose prerequisites are fully answered. Questions depending on one still open in the same round wait for a later round. Put the whole frontier in one message per round, because every round resends the full context. After answers, recompute the frontier. **Medium work: max 2 rounds**; record the rest under "คำถามที่ยังเปิด" with recommendations the user can edit in the file. **Large work or new project:** keep asking until the frontier is empty, i.e. every branch is decided or openly recorded as an assumption; nothing is silently guessed. **Facts** (what code does, whether a library supports X) are ours to find; **decisions** belong to the user. Without AskUserQuestion use this format, written so "ใช่" means accept the recommendation:
 
    ```
    **Q1 – <หัวข้อ>**: <คำถาม ทำไมต้องถาม ตัวเลือก>
    แนะนำ: <คำตอบที่แนะนำ + เหตุผลหนึ่งบรรทัด>
    ```
 
-   **ลึกแค่ไหนดู "ความเจ็บที่คาดไว้" = โอกาสที่ต้องแก้ × แก้แล้วเจ็บแค่ไหน** ไม่ใช่ถามทุกอย่างเท่ากัน สีปุ่มผิดแก้แป๊บเดียว ให้เราเลือกแล้วจดเป็นสมมติฐาน ส่วนเรื่องที่ผิดแล้วต้องย้ายข้อมูลหรือแก้ทุกผู้เรียก (schema ฐานข้อมูล รูปข้อมูลที่เก็บถาวร API ที่คนอื่นเรียก กฎเงินหรือสิทธิ์) ต้องตกลงให้ชัดก่อนเขียนบรรทัดแรก เพราะถ้าไม่ตัดสินตอนวางแผน ก็ต้องไปตัดสินตอนรีวิว ซึ่งเปลี่ยนใจแพงที่สุด วางแผนเกินก็เสียเหมือนกัน: งานที่สั่งรอบเดียวจบและย้อนง่าย ไม่ต้องทำแผนหลายชั้น
+   **Depth follows "expected pain" = probability of needing a fix × pain of fixing**, not equal depth for everything. A wrong button color is a quick fix: choose it ourselves and record as an assumption. Anything that, if wrong, forces data migration or changing every caller (DB schema, persisted data shape, APIs others call, money or permission rules) must be clearly agreed before the first line is written, because what isn't decided at planning gets decided at review, where changing course costs most. Over-planning is also waste: one-shot, easily reversible work needs no multi-layer plan.
 
-   **แสดงแทนบรรยาย** คำถามเรื่องสิ่งที่ผู้ใช้จะเห็นหรือรูปของระบบ ให้โชว์ภาพแทนกำแพงตัวหนังสือ: mockup หน้าจอคร่าว ๆ (inline visual หรือ HTML ทิ้ง) ตารางเทียบตัวเลือก หรือแผนภาพการไหลของข้อมูล คนเข้าใจภาพเร็วกว่าอ่านสเปกหลายหน้า ภาพเป็นตัวช่วยตัดสิน ข้อตกลงตัวจริงยังอยู่ในไฟล์รีไควร์เมนต์
+   **Show, don't describe.** For questions about what the user sees or the system's shape, show a visual instead of a wall of text: a rough screen mockup (inline visual or throwaway HTML), an option comparison table, or a data-flow diagram. Visuals aid the decision; the real agreement stays in the requirements file.
 
-   **หยุดถาม** เมื่อแนวหน้าเหลือแต่เรื่องที่เดาผิดแล้วแก้ง่ายและไม่เปลี่ยนสิ่งที่ผู้ใช้เห็น เรื่องพวกนั้นตัดสินเองแล้วจดเป็นสมมติฐาน ห้ามถามเพื่อโยนการตัดสินใจทางเทคนิคที่เราควรรู้ดีกว่า งานที่มีหน้าจอให้ถามหมวด UX ตาม `plugin-kill-generic-ui` ขั้น 0 ในรอบเดียวกันด้วย
+   **Stop asking** when the frontier holds only things that are easy to fix if guessed wrong and don't change what the user sees. Decide those ourselves and record as assumptions. Never ask just to offload technical decisions we should know better. For work with a UI, also ask the UX category per `plugin-kill-generic-ui` step 0 in the same round.
 
-4. **เขียนไฟล์รีไควร์เมนต์ลง repo** ทุกงานที่ผ่าน kickoff (ยกเว้นบั๊กที่ถามแค่ว่าพฤติกรรมที่ถูกคืออะไร และคำขอกำกวมที่ถามข้อเดียวแล้วชัด ซึ่งเขียนข้อตกลงในแชทพอ) ให้เขียน `docs/requirements/<ชื่องาน>.md` ตาม `references/requirements-template.md` (ระดับกลางใช้ฉบับย่อ งานใหญ่ใช้ฉบับเต็ม) สถานะ "ร่าง" แล้วส่งให้ผู้ใช้อ่าน ไฟล์นี้แทน `docs/specs/` เดิม (repo ที่มี `docs/specs/` อยู่แล้วให้ใช้ที่เดิม) และในแชทสรุปเป็นข้อตกลงงานสั้น ๆ ตามนี้:
+4. **Write the requirements file into the repo.** Every task through kickoff (except bugs where we only asked what the correct behavior is, and ambiguous requests settled by one question — those just state the agreement in chat) writes `docs/requirements/<ชื่องาน>.md` per `references/requirements-template.md` (medium: short version; large: full version), status "ร่าง", and sends it to the user to read. This file replaces the old `docs/specs/` (repos that already have `docs/specs/` keep using it). In chat, summarize as a short agreement:
 
    ```
    **ข้อตกลงงาน: <ชื่องาน>**
@@ -61,20 +61,20 @@
    - สมมติฐานที่ใช้: <...>
    ```
 
-   ข้อตกลงในแชทเป็นแค่สรุป ตัวจริงคือไฟล์ ถ้าสองที่ขัดกันให้ยึดไฟล์
+   The chat agreement is only a summary; the file is authoritative. If they conflict, the file wins.
 
-5. **วางแผนโมเดล** เติมคอลัมน์ "โมเดลที่แนะนำ" ในตารางแผนตาม `references/model-routing.md` แล้วบอกผู้ใช้หนึ่งบรรทัดว่าขั้นไหนควรสลับ `/model` และจุดไหน `/clear` ได้
+5. **Plan models.** Fill the "โมเดลที่แนะนำ" column in the plan table per `references/model-routing.md`, then tell the user in one line which steps should switch `/model` and where `/clear` is fine.
 
-6. **รอยืนยันหนึ่งครั้ง แล้วลงมือยาว** ผู้ใช้อยู่: รอคำตอบก่อนแก้ไฟล์แรก ได้ยืนยันแล้วเปลี่ยนสถานะไฟล์เป็น "ยืนยันแล้ว (<วันที่>)" และ commit ไฟล์นี้เป็น commit แรกของงาน ผู้ใช้ไม่อยู่ (scheduled task หรือบอกว่าจะกลับมาดู): ใช้ค่าแนะนำทุกข้อ คงสถานะ "ร่าง" ติดป้าย **รอยืนยัน** ไว้บนสุดของรายงาน แล้วทำต่อเฉพาะส่วนที่ย้อนได้
+6. **Wait for one confirmation, then work long.** User present: wait for the answer before editing the first file. Once confirmed, set the file status to "ยืนยันแล้ว (<วันที่>)" and commit this file as the task's first commit. User absent (scheduled task, or said they'll check back): use all recommendations, keep status "ร่าง", put a **รอยืนยัน** label at the top of the report, and continue only with reversible parts.
 
 ## ด่านตรวจรีไควร์เมนต์ (ระหว่างทำ)
 
-ไฟล์รีไควร์เมนต์คือสิ่งที่ใช้เทียบตลอดงาน ไม่ใช่เอกสารที่เขียนแล้วทิ้ง ทำแบบประหยัด: grep เฉพาะแถว `REQ-`/`EDGE-` ที่ slice นี้ครอบคลุม ไม่อ่านไฟล์ทั้งไฟล์ซ้ำ
+The requirements file is the reference for the whole task, not write-once-and-forget. Be economical: grep only the `REQ-`/`EDGE-` rows this slice covers; don't re-read the whole file.
 
-- **ก่อนเริ่มแต่ละ slice:** อ่านแถวที่ slice ครอบคลุมตามตารางแผน
-- **หลังจบแต่ละ slice:** เทียบผลจริงกับเกณฑ์ยอมรับทีละข้อ ผ่าน / ไม่ผ่าน / สรุปไม่ได้ พร้อมหลักฐาน และรัน test ของ REQ ที่ผ่านไปแล้วซึ่ง slice นี้แตะ ข้อที่เคยผ่านแล้วกลับพังนับเป็น "ไม่ผ่าน" ของ slice นี้
-- **ก่อนรายงานจบ:** เดินครบทุก REQ และ EDGE ข้อที่ไม่มีหลักฐานห้ามนับว่าเสร็จ
-- **เจอว่าทำตามไฟล์ไม่ได้ ไม่ควรทำ หรือกำลังจะทำต่างจากไฟล์** (ทางเทคนิคไม่ไหว ข้อขัดกันเอง เจอทางที่ดีกว่า หรือผู้ใช้สั่งเพิ่มกลางทาง) **หยุดส่วนที่เกี่ยวแล้วถามก่อนเสมอ** ห้ามเปลี่ยนแล้วค่อยบอก ใช้รูปแบบคำขอเปลี่ยน:
+- **Before each slice:** read the rows the slice covers per the plan table.
+- **After each slice:** check actual results against each acceptance criterion: ผ่าน / ไม่ผ่าน / สรุปไม่ได้, with evidence. Re-run tests of already-passed REQs this slice touches; a previously passing item that now breaks counts as "ไม่ผ่าน" for this slice.
+- **Before the final report:** walk every REQ and EDGE; an item without evidence must not count as done.
+- **If you find the file can't be followed, shouldn't be, or you're about to deviate from it** (technically infeasible, self-contradiction, a better approach found, or the user adds something mid-way): **always stop the affected part and ask first.** Never change then tell. Use the change-request format:
 
   ```
   **คำขอเปลี่ยน CR-<เลข>** กระทบ: REQ-3
@@ -84,41 +84,41 @@
   แนะนำ: <...>
   ```
 
-  งานส่วนที่ไม่ขึ้นกับคำตอบทำต่อได้ ผู้ใช้อนุมัติแล้วแก้ไฟล์ เพิ่มแถวใน "ประวัติการเปลี่ยน" และ commit พร้อมโค้ดที่เกี่ยว ผู้ใช้ไม่อยู่: ทำตามไฟล์เดิมถ้ายังทำได้ ไม่งั้นเลือกทางที่ย้อนได้แล้วจด CR เป็น "รอยืนยัน"
-- **เรื่องเทคนิคที่ย้อนได้และไม่เปลี่ยนสิ่งที่ผู้ใช้เห็น** (อยู่ในหัวข้อ "ผมตัดสินเองได้") ไม่ต้องออก CR แต่ถ้ามันทำให้ตารางแผนเปลี่ยน ให้แก้ตารางแผนใน commit เดียวกัน
+  Work independent of the answer may continue. After user approval: edit the file, add a row to "ประวัติการเปลี่ยน", and commit with the related code. User absent: follow the original file if still possible; otherwise pick the reversible option and record the CR as "รอยืนยัน".
+- **Reversible technical matters that don't change what the user sees** (under "ผมตัดสินเองได้") need no CR, but if they change the plan table, update the table in the same commit.
 
 ## ระหว่างทำ: ถามกลับเมื่อไม่แน่ใจ
 
-แยกความไม่แน่ใจเป็น 3 แบบก่อนตัดสินว่าจะถามไหม:
+Classify the uncertainty into 3 kinds before deciding whether to ask:
 
 | แบบ | ตัวอย่าง | ทำ |
 | --- | --- | --- |
-| หาเองได้ | ฟังก์ชันนี้ใครเรียก library ทำแบบนี้จริงไหม | อ่านหรือรันเอง ห้ามถาม |
-| เทคนิคที่ย้อนได้ และผู้ใช้ไม่เห็นความต่าง | ชื่อตัวแปร แยกไฟล์ไหน ใช้ Map หรือ object | ตัดสินเอง แล้วอธิบายเหตุผลในบล็อกสอน |
-| ผู้ใช้ต้องตัดสิน | พฤติกรรมที่ข้อตกลงไม่ได้พูดถึง เพิ่มหรือตัดฟีเจอร์ กฎธุรกิจ หน้าตาและการใช้งาน สถาปัตยกรรม หรือเจอว่าข้อตกลงเดิมผิด | ถาม ห้ามเดา |
+| Findable yourself | who calls this function; does the library really do this | Read or run it yourself; never ask |
+| Reversible technical, user sees no difference | variable names, file split, Map vs object | Decide yourself, explain reasoning in the teaching block |
+| User must decide | behavior the agreement doesn't cover, adding/cutting features, business rules, look and usability, architecture, or finding the agreement is wrong | Ask; never guess |
 
-- **ถามแบบเดียวกับขั้น 3:** ทำไมต้องถาม ตัวเลือก และคำแนะนำ พร้อมบอกว่าเจออะไรถึงต้องถาม
-- **ผู้ใช้อยู่:** ถามทันที งานส่วนที่ไม่ขึ้นกับคำตอบทำต่อได้ ส่วนที่ขึ้นกับคำตอบให้รอ
-- **ผู้ใช้ไม่อยู่:** เลือกทางที่ปลอดภัยและย้อนได้ที่สุด จดเป็น "สมมติฐานรอยืนยัน" ลง decision log (`references/decision-log.md`) แล้วทำต่อ รายงานไว้บนสุดตอนจบ
-- **เจองานที่น่าทำแต่อยู่นอกข้อตกลง** ห้ามทำเงียบ ๆ ถามว่า "อันนี้ทำด้วยไหม" ถ้าผู้ใช้อยู่ ไม่งั้นเขียนเป็นข้อเสนอท้ายรายงาน
-- **ข้อตกลงเปลี่ยน** ผ่านคำขอเปลี่ยน (หัวข้อ "ด่านตรวจรีไควร์เมนต์") เสมอ ห้ามแก้ไฟล์รีไควร์เมนต์ก่อนผู้ใช้อนุมัติ
-- **งานยาว** ส่ง checkpoint สั้น ๆ ตามจุดที่ตกลงไว้: ทำอะไรเสร็จ ตัดสินอะไรไปเอง ต่อไปจะทำอะไร
+- **Ask the same way as step 3:** why ask, options, recommendation, plus what you found that prompted the question.
+- **User present:** ask immediately; continue work independent of the answer; dependent work waits.
+- **User absent:** choose the safest, most reversible path, record it as "สมมติฐานรอยืนยัน" in the decision log (`references/decision-log.md`), continue, and report it at the top at the end.
+- **Found worthwhile work outside the agreement:** never do it silently. Ask "อันนี้ทำด้วยไหม" if the user is present; otherwise write it as a proposal at the end of the report.
+- **Agreement changes** always go through a change request (section "ด่านตรวจรีไควร์เมนต์"). Never edit the requirements file before user approval.
+- **Long work:** send short checkpoints at the agreed points: what's done, what you decided yourself, what's next.
 
 ## ระดับการถาม
 
 | ผู้ใช้พูด | ผล |
 | --- | --- |
-| "ถามละเอียด" (ค่าเริ่มต้น) | ตามไฟล์นี้ทั้งหมด |
-| "ตัดสินใจเองได้" | ข้ามขั้น 3 ใช้ค่าแนะนำแล้วเขียนข้อตกลงให้อ่านก่อนเริ่ม ระหว่างทางถามเฉพาะก่อนเปิด PR หรือ merge (SKILL.md ข้อ 5) และเรื่องที่ทำให้ข้อตกลงผิด ที่เหลือจดเป็นสมมติฐาน |
+| "ถามละเอียด" (default) | Follow this whole file |
+| "ตัดสินใจเองได้" | Skip step 3; use recommendations and write the agreement for the user to read before starting. Along the way ask only before opening a PR or merging (SKILL.md item 5) and about things that make the agreement wrong; record the rest as assumptions |
 
-ถ้าผู้ใช้บอกให้จำ ให้บันทึกในโปรไฟล์ผู้เรียน (`ระดับการถาม:`)
+If the user asks you to remember, save it in the learner profile (`ระดับการถาม:`).
 
 ## รายงานจบงาน
 
-เพิ่มหัวข้อ **ใครตัดสินอะไร** ในรายงาน:
+Add a **ใครตัดสินอะไร** section to the report:
 - ผู้ใช้ตัดสิน: <ข้อที่ตอบในขั้น 3 หรือระหว่างทาง>
 - ผมตัดสินเอง: <เรื่อง + เหตุผลหนึ่งบรรทัด>
 
-สมมติฐานที่ยังรอยืนยันอยู่ในหัวข้อ "เรื่องที่รอคุณ" ของ `references/reporting.md` ที่เดียว
+Assumptions still awaiting confirmation go only in the "เรื่องที่รอคุณ" section of `references/reporting.md`.
 
-และสรุป REQ/EDGE เป็นตัวเลข (ผ่าน x/y) พร้อมรายการข้อที่ไม่ผ่านหรือสรุปไม่ได้ ตารางทีละข้อเขียนในคู่มือส่งมอบหัวข้อ 2 ไม่ต้องพิมพ์ซ้ำในแชท แล้วเปลี่ยนสถานะไฟล์เป็น "ส่งมอบแล้ว" เมื่อทำคู่มือส่งมอบ (`playbooks/handoff.md`) เสร็จ
+Also summarize REQ/EDGE as a count (ผ่าน x/y) with a list of items that are ไม่ผ่าน or สรุปไม่ได้. The per-item table goes in section 2 of the handoff guide; don't repeat it in chat. Set the file status to "ส่งมอบแล้ว" when the handoff guide (`playbooks/handoff.md`) is done.

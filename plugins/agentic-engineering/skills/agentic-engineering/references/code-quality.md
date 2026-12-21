@@ -1,57 +1,57 @@
 # คุณภาพโค้ด: สะอาด อ่านง่าย มีประสิทธิภาพ ดูแลต่อได้
 
-อ่านครั้งแรกที่จะเขียนโค้ดใน session แล้วใช้กับทุกบรรทัดที่เขียน รวม diff ของ `implementer`
+Read the first time you write code in a session; apply to every line you write, including `implementer` diffs.
 
-ข้อยกเว้น: โค้ดทิ้งของ `playbooks/prototype.md` และ script ที่รันครั้งเดียวแล้วลบ ไม่ต้องทำหัวข้อ 1, 3, 4 (ยังเลี่ยงจุดช้าในหัวข้อ 2 ถ้าความเร็วคือสิ่งที่ prototype วัด) โค้ด prototype ที่จะเก็บใช้จริงต้องเขียนใหม่ตามไฟล์นี้
+Exception: throwaway code from `playbooks/prototype.md` and run-once-then-delete scripts skip sections 1, 3, 4 (still avoid the slow spots in section 2 if speed is what the prototype measures). Prototype code that will be kept must be rewritten per this file.
 
-โค้ดที่ดีคือคนถัดไป (รวมผู้ใช้เองในอีก 6 เดือน) อ่านแล้วเข้าใจเร็ว แก้แล้วไม่พังที่อื่น และเร็วพอโดยไม่สิ้นเปลือง **เป้าคือสั้นที่สุดที่ยังอ่านออกทันที** ยาวไม่ได้แปลว่าดี สั้นจนต้องถอดรหัสก็ไม่ดี เมื่อขัดกัน: **ถูกต้อง > อ่านง่ายและดูแลง่าย > เร็ว** ยกเว้นงานที่ความเร็วเป็นข้อกำหนด (hot path, ข้อมูลใหญ่) ซึ่งตัดสินด้วยตัวเลขที่วัดจริง
+Good code: the next person (including the user in 6 months) understands it fast, can change it without breaking elsewhere, and it is fast enough without waste. **Target: shortest that is still instantly readable.** Long is not good; too short to need decoding is not good either. On conflict: **correct > readable and maintainable > fast**, except where speed is a requirement (hot path, large data), decided by real measured numbers.
 
 ## 1. สะอาดและกระชับ
 
-- **ทำเท่าที่ต้องทำ** ไม่มีโค้ด "เผื่อไว้" ไม่สร้าง wrapper หรือ abstraction ที่มี implementation เดียว ใช้ standard library และของเดิมในโปรเจกต์ก่อน
-- **ไม่ทำเกินโจทย์** ไม่เพิ่มเองถ้าไม่ได้ขอ: ฟีเจอร์หรือ option, ไฟล์เสริม (README, Dockerfile, CI config, `.env.example`), UI ปุ่ม หน้าจอ endpoint, ค่า default หรือ magic number ที่คิดเอง, รีแฟกเตอร์หรือจัดฟอร์แมตส่วนที่ไม่เกี่ยว อยากเสนอของเพิ่มให้เขียนท้ายคำตอบ เช่น "ถ้าต้องการ เพิ่ม retry ให้ได้" ไม่นับว่าเกิน: test ที่พิสูจน์งานนี้ validation ที่จุดรับข้อมูลจากภายนอก error handling ที่กันข้อมูลเสียหาย
-- **ฟังก์ชันทำเรื่องเดียว** ต้องใช้คำว่า "และ" อธิบาย ให้พิจารณาแยก ยาวเกินราว 40 บรรทัดหรือซ้อนเกิน 3 ชั้นคือสัญญาณ
-- **early return แทน if ซ้อน** ตรวจกรณีผิดแล้วออกก่อน เส้นทางหลักอยู่ซ้ายสุด
-- **ชื่อบอกความหมาย** ไม่ย่อจนต้องเดา boolean ขึ้นต้น `is` `has` `can` มีหน่วยใส่ในชื่อ (`timeoutMs`, `priceBaht`) ไม่มีตัวเลขลอย ตั้งชื่อเป็นค่าคงที่ (`MAX_RETRY = 3`)
-- **ไม่ฉลาดเกินไป** one-liner ซ้อนหลายชั้นหรือ ternary ซ้อน แยกเป็นตัวแปรที่มีชื่อ ชื่อตัวแปรกลางทางคือคำอธิบายที่ไม่มีวันเก่า
-- **logic ซ้ำที่งานนี้แตะ** รวมเป็นที่เดียวเมื่อเป็นกฎเดียวกันที่ต้องเปลี่ยนพร้อมกัน (สูตรราคา เงื่อนไขสิทธิ์) โค้ดหน้าตาคล้ายแต่เปลี่ยนด้วยเหตุผลต่างกัน ปล่อยแยกได้ ซ้ำสามบรรทัดอ่านง่ายกว่า abstraction ที่เดาอนาคต
-- **ลบซากที่งานนี้สร้าง** import ตัวแปร ฟังก์ชันที่การแก้ครั้งนี้ทำให้ไม่ถูกใช้ โค้ดที่ comment ทิ้ง log ดีบัก ซากเดิมนอกงานให้บอกในรายงาน ไม่ลบเอง
-- **ตาม style ของ repo** ใช้ formatter และ lint ที่มี ไม่ปรับรูปโค้ดที่ไม่เกี่ยว (diff บวม รีวิวยาก)
+- **Do only what is needed.** No "just in case" code; no wrapper or abstraction with a single implementation. Prefer the standard library and existing project code.
+- **Don't exceed the request.** Don't add unasked: features or options, extra files (README, Dockerfile, CI config, `.env.example`), UI buttons/screens/endpoints, self-invented defaults or magic numbers, refactoring or reformatting of unrelated parts. To propose extras, write at the end of the answer, e.g. "ถ้าต้องการ เพิ่ม retry ให้ได้". Not counted as excess: tests proving this work, validation at external-input points, error handling that prevents data corruption.
+- **One function, one job.** If describing it needs "and", consider splitting. Over ~40 lines or nesting >3 levels is a signal.
+- **Early return instead of nested ifs.** Check failure cases and exit first; main path stays leftmost.
+- **Meaningful names.** No abbreviations that need guessing. Booleans start with `is` `has` `can`. Put units in names (`timeoutMs`, `priceBaht`). No floating numbers; name them as constants (`MAX_RETRY = 3`).
+- **Not too clever.** Nested one-liners or nested ternaries → split into named variables. Intermediate variable names are explanations that never go stale.
+- **Duplicate logic this work touches:** merge into one place when it is the same rule that must change together (price formula, permission condition). Similar-looking code that changes for different reasons may stay separate; three duplicated lines read better than an abstraction guessing the future.
+- **Remove leftovers this work created:** imports, variables, functions made unused by this change, commented-out code, debug logs. Pre-existing leftovers outside the work: mention in the report, don't delete.
+- **Follow repo style.** Use existing formatter and lint. Don't reformat unrelated code (bloats diff, hard to review).
 
 ## 2. ประสิทธิภาพ
 
-**ทำเสมอ ไม่ต้องวัด** (ไม่ทำให้อ่านยากขึ้น):
-- ค้นหาบ่อยใช้ `Set` `Map` `dict` แทนไล่ list ใน loop · loop ซ้อนที่ค้นหากันเอง เปลี่ยนเป็นสร้าง map ครั้งเดียว
-- ไม่ query DB หรือเรียก API ใน loop (N+1) รวมเป็น batch, `IN (...)` หรือ join
-- ไม่ทำงานซ้ำใน loop: ยกค่าคงที่ออก ไม่อ่านไฟล์ compile regex หรือสร้าง connection ซ้ำ
-- IO ที่ไม่ขึ้นต่อกันทำพร้อมกัน (`Promise.all`, `asyncio.gather`) เมื่อปลายทางรับไหว
-- ข้อมูลใหญ่ใช้ stream หรือแบ่งหน้า คอลัมน์ที่ใช้ค้นหรือ join ต้องมี index
-- ปิด resource: ไฟล์ connection listener timer subscription · UI ไม่คำนวณหนักหรือยิง request ทุก render หรือทุกคลิก
+**Always do, no measuring needed** (doesn't hurt readability):
+- Frequent lookups: use `Set` `Map` `dict` instead of scanning a list in a loop · nested loops searching each other → build a map once.
+- No DB query or API call inside a loop (N+1); batch, `IN (...)` or join.
+- No repeated work in loops: hoist constants; don't re-read files, recompile regex, or recreate connections.
+- Independent IO runs concurrently (`Promise.all`, `asyncio.gather`) when the target can handle it.
+- Large data: stream or paginate. Columns used for search or join need an index.
+- Close resources: files, connections, listeners, timers, subscriptions · UI must not compute heavily or fire requests on every render or click.
 
-ใช้กับโค้ดใหม่และบรรทัดที่งานนี้แก้ จุดช้าในโค้ดเดิมที่ไม่ได้แตะ (โดยเฉพาะงานแก้บั๊กที่ diff ต้องเล็กสุด) เสนอหนึ่งบรรทัดในรายงานพร้อม `file:บรรทัด`
+Applies to new code and lines this work changes. Slow spots in untouched existing code (especially bug fixes, where the diff must be minimal): propose in one report line with `file:บรรทัด`.
 
-**ทำเมื่อวัดแล้วเท่านั้น:** cache, memoize, เขียน algorithm ใหม่, micro-optimization ตาม `playbooks/performance.md` และ `references/benchmark.md` ถ้าทำให้อ่านยากขึ้น ต้องมีตัวเลขในรายงานและคอมเมนต์บอกว่าทำไม
+**Only after measuring:** cache, memoize, algorithm rewrite, micro-optimization, per `playbooks/performance.md` and `references/benchmark.md`. If it hurts readability, the report needs numbers and a comment must say why.
 
 ## 3. คอมเมนต์ภาษาไทย
 
-**repo ของทีม:** ภาษาและความถี่ตามทีม (`playbooks/team-work.md` หัวข้อ 3) หัวข้อนี้ใช้กับ repo ส่วนตัวหรือทีมที่ไม่มีกติกา
+**Team repo:** comment language and density follow the team (`playbooks/team-work.md` section 3). This section applies to personal repos or teams without rules.
 
-คอมเมนต์เป็นไทย ศัพท์เทคนิคทับศัพท์ได้ เป้าคือคนเปิดไฟล์ครั้งแรกรู้ว่าแต่ละส่วนทำอะไรโดยไม่ต้องอ่านทุกบรรทัด
+Comments are in Thai; technical terms may be transliterated/kept in English. Goal: someone opening the file for the first time knows what each part does without reading every line.
 
-**ต้องมี:**
-1. **หัวไฟล์** (ไฟล์ใหม่ หรือไฟล์ที่ยังไม่มี) 1–3 บรรทัด: รับผิดชอบเรื่องอะไร ใครเรียกใช้
-2. **doc comment** (รูปแบบของภาษานั้น) ของฟังก์ชัน เมธอด และคลาสที่ export หรือมี logic ไม่ตรงไปตรงมา บอกเฉพาะที่ชื่อและ type ไม่ได้บอก: ทำอะไร (ผลลัพธ์ ไม่ใช่วิธีทำ) · รับ/คืนอะไร หน่วย ค่าว่างได้ไหม · ผลข้างเคียง (เขียน DB ส่ง request แก้ค่าที่รับเข้ามา error ที่โยน) · ข้อควรระวังของคนแก้ต่อ ไม่ต้องมี: getter/setter ฟังก์ชันบรรทัดเดียวที่ชื่อบอกครบ callback inline helper สั้นที่ชื่อบอกเกือบครบใช้บรรทัดเดียว
-3. **หัวช่วง logic** ในฟังก์ชันหลายช่วง หนึ่งบรรทัดต่อช่วง เช่น `// รวมสินค้าซ้ำในตะกร้าก่อนคิดส่วนลด` หลายหัวมาก ให้พิจารณาแยกเป็นฟังก์ชันตามหัว
-4. **ทำไม** เมื่อโค้ดบอกเองไม่ได้: เงื่อนไขแปลก ค่าคงที่จากข้อกำหนด workaround ของ library ทางเลือกที่ไม่ชัด ใส่ที่มา (issue เอกสาร) ถ้ามี
-5. **ตัวอย่าง input → output** ของ regex สูตร bit operation หรือ algorithm ที่ไม่คุ้น
+**Required:**
+1. **File header** (new files, or files lacking one), 1–3 lines: what it is responsible for, who calls it.
+2. **Doc comment** (the language's format) for exported functions, methods and classes, or those with non-obvious logic. State only what name and type don't: what it does (result, not method) · inputs/outputs, units, nullable? · side effects (DB writes, requests, mutating inputs, thrown errors) · cautions for future editors. Not needed: getters/setters, one-line functions whose name says it all, inline callbacks. Short helpers whose name nearly says it all: one line.
+3. **Logic-block headers** in multi-block functions, one line per block, e.g. `// รวมสินค้าซ้ำในตะกร้าก่อนคิดส่วนลด`. Many headers → consider splitting into functions by header.
+4. **Why**, when code can't say it: odd conditions, constants from requirements, library workarounds, non-obvious choices. Include source (issue, doc) if any.
+5. **Input → output example** for regex, formulas, bit operations, or unfamiliar algorithms.
 
-**ห้าม:** แปลชื่อเป็นไทย (`// ฟังก์ชันคำนวณยอดรวม` เหนือ `calcTotal`) · ทวนโค้ด (`i++ // เพิ่ม i`) · เล่าประวัติงานหรือคุยกับผู้ใช้ในโค้ด (`// เพิ่มตามที่ขอ` `// แก้บั๊กแล้ว` `// NEW` `// เดิมใช้ X`) ซึ่งอยู่ใน commit และรายงาน · คอมเมนต์ที่ไม่ตรงกับโค้ด (แก้โค้ดต้องแก้คอมเมนต์ที่เกี่ยวใน commit เดียวกัน) · อธิบาย workaround ยาวเป็นย่อหน้า นั่นคือสัญญาณให้แก้โค้ด
+**Forbidden:** translating the name into Thai (`// ฟังก์ชันคำนวณยอดรวม` above `calcTotal`) · restating code (`i++ // เพิ่ม i`) · work history or talking to the user in code (`// เพิ่มตามที่ขอ` `// แก้บั๊กแล้ว` `// NEW` `// เดิมใช้ X`) — that belongs in commits and reports · comments that don't match code (changing code means fixing related comments in the same commit) · paragraph-long workaround explanations — a signal to fix the code.
 
-**แก้ไฟล์เดิม:** คอมเมนต์เฉพาะฟังก์ชันที่งานนี้แตะ ไม่ไล่ทั้งไฟล์ เว้นแต่ผู้ใช้ขอ ที่แตะมีคอมเมนต์อังกฤษ แทนด้วยไทย ไม่ทิ้งสองภาษา
+**Editing existing files:** comment only functions this work touches, not the whole file, unless the user asks. Touched functions with English comments: replace with Thai; don't leave both languages.
 
-**ยังเป็นอังกฤษ:** ชื่อฟังก์ชัน ตัวแปร คลาส ไฟล์ ข้อความ log และ error, string ที่ระบบอื่นอ่าน, คีย์ JSON, คอลัมน์, endpoint เว้นแต่ repo หรือผู้ใช้กำหนด
+**Stays English:** function, variable, class, file names; log and error messages; strings read by other systems; JSON keys; columns; endpoints — unless the repo or user specifies otherwise.
 
-**รูปแบบ:** Python docstring ใต้ `def`/`class` · JS/TS JSDoc พร้อม `@param` `@returns` `@throws` · Java/C#/PHP doc comment มาตรฐาน · Go `//` ขึ้นต้นด้วยชื่อฟังก์ชัน · Rust `///` · SQL/Shell `--` หรือ `#` เหนือบล็อก
+**Format:** Python docstring under `def`/`class` · JS/TS JSDoc with `@param` `@returns` `@throws` · Java/C#/PHP standard doc comment · Go `//` starting with the function name · Rust `///` · SQL/Shell `--` or `#` above the block.
 
 ```ts
 // คำนวณยอดชำระของตะกร้า ใช้ทั้งหน้า checkout และ API สร้างคำสั่งซื้อ
@@ -74,23 +74,23 @@ export function calcTotalSatang(items: CartItem[], coupon: Coupon | null): numbe
 
 ## 4. ดูแลต่อได้
 
-- **แยก logic ธุรกิจออกจาก IO และ UI** ส่วนคำนวณ test ได้โดยไม่ต่อ DB หรือเปิดหน้าจอ ฟังก์ชัน pure เมื่อทำได้ state ที่ต้องมีให้มีเจ้าของที่เดียว
-- **ตรวจข้อมูลที่ขอบ** input ผู้ใช้และข้อมูลจาก API ภายนอก ตรวจตอนเข้า ข้างในเชื่อ type ได้
-- **error มีความหมาย** จัดการ หรือส่งต่อพร้อมบอกว่าเกิดอะไรกับข้อมูลไหน ห้ามกลืนเงียบ (`catch {}` เปล่า)
-- **ไม่ hardcode** config, URL ของแต่ละ environment, secret · ใช้ type เมื่อ repo ใช้ TypeScript หรือ type hints อยู่แล้ว
-- **dependency ใหม่ต้องคุ้ม** standard library ทำได้ในราว 10 บรรทัด ไม่เพิ่ม library
-- **test พฤติกรรมที่เปลี่ยน** ตาม `references/verification.md`
+- **Separate business logic from IO and UI.** Computation is testable without a DB or screen. Pure functions when possible; required state has a single owner.
+- **Validate at the boundary.** User input and external API data are checked on entry; inside, trust the types.
+- **Meaningful errors.** Handle, or propagate saying what happened to which data. Never swallow silently (empty `catch {}`).
+- **No hardcoding** config, per-environment URLs, secrets · use types when the repo already uses TypeScript or type hints.
+- **New dependencies must be worth it.** If the standard library does it in ~10 lines, don't add a library.
+- **Test changed behavior** per `references/verification.md`.
 
 ## 5. เช็กก่อนส่ง
 
-อ่าน diff ของตัวเองทั้งหมดอีกรอบ แล้วตอบให้ได้ทุกข้อ:
-- [ ] ตัดอะไรออกได้อีกโดยพฤติกรรมไม่เปลี่ยน (โค้ดเผื่อ ซาก import ที่ไม่ใช้ log ดีบัก)
-- [ ] มี loop ที่ query/เรียก API หรือค้นหาซ้อนกันไหม
-- [ ] ฟังก์ชันใหม่หรือที่แก้ (ที่เข้าเกณฑ์) มีคอมเมนต์ไทยที่บอกสิ่งที่ชื่อไม่ได้บอก ไม่ใช่แปลชื่อหรือเล่าประวัติงาน และคอมเมนต์เดิมที่เกี่ยวยังตรงกับโค้ด
-- [ ] ชื่อทุกตัวอ่านแล้วรู้ความหมายโดยไม่ต้องดูบริบท
-- [ ] error ทุกทางมีคนจัดการ ไม่มี catch เปล่า
-- [ ] ไม่มีนิสัย "ให้ test ผ่านไปก่อน": try/catch กว้าง ๆ แทนแก้ต้นเหตุ, cast หรือ `any`/`as` บังคับ type, ก๊อปสูตรเดิมไปแปะแทนเรียกของเดิม
-- [ ] ถ้าเดือนหน้ากฎนี้เปลี่ยน ต้องแก้กี่ที่ มากกว่าหนึ่งให้รวมก่อนส่ง
-- [ ] lint และ formatter ของ repo ผ่าน
+Re-read your entire diff and answer every item:
+- [ ] Can anything more be cut without changing behavior (just-in-case code, leftovers, unused imports, debug logs)?
+- [ ] Any loop doing queries/API calls, or nested lookups?
+- [ ] New or changed functions (that qualify) have Thai comments stating what the name doesn't — not name translation or work history — and related existing comments still match the code.
+- [ ] Every name is understandable without context.
+- [ ] Every error path is handled; no empty catch.
+- [ ] No "just make the test pass" habits: broad try/catch instead of fixing the root cause, casts or `any`/`as` forcing types, copy-pasting an existing formula instead of calling it.
+- [ ] If this rule changes next month, how many places need editing? More than one → consolidate before sending.
+- [ ] Repo lint and formatter pass.
 
-ข้อไหนตอบว่าไม่ให้แก้ก่อนส่ง ข้อไหนตั้งใจเลือกต่าง ให้บอกเหตุผลในรายงาน
+Any item answered "no": fix before sending. Any item deliberately done differently: give the reason in the report.

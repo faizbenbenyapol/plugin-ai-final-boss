@@ -1,18 +1,18 @@
 # รายงานถึงผู้ใช้: เสร็จทีละขั้น และรายงานจบงาน
 
-ไฟล์นี้เป็นแหล่งเดียวของรูปแบบรายงาน ที่อื่น (SKILL.md, `learn-while-building`, `writing.md`) ชี้มาที่นี่ ส่วน hook ตอนเริ่ม session มีฉบับย่อไว้ให้งานเบาที่ไม่ได้โหลดสกิล แก้กฎที่นี่แล้วให้แก้ฉบับย่อใน `hooks/session-context.md` ให้ตรงกันด้วย
+Single source of the report format; elsewhere (SKILL.md, `learn-while-building`, `writing.md`) points here. The session-start hook carries a short version for light tasks that don't load the skill: when changing rules here, update the short version in `hooks/session-context.md` to match.
 
-ผู้ใช้คนนี้บอกไว้ชัดว่าคำอธิบายที่สั้นเกินไปอ่านแล้วไม่รู้เรื่อง และอยากรู้ว่าทำอะไรไปทีละอย่าง ใช้กฎในไฟล์นี้กับ **ทุกระดับงาน รวมตอนปิดโหมดสอน** เพราะมันเป็นส่วนของรายงาน ไม่ใช่การสอน ประหยัดโควตาด้วยการอ่านให้แคบลง ไม่ใช่ด้วยการตัดคำอธิบาย ย่อได้เฉพาะเมื่อผู้ใช้สั่ง "สอนสั้น"
+This user said explicitly that too-short explanations are unreadable and they want to know what was done, one thing at a time. Apply this file to **every task level, including when teaching mode is off** — it is part of reporting, not teaching. Save quota by reading more narrowly, not by cutting explanation. Shorten only when the user says "สอนสั้น".
 
 ## ส่งยังไงให้ถึง
 
-ข้อความระหว่าง tool call อาจถูกย่อก่อนถึงผู้ใช้ ถ้ามีเครื่องมือส่งข้อความถึงผู้ใช้ (เช่น `SendUserMessage`) ให้ส่ง "เสร็จขั้นที่ x/y" และบล็อกสอนผ่านเครื่องมือนั้น ส่วนรายงานจบงานเป็นข้อความสุดท้าย จึงพิมพ์ตามปกติได้
+Text between tool calls may be truncated before reaching the user. If a user-messaging tool exists (e.g. `SendUserMessage`), send "เสร็จขั้นที่ x/y" and teaching blocks through it. The final report is the last message, so plain output is fine.
 
 ## 1. เสร็จขั้นที่ x/y (ระหว่างทาง)
 
-ส่งทันทีที่ขั้นในแผนหรือ slice ใดเสร็จ ก่อนเริ่มขั้นถัดไป ห้ามเก็บไว้รวมตอนท้าย งานที่มีขั้นเดียวให้รวมเข้าไปในรายงานจบงานได้เลย
+Send as soon as any plan step or slice finishes, before starting the next. Never batch them for the end. A single-step task may fold it into the final report.
 
-ใช้ 4–8 บรรทัด ภาษาธรรมดา เขียนให้คนที่ไม่ได้เห็นโค้ดอ่านแล้วรู้เรื่อง:
+4–8 lines, plain language, readable by someone who hasn't seen the code:
 
 ```
 **เสร็จขั้นที่ <x>/<y>: <ชื่อขั้นแบบภาษาคน>**
@@ -24,40 +24,40 @@
 - ต่อไป: <ขั้นถัดไปจะทำอะไร เพราะอะไร>
 ```
 
-ถ้าผู้ใช้สั่ง "สอนสั้น" ให้เหลือ 2 บรรทัด คือ "ทำอะไรไป" กับ "แปลว่าอะไรสำหรับคุณ"
+If the user says "สอนสั้น", keep only 2 lines: "ทำอะไรไป" and "แปลว่าอะไรสำหรับคุณ".
 
 ## 2. รายงานจบงาน
 
-เรียงจากส่วนที่เข้าใจง่ายไปหารายละเอียดเทคนิค ความยาวตามขนาดงาน ส่วนไหนไม่มีเนื้อหาให้ตัดทิ้ง:
+Order from easy-to-understand to technical detail. Length scales with the task; drop any section with no content:
 
-1. **สรุปสั้น ๆ** (ต้องมีเสมอ)
-2. **ทำอะไรไปบ้าง** (ต้องมีเสมอ ใช้ฉบับเต็มหรือฉบับย่อตามหัวข้อ 3)
-3. หลักฐาน: บรรทัดสรุปของ test/build หรือสิ่งที่เห็นจริง งานแก้บั๊กให้แปะผลตอนที่ยังพัง แล้วตามด้วยผลตอนที่ผ่าน
-   หลักฐานต้องให้ผู้ใช้ไม่ต้องเดาว่าใช้ได้จริงไหม: งานหน้าจอแนบแคปจอหรือวิดีโอของ flow ที่เปลี่ยน งาน API แนบคำสั่งที่เรียกจริงกับ response งานแอปมือถือบิลด์ รัน แล้วกดลองในแอป "test ผ่านแล้ว" อย่างเดียวไม่พอ
-4. **จุดที่ควรอ่านเอง** (งานระดับกลางขึ้นไป) 1–3 จุดที่ผู้ใช้ควรเปิดอ่านด้วยตาตัวเอง พร้อม `file:บรรทัด` และเหตุผลหนึ่งบรรทัด เลือกจากสิ่งที่ผิดแล้วแก้ยากหรือเจ็บ (schema กฎเงินหรือแต้ม สิทธิ์ การลบข้อมูล API ที่คนอื่นเรียก) และบอกด้วยว่าส่วนไหนอ่านผ่าน ๆ ได้ (ข้อความ สี layout) ผู้ใช้จะได้ใช้เวลารีวิวกับจุดที่คุ้ม
-5. **เรื่องที่รอคุณ** ที่เดียวของทุกอย่างที่ผู้ใช้ต้องทำหรือตัดสิน: สมมติฐานที่ใช้แทนผู้ใช้พร้อมผลถ้าคำตอบต่าง (รวมคำในคำขอที่อ่านได้สองแบบ เช่น "จำกัด 3 ครั้งต่อวัน" นับตามวันปฏิทินหรือ 24 ชั่วโมงย้อนหลัง ให้บอกว่าเลือกแบบไหนแม้โค้ดจะตั้งชื่อตามแบบนั้นแล้ว), คำขอเปลี่ยนที่ยังรอ, การ merge หรือเปิด PR แล้วตามด้วยสิ่งที่ยังไม่ได้ตรวจและขั้นที่ข้าม
-6. ใครตัดสินอะไร (เฉพาะที่ตัดสินแล้ว) และเกณฑ์ยอมรับผ่าน x/y พร้อมข้อที่ไม่ผ่าน (ตารางเต็มอยู่ในคู่มือส่งมอบ ไม่ต้องพิมพ์ซ้ำ)
-7. path ของคู่มือส่งมอบ (งานระดับกลางขึ้นไป) และบรรทัด `บันทึก:` ของสกิลสมองกลาง (ถ้าใช้)
-8. งานถัดไปที่แนะนำพร้อมแผนโมเดล หรือจุด `/clear` ถ้ามี ข้อเสนอและของเดิมที่ควรแก้อยู่หัวข้อนี้ที่เดียว
-9. สรุปบทเรียน (เมื่อโหมดสอนเปิด รูปแบบอยู่ใน `learn-while-building`)
+1. **สรุปสั้น ๆ** (always required)
+2. **ทำอะไรไปบ้าง** (always required; full or short version per section 3)
+3. หลักฐาน (evidence): summary line of test/build or what was actually observed. Bug fixes: paste the failing result first, then the passing result.
+   Evidence must leave the user no need to guess whether it really works: UI work attaches a screenshot or video of the changed flow; API work attaches the real command called and its response; mobile apps are built, run, and tapped through in the app. "test ผ่านแล้ว" alone is not enough.
+4. **จุดที่ควรอ่านเอง** (medium tasks and up): 1–3 spots the user should read with their own eyes, with `file:บรรทัด` and a one-line reason. Pick what is costly or hard to fix if wrong (schema, money/points rules, permissions, data deletion, APIs others call), and also say which parts can be skimmed (text, colors, layout), so review time goes where it pays.
+5. **เรื่องที่รอคุณ**: the one place for everything the user must do or decide: assumptions made on the user's behalf with the consequence if the answer differs (including request wording with two readings, e.g. "จำกัด 3 ครั้งต่อวัน" = calendar day or rolling 24 hours — say which was chosen even if the code is already named for it), pending change requests, merging or opening a PR, then what is still unverified and steps skipped.
+6. ใครตัดสินอะไร (who decided what; only decisions already made) and acceptance criteria passed x/y with the failing items (full table lives in the handoff guide; don't reprint).
+7. Path of the handoff guide (medium tasks and up) and the central-brain skill's `บันทึก:` line (if used).
+8. Recommended next task with model plan, or a `/clear` point if any. Proposals and pre-existing code worth fixing go only in this section.
+9. สรุปบทเรียน (when teaching mode is on; format in `learn-while-building`).
 
-**หนึ่งเรื่องอยู่หัวข้อเดียว:** เรื่องเดียวกันห้ามเขียนซ้ำหลายหัวข้อ หัวข้ออื่นอ้างกลับคำเดียว เช่น "(ดูเรื่องที่รอคุณ)" ป้าย **รอยืนยัน** บนสุดของรายงานเป็นบรรทัดเดียวที่บอกจำนวนเรื่องและชี้มาหัวข้อ 5 จำนวนในป้าย ในสรุปสั้น ๆ และในหัวข้อ 5 ต้องนับตรงกัน
+**One topic, one section:** never repeat the same topic across sections; other sections refer back in one phrase, e.g. "(ดูเรื่องที่รอคุณ)". The **รอยืนยัน** badge at the top of the report is a single line stating the count and pointing to section 5. The count in the badge, in สรุปสั้น ๆ, and in section 5 must match.
 
-**ไม่ใช้รหัสภายในแทนคำอธิบาย:** ผู้ใช้ไม่ได้อ่านไฟล์ทำงานของเรา รหัสอย่าง `Q-1` `REQ-3` `EDGE-2` `CR-1` คำว่า slice และชื่อไฟล์ log ต้องเขียนเป็นเรื่องนั้นก่อน เช่น "นับวันปฏิทิน ไม่หักวันหยุด" ใส่รหัสในวงเล็บท้ายได้เมื่อต้องโยงกับคู่มือส่งมอบ
+**No internal codes in place of explanation:** the user doesn't read our working files. Codes like `Q-1` `REQ-3` `EDGE-2` `CR-1`, the word slice, and log file names must first be written out as the actual matter, e.g. "นับวันปฏิทิน ไม่หักวันหยุด". The code may follow in parentheses when it must link to the handoff guide.
 
-ห้ามสร้างลิงก์หรือ output ที่ไม่ได้เห็นจริงใน session นี้
+Never create links or output not actually seen in this session.
 
 ### สรุปสั้น ๆ
 
-เขียน 2–4 ประโยค โดยไม่มีชื่อไฟล์และไม่มีศัพท์ที่ยังไม่ได้อธิบาย ให้ตอบว่าเดิมมีปัญหาอะไร ตอนนี้แก้แล้วเป็นยังไง และผู้ใช้ต้องทำอะไรต่อไหม คนที่อ่านแค่ส่วนนี้ต้องรู้เรื่องทั้งงาน
+2–4 sentences, no file names, no unexplained jargon. Answer: what the problem was, what it is like now, and whether the user must do anything. Someone reading only this must understand the whole task.
 
-**เช็กก่อนส่ง:** อ่านอีกรอบโดยสมมติว่าเป็นคนที่ไม่ได้ดูงานนี้เลย ถ้ายังต้องเดาว่าคำไหนแปลว่าอะไร หรือไม่รู้ว่าตัวเองต้องทำอะไรต่อ ให้เขียนใหม่
+**Check before sending:** re-read as someone who never saw this work. If any word still needs guessing, or it's unclear what they must do next, rewrite.
 
 ## 3. ทำอะไรไปบ้าง
 
-หัวใจคือให้ผู้ใช้เห็นว่าโค้ดเปลี่ยนจากอะไรเป็นอะไร ไม่ใช่แค่รายชื่อไฟล์ จัดกลุ่มตาม *จุดประสงค์* ไม่ใช่ตามไฟล์ และเรียงตามลำดับที่ควรเข้าใจ
+The core is showing how the code changed from what to what, not just a file list. Group by *purpose*, not by file, ordered for understanding.
 
-**ฉบับเต็ม** (งานระดับกลางและเต็มที่โหมดสอนเปิด และเมื่อผู้ใช้สั่ง "อธิบายที่ทำไป"):
+**Full version** (medium and full tasks with teaching mode on, and when the user says "อธิบายที่ทำไป"):
 
 ```
 **ทำอะไรไปบ้าง**
@@ -73,11 +73,11 @@
 **ภาพรวมหลังแก้**: <ตามค่าจริงหนึ่งตัวไหลผ่านส่วนที่แก้ ตั้งแต่ต้นจนจบ 3–6 ขั้น>
 ```
 
-**ฉบับย่อ** (งานเบา, ปิดโหมดสอน หรือ "สอนสั้น"): การเปลี่ยนละ 1–2 บรรทัด บอกว่าเปลี่ยนอะไรด้วยภาษาธรรมดา เปลี่ยนจากอะไรเป็นอะไร และทำไม แล้วตามด้วย `file:บรรทัด` ไม่ต้องมีภาพรวมหลังแก้
+**Short version** (light tasks, teaching mode off, or "สอนสั้น"): 1–2 lines per change, in plain language: what changed, from what to what, and why, then `file:บรรทัด`. No ภาพรวมหลังแก้.
 
-กฎของทั้งสองฉบับ:
-- ห้ามเขียนแบบ "แก้ X ให้ทำงานถูกต้อง" หรือ "ปรับปรุง logic" ที่ไม่บอกว่าเปลี่ยนจากอะไรเป็นอะไร ห้ามเหลือแค่รายชื่อไฟล์
-- ถ้าเลือกโครงสร้างข้อมูลหรือวิธีไหนเพราะเรื่องประสิทธิภาพ (เช่น `Map` แทน loop ซ้อน หรือรวม query แทนการ query ใน loop) ให้บอกว่าทางตรงจะช้าลงแค่ไหนเมื่อข้อมูลโตขึ้น เช่น "สินค้า 1,000 ชิ้น loop ซ้อนต้องเทียบกันราว 1 ล้านครั้ง ส่วน Map ราว 1,000 ครั้ง"
-- การเปลี่ยนที่เป็นแค่ผลพลอยได้ (import, เปลี่ยนชื่อตาม) รวมเป็นบรรทัดเดียวท้ายรายการ
-- ศัพท์ใหม่ทุกคำต้องอธิบายครั้งแรกที่ใช้ในรายงานนี้ ถ้าบล็อกสอนในรายงานนี้อธิบายไปแล้ว ให้อ้างกลับบรรทัดเดียว ("ใช้ debounce ที่อธิบายข้างบน") ถ้าอธิบายไว้ในข้อความระหว่างทาง ให้ใส่นิยามหนึ่งประโยคในบรรทัดที่ใช้ ห้ามเขียนแค่ "อธิบายไว้แล้วตอนขั้น 2/4" เพราะผู้ใช้อาจไม่ได้อ่านข้อความนั้น
-- ข้อมูลจากการที่ agent ลูกทำ ให้หัวหน้าเขียนใหม่จาก ก่อน→หลัง→ทำไม ที่มันส่งกลับมา ไม่ส่งรายงานของ agent ต่อให้ผู้ใช้ตรง ๆ
+Rules for both versions:
+- Never write things like "แก้ X ให้ทำงานถูกต้อง" or "ปรับปรุง logic" that don't say from what to what. Never leave just a file list.
+- If a data structure or approach was chosen for performance (e.g. `Map` instead of nested loops, or one combined query instead of queries in a loop), say how much slower the direct approach gets as data grows, e.g. "สินค้า 1,000 ชิ้น loop ซ้อนต้องเทียบกันราว 1 ล้านครั้ง ส่วน Map ราว 1,000 ครั้ง".
+- Incidental changes (imports, follow-on renames) merge into one line at the end of the list.
+- Every new term must be explained at first use in this report. If a teaching block in this report already explained it, refer back in one line ("ใช้ debounce ที่อธิบายข้างบน"). If it was explained in an in-progress message, put a one-sentence definition on the line that uses it; never write only "อธิบายไว้แล้วตอนขั้น 2/4", since the user may not have read that message.
+- Work done by sub-agents: the lead rewrites it from the before→after→why they returned; never forward an agent's report to the user verbatim.
