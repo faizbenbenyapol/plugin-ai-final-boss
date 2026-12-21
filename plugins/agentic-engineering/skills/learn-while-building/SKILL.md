@@ -113,6 +113,6 @@ Write teaching blocks and "เสร็จขั้นที่ x/y" along the w
 
 ## สมุดบทเรียน
 
-When teaching a new concept, add one row to `.learning/concepts.md` (grep first; when first creating `.learning/`, add it to `.git/info/exclude`). After the first task with no profile, create a profile from what you observed; never ask a questionnaire. File formats in `references/templates.md`; folder and storage rules in `references/commands.md` section สมุดบทเรียน. Never store secrets in the notebook.
+When teaching a new concept, add one row to `.learning/concepts.md` (grep first; when first creating `.learning/`, add it to `.git/info/exclude`). After the first task with no profile, create a profile from what you observed; never ask a questionnaire. File formats and storage rules: `references/templates.md`. Never store secrets in the notebook.
 
 Sub-agents don't talk to the user; the lead teaches from their reports (implementer returns before→after→why for each spot). Teaching never skips or reduces agentic-engineering's verification steps.

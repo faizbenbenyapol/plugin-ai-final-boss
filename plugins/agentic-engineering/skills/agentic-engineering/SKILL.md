@@ -3,7 +3,7 @@ name: agentic-engineering
 description: Always reply to the user in Thai. Evidence-based coding workflow across the SDLC, tuned to save Claude Pro quota. Writes detailed requirements to a file in the repo and checks every slice against them; changes need the user's approval first. Ends with a handoff manual .md and a model recommendation per phase. Asks instead of guessing. Picks a playbook per task (investigate, bug fix, feature, refactor, prototype, performance, large task, long run, resume, team/company/internship work). Asks first only before opening a PR, merging, and irreversible actions (deploy, force-push, deleting real data, messaging outsiders); everything else proceeds. Works with the obsidian-brain skill if enabled. Must be called before editing the first file for bug reports, features, refactors, logic changes, or money/auth/data work. Not for changing text, a color, or a single constant.
 ---
 
-# Agentic Engineering (v0.26 ประหยัดโควตา)
+# Agentic Engineering (v0.27 ประหยัดโควตา)
 
 Understand before acting. The human owns architecture, quality, and the call on "done". Follow the SDLC: requirements → design → build → verify → deliver; each phase leaves a file in the repo for the next phase to read.
 
@@ -40,10 +40,10 @@ Context is resent on every request and every tool call is a new request: cut wha
 Light level does only step 1, then acts; no playbook.
 
 1. **Restate and grade:** one-line goal + playbook (item 2) + level, e.g. "แก้บั๊ก ระดับกลาง".
-2. **In the same turn, before editing the first file, read:** the playbook file, `references/code-quality.md` (skip for read-only tasks), and `references/reporting.md` from the top through section 1 (open sections 2–3 when closing). If the `obsidian-brain` skill exists, also read `playbooks/board.md`. Team repo (signals at the top of `playbooks/team-work.md`): also read `playbooks/team-work.md` at every level; if `docs/team-rules.md` doesn't exist yet, do that file's section 1 first.
+2. **In one turn (one batched read, not file by file), before editing the first file, read:** the playbook file, `references/code-quality.md` (skip for read-only tasks), and `references/reporting.md` from the top through section 1 (open sections 2–3 when closing). If the `obsidian-brain` skill exists, also read `playbooks/board.md`. Team repo (signals at the top of `playbooks/team-work.md`): also read `playbooks/team-work.md` at every level; if `docs/team-rules.md` doesn't exist yet, do that file's section 1 first.
 3. **Shared problem statement** for features, large tasks, long runs, requests with several readings, or bugs where the correct behavior is unclear: read `playbooks/kickoff.md` and work until the user confirms `docs/requirements/<ชื่องาน>.md`, then edit the first file.
 4. **Follow the playbook's steps.** Check every slice against the requirements file (if any). If a central brain exists, call it at the moments in `playbooks/board.md`. Send "เสร็จขั้นที่ x/y" after each step per `references/reporting.md`.
-5. **Close:** `playbooks/delivery.md` and `playbooks/handoff.md` (mid level and up), then report per item 6.
+5. **Close:** read in one batched turn `playbooks/delivery.md`, `playbooks/handoff.md` (mid level and up), `references/reporting.md` sections 2–3, and (first notebook entry) `learn-while-building/references/templates.md`; then commit, write the manual, and report per item 6.
 
 If evidence shows what the user asked for isn't the fix, at any step: show the evidence and stop to wait.
 

@@ -111,4 +111,4 @@ Build the manual from evidence you already have. **Never reread the whole repo t
 1. Set the requirements file status to "ส่งมอบแล้ว".
 2. Commit the manual separately: title `docs(handoff): <task name in English>`, one-line Thai body stating what the manual is for (`playbooks/delivery.md`).
 3. The done report states the manual's path. If the environment has a tool for sending files to the user, send the manual file too.
-4. Reread the manual once before committing: every REQ is in section 2, no secrets, commands in sections 4–5 match what was actually run.
+4. Before committing, check the manual text you just wrote (don't reread the file): every REQ is in section 2, no secrets, commands in sections 4–5 match what was actually run.

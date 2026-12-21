@@ -1,5 +1,11 @@
 # แม่แบบสมุดบทเรียน
 
+Storage rules:
+- Create `.learning/` when the first concept needs recording, add it to `.git/info/exclude`, and tell the user in one line.
+- In the cloud, `.learning/` is lost when the VM is reclaimed unless committed; the first time you create it, say they can type "เก็บบันทึก".
+- Update only changed rows. Advance status only with evidence of understanding. Move concepts that reach "คล่อง" to the profile.
+- Never store secrets in the notebook.
+
 ## `~/.claude/learning/profile.md`
 
 In the cloud (`CLAUDE_CODE_REMOTE=true`), store it at `.learning/profile.md` instead. Create it the first time by inferring from what the user says (e.g. "รู้เบสิกแล้ว"), then adjust as evidence accrues. Never ask a questionnaire to fill it in.

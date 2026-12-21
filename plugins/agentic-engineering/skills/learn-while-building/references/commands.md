@@ -17,9 +17,4 @@ Read this file when the user types a command in the table. Depth and on/off comm
 
 ## สมุดบทเรียน
 
-File formats are in `templates.md` (same folder).
-
-- Create `.learning/` when the first concept needs recording, add it to `.git/info/exclude`, and tell the user in one line.
-- In the cloud, `.learning/` is lost when the VM is reclaimed unless committed; the first time you create it, say they can type "เก็บบันทึก".
-- Update only changed rows. Advance status only with evidence of understanding. Move concepts that reach "คล่อง" to the profile.
-- Never store secrets in the notebook.
+File formats and storage rules are in `templates.md` (same folder).
