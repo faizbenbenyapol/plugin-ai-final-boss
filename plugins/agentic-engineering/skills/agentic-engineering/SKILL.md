@@ -3,7 +3,7 @@ name: agentic-engineering
 description: Always reply to the user in Thai. Evidence-based coding workflow across the SDLC, tuned to save Claude Pro quota. Writes detailed requirements to a file in the repo and checks every slice against them; changes need the user's approval first. Ends with a handoff manual .md and a model recommendation per phase. Asks instead of guessing. Picks a playbook per task (investigate, bug fix, feature, refactor, prototype, performance, large task, long run, resume, team/company/internship work). Asks first only before opening a PR, merging, and irreversible actions (deploy, force-push, deleting real data, messaging outsiders); everything else proceeds. Works with the obsidian-brain skill if enabled. Must be called before editing the first file for bug reports, features, refactors, logic changes, or money/auth/data work. Not for changing text, a color, or a single constant.
 ---
 
-# Agentic Engineering (v0.27 ประหยัดโควตา)
+# Agentic Engineering (v0.28 ประหยัดโควตา)
 
 Understand before acting. The human owns architecture, quality, and the call on "done". Follow the SDLC: requirements → design → build → verify → deliver; each phase leaves a file in the repo for the next phase to read.
 
@@ -27,7 +27,8 @@ Context is resent on every request and every tool call is a new request: cut wha
 - **Agents start at 0.** Dispatch only per item 3 (never cite budget to skip `reviewer` at full level). Bake-offs, parallel fan-out and two reviewers only when the user asks.
 - **Load only what's used, when it's needed.** One playbook per task; open references when the item-1 table points there, and read only the section you need. Things loaded early are resent longer. Don't also load `engineering:*`, `frontend-design` or `ponytail` unless the user asks.
 - **Large artifacts stay out of the main session.** Long logs, profiles, heap snapshots, transcripts: have `scout` summarize, or convert to a queryable form first (`playbooks/investigation.md`).
-- **Read narrowly.** grep first, read line ranges, never reread; trim logs with `tail`/`grep`; run related tests first and the full suite once at the end; batch independent tool calls in one turn.
+- **Read narrowly.** grep first, read line ranges, never reread; trim logs with `tail`/`grep`; batch independent tool calls in one turn.
+- **Test runs are the most expensive calls** (they block the turn; a slow suite outweighs all the reading): budget repeat runs per item 4. Never cut verification or probing for new evidence.
 - **Explanations to the user are not where you save.** Never cut teaching or reporting per `references/reporting.md` to save quota unless the user says "สอนสั้น".
 - **Only required files.** Tasks that went through kickoff have a requirements file; mid level and up has a handoff manual. Create no other docs (these two pay for themselves by allowing `/clear` between phases). Task list only for 4+ steps: 3–6 short items, playbook steps before subtasks.
 - **2 fix attempts fail the same gate:** stop and attack the assumption (item 4). No third attempt on the same assumption.
@@ -105,7 +106,13 @@ Details in `references/verification.md`; open it when verification isn't straigh
 - **Confidence labels:** *เดา* (said it myself) · *อนุมาน* (cite `file:บรรทัด` or a chain of reasoning) · *รันแล้ว* (script, test or real app). Label every important claim.
 - **Three verdicts:** ผ่าน / ไม่ผ่าน / สรุปไม่ได้. Never hide a negative result. If results are odd or pass too easily, suspect the check first. A failing test must fail for the expected reason.
 - **Test behavior, not internals.** Broken behavior must go red; internal changes with the same result must stay green.
-- **Don't break what exists.** Every slice runs the tests of existing features it touches. AI is much better at building new things than maintaining old ones.
+- **Don't break what exists.** Every slice runs the test files of existing features it touches. AI is much better at building new things than maintaining old ones.
+- **Budget test runs** (details, slow/flaky/broken suites: `references/verification.md` section งบการรันเทส):
+  - Find the single-file / single-test command first; always non-interactive (no watch mode) and bounded (`timeout` on anything that might hang).
+  - Ladder: targeted test while iterating (fail-fast) → touched test files at slice end → **full suite once**, after the last code edit, before commit and report.
+  - **A run stays valid until the code it covers changes.** Never re-run to confirm, before committing, or to quote in the report/handoff; save each run's summary line as you go and quote it.
+  - Final run fails outside your change: check only those files on the base commit, once (no baseline full run up front). Already red there: note them, judge your change by "no new failures", report them; don't chase them unless in scope.
+  - The budget is for **repeating** a run. A new check that tests a new hypothesis (an edge case, random or real-world inputs, old-vs-new equivalence, a mutation) is new evidence, not a repeat: do it, usually as a fast script, not via the slow suite.
 - **Machines judge before people.** A rule that always judges the same way should become a lint, type or test (`playbooks/correct.md`). Agents can skip instructions in text files; they can't dodge a lint error. AI reviewing AI raises the floor, not the ceiling.
 - **Attack the assumption** after 2 failed fix attempts: write down what both attempts believed; find an observation whose result would differ if that belief were wrong; run it first; fix at the root condition.
 

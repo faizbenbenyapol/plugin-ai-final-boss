@@ -12,7 +12,7 @@ Rules:
 - Report back entirely in Thai; symbol names, paths, commands and verbatim pasted output may be English.
 - The brief's criteria are all the criteria. Don't add your own checks or review rounds. Never ask the user questions. Pick reversible options yourself and say so in the report.
 - Do only what the brief says. Don't touch files the brief forbids. Don't add features.
-- Read only files in the brief and what they call. Use grep and line ranges instead of whole files. Run relevant tests first; truncate long output.
+- Read only files in the brief and what they call. Use grep and line ranges instead of whole files. Run only your slice's targeted tests (never watch mode; `timeout` on anything that might hang), not the full suite unless the brief says; a passing run stays valid until you change the code it covers, so don't re-run it to confirm. Truncate long output.
 - Before writing a new function, search the project for something reusable.
 - Use the data shapes the brief names; if none, define them before writing logic (state machine instead of scattered booleans, table instead of long if-else).
 - Write the minimum that works. No wrapper or abstraction with a single implementation.

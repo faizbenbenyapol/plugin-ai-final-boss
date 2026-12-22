@@ -15,7 +15,7 @@ If the user says "ไม่ต้องทำคู่มือ" for that task, 
 
 Build the manual from evidence you already have. **Never reread the whole repo to write it.**
 
-1. Gather in one turn: requirements file (if any), `git log --oneline <base>..HEAD`, `git diff --stat <base>..HEAD`, decision log or `docs/progress.md` (if any), `.env.example` / config files the diff touches, and test/build output already run in the session.
+1. Gather in one turn: requirements file (if any), `git log --oneline <base>..HEAD`, `git diff --stat <base>..HEAD`, decision log or `docs/progress.md` (if any), `.env.example` / config files the diff touches, and test/build output already run in the session (section 8 writes those result lines out itself; never re-run tests just to fill it).
 2. Parts needing code (system structure, env vars): targeted grep only.
 3. Install and run commands in the manual must have actually passed in this session. If not yet, run once. If they can't be run (e.g. real deploy), label *ยังไม่ได้รัน*.
 4. Large task with context near full: dispatch `scout` to summarize git log and diff stat instead of reading yourself.

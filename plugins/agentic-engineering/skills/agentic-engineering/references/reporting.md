@@ -32,7 +32,7 @@ Order from easy-to-understand to technical detail. Length scales with the task; 
 
 1. **สรุปสั้น ๆ** (always required)
 2. **ทำอะไรไปบ้าง** (always required; full or short version per section 3)
-3. หลักฐาน (evidence): summary line of test/build or what was actually observed. Bug fixes: paste the failing result first, then the passing result.
+3. หลักฐาน (evidence): summary line of test/build or what was actually observed, quoted from runs already made (never re-run just to fill this). Bug fixes: paste the failing result first, then the passing result.
    Evidence must leave the user no need to guess whether it really works: UI work attaches a screenshot or video of the changed flow; API work attaches the real command called and its response; mobile apps are built, run, and tapped through in the app. "test ผ่านแล้ว" alone is not enough.
 4. **จุดที่ควรอ่านเอง** (medium tasks and up): 1–3 spots the user should read with their own eyes, with `file:บรรทัด` and a one-line reason. Pick what is costly or hard to fix if wrong (schema, money/points rules, permissions, data deletion, APIs others call), and also say which parts can be skimmed (text, colors, layout), so review time goes where it pays.
 5. **เรื่องที่รอคุณ**: the one place for everything the user must do or decide: assumptions made on the user's behalf with the consequence if the answer differs (including request wording with two readings, e.g. "จำกัด 3 ครั้งต่อวัน" = calendar day or rolling 24 hours — say which was chosen even if the code is already named for it), pending change requests, merging or opening a PR, then what is still unverified and steps skipped.
