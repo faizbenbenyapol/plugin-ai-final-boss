@@ -41,18 +41,9 @@ Caller-side example, new type/signature file (small work) or module map + types 
 
 ## Red flags
 
-**Shallow module:** large interface hiding little. Signs: callers must coordinate several methods for one job; public options expose internal steps; after learning the interface you must still learn the implementation. A deep module differs from a deep call chain; a deep call chain spreads understanding across layers.
+Known design smells: shallow module, information leakage (including re-exported transport or wire types), modules split by execution order, pass-through methods. These four hurt more when agents edit the code, since each sees only the open file:
 
-**Information leakage:** several modules depend on the same internal decision (data format, policy, protocol detail), so changing it needs coordinated edits in many places. Re-exporting transport or wire types counts. Parse into domain types behind the interface.
-
-**Temporal decomposition:** modules organized by execution order (load, validate, transform, save) instead of the knowledge they own. Usually duplicates the same data format and invariants across several boundaries.
-
-**Pass-through method:** a method forwarding the same arguments to another method of the same shape adds a layer hiding nothing. Delete it, or move the responsibility to a module that can finish the job.
-
-**Split ownership:** more than one module writes the same state or keeps its own copy. An agent editing one writer can't see the others, so rules diverge. Give each piece of state one owner.
-
-**Two ways to do one job:** the design supports several ways to do the same thing. Agents copy whichever they see first, so every way keeps gaining callers. Keep one way; migrate callers and delete the others in the same change.
-
-**Importable internals:** callers can import a module's internals. Agents take the shortest path and import directly, and the internals become part of the interface. Make importing them from outside the module break the build.
-
-**Hand-synced lists:** the same list lives in two or more places; adding an item means editing all of them. An agent seeing one place edits one place. Keep one list and derive the rest; if it can't be derived, make the build fail when the lists disagree.
+- **Split ownership:** more than one module writes the same state or keeps its own copy, so rules diverge. One owner per piece of state.
+- **Two ways to do one job:** agents copy whichever they see first. Keep one; migrate callers and delete the others in the same change.
+- **Importable internals:** agents import them directly and they become the interface. Make that import break the build.
+- **Hand-synced lists:** an agent seeing one copy edits one copy. Keep one and derive the rest, or fail the build when they disagree.

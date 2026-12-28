@@ -20,6 +20,16 @@
 
 **Test behavior, not internals.** Imagine two edits: one breaks behavior (test must go red), one changes internals with the same result (test must stay green). Fix or delete tests that fail either.
 
+**Separate review (full level, or user asks).** Send `reviewer` only the spec and commit range. It must try to break the change and report only findings with command + output proof. The lead re-runs every finding's command before believing it. Self-review or passing tests don't count as separate review.
+
+**Attack the assumption** when 2 fixes still fail at the same gate:
+1. Write in one sentence what both fixes jointly "believe".
+2. Find an observation whose result would differ if that belief were wrong, and run it. Look at the distribution of failures, not just magnitude. Make it a re-runnable script.
+3. Belief wrong → root cause is elsewhere; find what the failures share that the old belief didn't predict. Belief right → ask "why" one level deeper.
+4. Fix by removing the condition that causes it, not by adding a cleanup mechanism.
+
+Never start a new fix round before writing down and testing the assumption.
+
 ## งบการรันเทส
 
 Test runs block the turn, and on a slow suite one run costs more wall time than all the reading. A study of SWE-bench agents (ISSTA 2026, "To Run or Not to Run") found ~9 test runs per task; restricting runs cut time ~50% with no significant drop in fix rate, and 15–34% of validation runs only hit environment errors. Keep every verdict and every check that tests something new (edge cases, random inputs, old-vs-new comparison); cut repeats that can't change a verdict.
@@ -30,13 +40,3 @@ Test runs block the turn, and on a slow suite one run costs more wall time than 
 - **Flaky:** fails then passes with no code change: at most one re-run, label it flaky, report it. **Environment error** (missing dependency, port in use): fix it once or report it; never retry the same command unchanged.
 - **What invalidates a run:** edits to code or tests it covers. Comments, docs, commit messages and the report don't.
 - **Agents:** the brief gives the targeted command and what already passed. `implementer` runs only its slice's tests; `reviewer` runs only what its attacks need. The lead's one final full run is the "ran it ourselves" evidence for everything.
-
-**Separate review (full level, or user asks).** Send `reviewer` only the spec and commit range. It must try to break the change and report only findings with command + output proof. The lead re-runs every finding's command before believing it. Self-review or passing tests don't count as separate review.
-
-**Attack the assumption** when 2 fixes still fail at the same gate:
-1. Write in one sentence what both fixes jointly "believe".
-2. Find an observation whose result would differ if that belief were wrong, and run it. Look at the distribution of failures, not just magnitude. Make it a re-runnable script.
-3. Belief wrong → root cause is elsewhere; find what the failures share that the old belief didn't predict. Belief right → ask "why" one level deeper.
-4. Fix by removing the condition that causes it, not by adding a cleanup mechanism.
-
-Never start a new fix round before writing down and testing the assumption.
