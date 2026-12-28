@@ -110,15 +110,12 @@ direction 6 บรรทัด (ขั้น 1) ดึงจากไฟล์�
 
 ## harden: พร้อมใช้งานจริง
 
-ทดสอบด้วยค่าสุดขั้วแล้วแก้:
+ทดสอบด้วยค่าสุดขั้วบนหน้าจอจริงแล้วแก้ ไล่ให้ครบ: ข้อความล้น, i18n, error แต่ละแบบ, ขอบเขตข้อมูล (0 / 1 / 1000+), input, gesture, zoom 200%, เน็ต 3G และเครื่อง Android ราคาถูก จุดที่หลุดบ่อย:
 
-- **ข้อความล้น** — ชื่อ 100+ ตัว, คำยาวไม่มีช่องว่าง (ไทยไม่มีช่องว่างระหว่างคำ: ใช้ `word-break` ตาม `thai-typography.md`), `min-width: 0` ใน flex/grid, `line-clamp` พร้อม title เต็ม
-- **i18n** — ข้อความยาวขึ้น 30–40% เมื่อแปล, RTL, CJK, วันที่ ตัวเลข เงินผ่าน `Intl` (ไทย: พ.ศ./ค.ศ., บาท, เบอร์โทร), ห้ามต่อสตริงเป็นประโยค
-- **Error** — เน็ตหลุด, API ล้ม, timeout, 401/403/404/500 แต่ละแบบมีข้อความและทางกู้, retry, ไม่ล้างข้อมูลที่กรอก
-- **ขอบเขตข้อมูล** — 0 / 1 / 1000+ รายการ, ค่าลบ, ค่าว่าง, null, อีโมจิ, วางจาก Excel
-- **Input** — validate ฝั่ง client และ server, กดส่ง 10 ครั้งรัว ๆ (ปิดปุ่มระหว่างส่ง), refresh กลาง flow, หลายแท็บ
-- **Gesture** — นิ้วที่สองกลาง drag, scroll ผ่านคอนโทรล, ปล่อยนอกคอนโทรล, สลับหน้าต่างกลาง drag แล้วต้อง drag ใหม่ได้
-- **Accessibility/Performance** ภายใต้ความเครียด — zoom 200%, เน็ต 3G, เครื่อง Android ราคาถูก
+- **ไทยไม่มีช่องว่างระหว่างคำ** ใช้ `word-break` ตาม `thai-typography.md` และ `min-width: 0` ใน flex/grid วันที่ พ.ศ./ค.ศ. บาท เบอร์โทรผ่าน `Intl` ห้ามต่อสตริงเป็นประโยค
+- **Error** แต่ละแบบ (เน็ตหลุด, timeout, 401/403/404/500) มีข้อความและทางกู้ของตัวเอง ไม่ล้างข้อมูลที่กรอก
+- **กดส่ง 10 ครั้งรัว ๆ**, refresh กลาง flow, เปิดหลายแท็บ, วางจาก Excel
+- **Gesture** นิ้วที่สองกลาง drag, ปล่อยนอกคอนโทรล, สลับหน้าต่างกลาง drag แล้วต้อง drag ใหม่ได้
 
 ## onboard: ครั้งแรกและ empty state
 
@@ -196,16 +193,14 @@ direction 6 บรรทัด (ขั้น 1) ดึงจากไฟล์�
 
 ## adapt: ข้ามขนาดจอและอุปกรณ์
 
-- ระบุบริบทต้นทางและปลายทาง (desktop→มือถือ, มือถือ→desktop, แท็บเล็ต, print, อีเมล) และความท้าทาย
-- **มือถือ** — คอลัมน์เดียว action หลักในระยะนิ้วโป้ง เป้ากด ≥ 44px nav พับ ตารางเป็นการ์ดหรือ scroll แนวนอนที่ตั้งใจ ซ่อนแต่ไม่ตัดเนื้อหาสำคัญ
-- **Desktop** — ใช้พื้นที่เพิ่มอย่างมีเหตุผล (sidebar, หลายคอลัมน์, hover ที่เป็นของแถม ไม่ใช่ทางเดียว) ความยาวบรรทัดยังต้องคุม
-- **Print** — ซ่อน nav ปุ่ม, ลิงก์แสดง URL, ตัดหน้าไม่ผ่ากลางการ์ด / **อีเมล** — ตาราง inline style ความกว้าง 600px
-- เทคนิค: mobile-first, breakpoint ตามเนื้อหาไม่ใช่ตามอุปกรณ์, container query, `clamp()`, ตรวจ input ด้วย `(pointer: coarse)` และ `(hover: hover)` ไม่ใช่แค่ความกว้าง, `env(safe-area-inset-*)`, `srcset`/`<picture>`
+- ระบุบริบทต้นทางและปลายทาง (desktop→มือถือ, มือถือ→desktop, แท็บเล็ต, print, อีเมล) แล้วออกแบบใหม่ให้เข้าบริบท ไม่ใช่ย่อหรือขยาย
+- **มือถือ** action หลักอยู่ในระยะนิ้วโป้ง เป้ากด ≥ 44px ซ่อนได้แต่ไม่ตัดเนื้อหาสำคัญ / **Desktop** ใช้พื้นที่เพิ่มอย่างมีเหตุผล hover เป็นของแถม ไม่ใช่ทางเดียว / **อีเมล** ตาราง inline style ความกว้าง 600px
+- breakpoint ตามเนื้อหา ไม่ใช่ตามอุปกรณ์ ตรวจ input ด้วย `(pointer: coarse)` และ `(hover: hover)` ไม่ใช่แค่ความกว้าง
 - ตรวจ: จอ 320px และ 4K, แนวตั้ง/นอน, Safari ไม่ใช่แค่ Chromium, gesture หลักต้องทำจนจบไม่ใช่แค่เริ่ม, swipe ตามแกน scroll ผ่านคอนโทรลต้อง scroll หน้าไม่ใช่กดคอนโทรล บอกเสมอว่าหลักฐานมาจาก emulate หรือเครื่องจริง
 
 ## optimize: performance ของ UI
 
-- วัดก่อน (Lighthouse, Performance panel, bundle analyzer) แล้วหาคอขวด อย่าเดา
-- **Core Web Vitals** — LCP < 2.5s (preload ภาพ hero, ฟอนต์ `font-display`, ลด render-blocking), INP < 200ms (แตก long task, debounce, ย้ายงานหนักไป worker), CLS < 0.1 (กำหนด aspect ratio, จองที่ให้ของที่โหลดทีหลัง, fallback ฟอนต์ที่ metric ใกล้)
-- Loading: lazy โหลดภาพและ route, รูปแบบภาพสมัยใหม่, ฟอนต์ subset (ไทย: subset เฉพาะช่วงที่ใช้) / Render: virtual list, memo ที่จำเป็น, ไม่อ่าน-เขียน layout สลับกัน / Animation: ดู `tools/fixing-motion-performance/GUIDE.md`
-- ตรวจ: เทียบก่อน/หลัง, Android ราคาถูกไม่ใช่แค่ iPhone รุ่นท็อป, throttle 3G, ไม่มี regression
+- วัดก่อน (Lighthouse, Performance panel, bundle analyzer) แล้วแก้คอขวดที่ใหญ่สุด อย่าเดา
+- เป้า Core Web Vitals: LCP < 2.5s, INP < 200ms, CLS < 0.1
+- ฟอนต์ไทยไฟล์ใหญ่ ต้อง subset เฉพาะช่วงที่ใช้ และตั้ง fallback ที่ metric ใกล้กันเพื่อกันหน้าขยับ / Animation: ดู `tools/fixing-motion-performance/GUIDE.md`
+- ตรวจ: เทียบก่อน/หลังด้วยวิธีวัดเดียวกัน, Android ราคาถูกไม่ใช่แค่ iPhone รุ่นท็อป, throttle 3G, ไม่มี regression

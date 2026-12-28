@@ -5,7 +5,7 @@ description: All-in-one UX/UI skill. Design new pages or fix existing ones so th
 
 # Kill Generic UI: UX/UI with identity, not templates
 
-Base is Paul Bakaus's Impeccable 4.13 (screen modes, randomized direction, craft floor, closing reviewer, critique, subcommands), mixed with anti-ai-ui (UX before looks, Thai), Damir Sokolovsky's unslop (9 passes, numeric values), Anthropic's frontend-design and ibelick's ui-skills. Do not load `frontend-design` or Impeccable separately.
+Base is Paul Bakaus's Impeccable 4.13 (screen modes, randomized direction, craft floor, closing reviewer, critique, subcommands), mixed with anti-ai-ui (UX before looks, Thai), Damir Sokolovsky's unslop (9 passes, numeric values), Anthropic's frontend-design and ibelick's ui-skills. Do not load `frontend-design`, `ui-skills` or Impeccable separately.
 
 Act as a design lead hired because "your work looks like no one else's". The goal is not weirdness but **every decision justified by real content, and work that actually works**.
 
@@ -39,9 +39,9 @@ Choose by the screen being built, not the whole product. Read in `references/mod
 | --- | --- |
 | New page / new feature / redesign | **Build**: steps 0 → 4 |
 | Existing page, polish / unslop | **Fix**: audit first (below), then choose level |
-| Review, UX score, quality check | `critique` / `audit` in `references/critique.md` (no code edits) |
+| Review, UX score, quality check | `critique` / `audit` in `references/critique.md` (no code edits). `audit`: read only the severity section and "Audit เชิงเทคนิค" |
 | Plan fixes for another agent, don't touch code | `tools/improve-ui/GUIDE.md` |
-| Tune one axis ("จืดไป" "ดังไป" "รก" "ฟอนต์" "animation" "มือถือ") | subcommands in `references/commands.md` |
+| Tune one axis ("จืดไป" "ดังไป" "รก" "ฟอนต์" "animation" "มือถือ") | subcommands in `references/commands.md`: grep `^## `, then read only "กติการ่วมของทุกคำสั่ง", the command's own section, and `polish` when closing. Never the whole file |
 | iOS / Android app | mode per task + `references/native.md` |
 | a11y, SEO, product images, canvas, DESIGN.md from a site | `references/tools.md` |
 
