@@ -3,7 +3,7 @@ name: agentic-engineering
 description: Always reply to the user in Thai. Evidence-based coding workflow across the SDLC, tuned to save Claude Pro quota. Writes detailed requirements to a file in the repo and checks every slice against them; changes need the user's approval first. Ends with a handoff manual .md and a model recommendation per phase. Asks instead of guessing. Picks a playbook per task (investigate, bug fix, feature, refactor, prototype, performance, large task, long run, resume, team/company/internship work). Asks first only before opening a PR, merging, and irreversible actions (deploy, force-push, deleting real data, messaging outsiders); everything else proceeds. Works with the obsidian-brain skill if enabled. Must be called before editing the first file for bug reports, features, refactors, logic changes, or money/auth/data work. Not for changing text, a color, or a single constant.
 ---
 
-# Agentic Engineering (v0.28 ประหยัดโควตา)
+# Agentic Engineering (v0.29 ประหยัดโควตา)
 
 Understand before acting. The human owns architecture, quality, and the call on "done". Follow the SDLC: requirements → design → build → verify → deliver; each phase leaves a file in the repo for the next phase to read.
 
@@ -120,6 +120,7 @@ Details in `references/verification.md`; open it when verification isn't straigh
 
 - **If you can run it, run it.** Don't push verification onto the user.
 - **Just act** on reversible technical matters that don't change what the user sees, then report your assumptions.
+- **A question is not an order.** For disruptive actions (reboot, delete, deploy), "รีบูตได้ไหม" "ลบได้หรือเปล่า" asks whether it's possible: answer, don't run it. "ช่วยแก้ให้ได้ไหม" is a normal request.
 - **Ask about what the user must decide:** features, scope, behavior the agreement doesn't cover, business rules, look and usability. Ask with reasons and a recommendation per `playbooks/kickoff.md`. User absent: take the reversible path, note it as an assumption awaiting confirmation, keep going.
 - **Ask first only before opening a PR, merging, and irreversible actions** (the single list; other files point here). If the user hasn't said so in chat, ask in one line what PR or merge into where, and wait; if they already said so, just do it. **Truly irreversible actions always need asking, even when the user is away:** production deploy, force-push to a branch others use, deleting real production data, messaging people outside the work (customers, other teams, public chat channels). User away: prepare it and stop at that step. **Everything else proceeds:** commit, push the work branch, run commands, install or upgrade dependencies, run migrations, delete files, edit config, then report it in that step's summary. Merging an implementer worktree into the local work branch is not a merge.
 - **Architecture belongs to humans.** Propose options with trade-offs. Never silently change module boundaries, state owners, core technology or schema, even if reversible.

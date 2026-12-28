@@ -46,4 +46,4 @@ If language still slips, propose a hook in `.claude/settings.json` (ask first, s
 }
 ```
 
-Also `docs/requirements/`, `docs/handoff/`, `docs/decisions/`, `docs/progress.md`, `.claude/skills/verify-<app>/` as the work needs; don't create them all on day one.
+Also `docs/requirements/`, `docs/handoff/`, `docs/decisions/`, `docs/progress.md`, `.claude/skills/verify-<app>/` as the work needs; don't create them all on day one. Don't build a wiki, index or MCP server that restates the code: it goes stale on every change, and grep plus reading the code is cheaper. Notes hold what code can't say: decisions, failed experiments, where things run.

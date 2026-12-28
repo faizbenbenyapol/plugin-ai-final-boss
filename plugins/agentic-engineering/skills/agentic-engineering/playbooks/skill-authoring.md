@@ -10,7 +10,8 @@ Text AI reads is resent every request, so it costs quota every time the skill lo
 2. **Write short.** Command; don't explain why unless the rule is confusing without it. Point to other files or skills by path instead of repeating. Things used only by some tasks go in a file opened when needed, not in a file loaded for every task. Unsure whether a sentence changes decisions → delete it.
 3. **Check structure.** Frontmatter has `name` and `description`; `description` says both what it does and when to use it (the only thing the system sees before loading); referenced files and skills exist. If validation commands exist (`claude plugin validate`, repo check scripts), run them.
 4. **Decide whether to evaluate.** Typo fixes, file moves, or mechanical changes: no. New rules or changes meant to alter agent behavior: evaluate per next section. If the user didn't ask, say in one line roughly how many agents' worth of quota it costs, and ask first.
-5. Do `playbooks/delivery.md` (versioned plugin skills: bump the version and write notes per repo rules).
+5. **Rules expire.** When the main model changes, or a skill seems to slow work down, propose an evaluation whose control has the suspect rule removed. Same result without it → delete the rule (safety, money and irreversible-action rules stay, per step 1).
+6. Do `playbooks/delivery.md` (versioned plugin skills: bump the version and write notes per repo rules).
 
 ## วัดผลแบบไม่รู้รุ่น (ฉบับประหยัดโควตา)
 
