@@ -7,7 +7,7 @@ If you find a missing feature or a real bug along the way, split it out; ship th
 ## ขั้น
 
 1. **Pin behavior first.** Investigate the parts you'll touch to learn the contract, then write a characterization test, snapshot, or output-comparison harness capturing current behavior before moving anything. Areas without tests need a pin before being touched. Type check and lint don't count as pins.
-2. **Name the structure the code lacks** (Model the Domain principle). Plain code with a clear shape in one place may stay. A reshape must remove wrong branches or state, not add indirection.
+2. **Name the structure the code lacks**. Plain code with a clear shape in one place may stay. A reshape must remove wrong branches or state, not add indirection.
 3. **Name the target shape:** if built today, what would the modules, types and call graph be? If it crosses function boundaries, sketch the design per `references/design.md` before moving.
 4. **Delete before adding.** Remove dead code, single-caller wrappers, duplicate validators, and unused references first, then add the new shape. Ship only the smallest change reaching the target shape. Back out "might help" cleanup.
 5. **Move in small steps with pins staying green** (run the pins for the moved part each step; full suite once at the end). For an API changing shape, migrate all callers and delete the old one in the same round: no shim, no two paths side by side. Verify every rename against real files; renames often miss names in strings, docs, and back-references. Mechanical multi-site work: write a codemod or script (leverage) and run it yourself with a scope: paths, names moved, behavior to preserve.

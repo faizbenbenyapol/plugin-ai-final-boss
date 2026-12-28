@@ -4,33 +4,21 @@ Read the first time you write code in a session; apply to every line you write, 
 
 Exception: throwaway code from `playbooks/prototype.md` and run-once-then-delete scripts skip sections 1, 3, 4 (still avoid the slow spots in section 2 if speed is what the prototype measures). Prototype code that will be kept must be rewritten per this file.
 
-Good code: the next person (including the user in 6 months) understands it fast, can change it without breaking elsewhere, and it is fast enough without waste. **Target: shortest that is still instantly readable.** Long is not good; too short to need decoding is not good either. On conflict: **correct > readable and maintainable > fast**, except where speed is a requirement (hot path, large data), decided by real measured numbers.
+Ordinary clean-code knowledge is assumed. This file lists only what this user decided, or where AI habitually slips. **Target: shortest that is still instantly readable.** On conflict: **correct > readable and maintainable > fast**, except where speed is a requirement, decided by measured numbers.
 
 ## 1. สะอาดและกระชับ
 
 - **Do only what is needed.** No "just in case" code; no wrapper or abstraction with a single implementation. Prefer the standard library and existing project code.
 - **Don't exceed the request.** Don't add unasked: features or options, extra files (README, Dockerfile, CI config, `.env.example`), UI buttons/screens/endpoints, self-invented defaults or magic numbers, refactoring or reformatting of unrelated parts. To propose extras, write at the end of the answer, e.g. "ถ้าต้องการ เพิ่ม retry ให้ได้". Not counted as excess: tests proving this work, validation at external-input points, error handling that prevents data corruption.
-- **One function, one job.** If describing it needs "and", consider splitting. Over ~40 lines or nesting >3 levels is a signal.
-- **Early return instead of nested ifs.** Check failure cases and exit first; main path stays leftmost.
-- **Meaningful names.** No abbreviations that need guessing. Booleans start with `is` `has` `can`. Put units in names (`timeoutMs`, `priceBaht`). No floating numbers; name them as constants (`MAX_RETRY = 3`).
-- **Not too clever.** Nested one-liners or nested ternaries → split into named variables. Intermediate variable names are explanations that never go stale.
-- **Duplicate logic this work touches:** merge into one place when it is the same rule that must change together (price formula, permission condition). Similar-looking code that changes for different reasons may stay separate; three duplicated lines read better than an abstraction guessing the future.
-- **Remove leftovers this work created:** imports, variables, functions made unused by this change, commented-out code, debug logs. Pre-existing leftovers outside the work: mention in the report, don't delete.
-- **Follow repo style.** Use existing formatter and lint. Don't reformat unrelated code (bloats diff, hard to review).
+- **Size signals:** a function over ~40 lines or nesting >3 levels. Units go in names (`timeoutMs`, `priceBaht`).
+- **Duplicate logic this work touches:** merge when it is the same rule that must change together (price formula, permission condition). Similar-looking code that changes for different reasons stays separate.
+- **Leftovers:** remove those this work created. Pre-existing ones outside the work: mention in the report, don't delete.
 
 ## 2. ประสิทธิภาพ
 
-**Always do, no measuring needed** (doesn't hurt readability):
-- Frequent lookups: use `Set` `Map` `dict` instead of scanning a list in a loop · nested loops searching each other → build a map once.
-- No DB query or API call inside a loop (N+1); batch, `IN (...)` or join.
-- No repeated work in loops: hoist constants; don't re-read files, recompile regex, or recreate connections.
-- Independent IO runs concurrently (`Promise.all`, `asyncio.gather`) when the target can handle it.
-- Large data: stream or paginate. Columns used for search or join need an index.
-- Close resources: files, connections, listeners, timers, subscriptions · UI must not compute heavily or fire requests on every render or click.
-
-Applies to new code and lines this work changes. Slow spots in untouched existing code (especially bug fixes, where the diff must be minimal): propose in one report line with `file:บรรทัด`.
-
-**Only after measuring:** cache, memoize, algorithm rewrite, micro-optimization, per `playbooks/performance.md` and `references/benchmark.md`. If it hurts readability, the report needs numbers and a comment must say why.
+- **Fix without measuring** in lines this work writes or changes: queries or API calls inside a loop (N+1), nested lookups that a map solves, independent IO run one by one when the target can take it concurrently, unbounded reads of large data, missing index on a new search or join column.
+- **Slow spots in untouched code:** propose in one report line with `file:บรรทัด`; don't fix.
+- **Only after measuring:** cache, memoize, algorithm rewrite, micro-optimization, per `playbooks/performance.md` and `references/benchmark.md`. If it hurts readability, the report needs numbers and a comment must say why.
 
 ## 3. คอมเมนต์ภาษาไทย
 
@@ -74,12 +62,10 @@ export function calcTotalSatang(items: CartItem[], coupon: Coupon | null): numbe
 
 ## 4. ดูแลต่อได้
 
-- **Separate business logic from IO and UI.** Computation is testable without a DB or screen. Pure functions when possible; required state has a single owner.
-- **Validate at the boundary.** User input and external API data are checked on entry; inside, trust the types.
-- **Meaningful errors.** Handle, or propagate saying what happened to which data. Never swallow silently (empty `catch {}`).
-- **No hardcoding** config, per-environment URLs, secrets · use types when the repo already uses TypeScript or type hints.
+- **Separate business logic from IO and UI** so it is testable without a DB or screen; each piece of state has a single owner.
+- **Validate at the boundary** (user input, external API data); inside, trust the types.
+- **Never swallow errors silently.** No hardcoded config, per-environment URLs or secrets.
 - **New dependencies must be worth it.** If the standard library does it in ~10 lines, don't add a library.
-- **Test changed behavior** per `references/verification.md`.
 
 ## 5. เช็กก่อนส่ง
 
