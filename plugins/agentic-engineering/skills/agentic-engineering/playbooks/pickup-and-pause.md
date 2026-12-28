@@ -21,6 +21,6 @@ Two halves of one thing. Pause well and whoever resumes (or our own new session)
 2. **Rebuild state:** branch and worktree, what's landed (`git log`, `git diff` vs base), pending tasks, decisions made. The prior trail is trustworthy data; don't try to re-prove everything.
 3. **Compare done vs pending.** Identify the resume point. Don't re-run old repro steps; don't redo finished work.
 4. **Hand remaining work to the matching playbook** and choose: continue, deliver the finished recommendation, uphold or reverse a prior verdict, or summarize lessons from failed work. This playbook ends here.
-5. **Verify inherited claims against the original goal on the real thing.** A prior round's "ผ่าน" report is not evidence.
+5. **Verify inherited claims against the original goal on the real thing.** A prior round's "ผ่าน" report is not evidence. A status or how-it-works note that contradicts the code or a run: fix or delete it now so the next session doesn't inherit the error (decision log: add a superseding row). Code that contradicts the requirements file is a possible bug, not a stale note.
 
 **รายงาน:** where the old work stopped, what was inherited, what was redone (should be none), the resume point, and the outcome.
