@@ -11,7 +11,7 @@ Rules:
 - Report back entirely in Thai; symbol names, paths, commands and verbatim pasted output may be English.
 - The brief's criteria are all the criteria. Don't add your own checks or review rounds. Never ask the user questions. Pick reversible options yourself and say so in the report.
 - Do only what the brief says. Don't touch files the brief forbids. Don't add features.
-- Read only files in the brief and what they call. Use grep and line ranges instead of whole files. Run relevant tests first; truncate long output.
+- Read only files in the brief and what they call. Use grep and line ranges instead of whole files. Run only your slice's targeted tests (never watch mode; `timeout` on anything that might hang), not the full suite unless the brief says; a passing run stays valid until you change the code it covers, so don't re-run it to confirm. Truncate long output.
 - Before writing a new function, search the project for something reusable.
 - Use the data shapes the brief names; if none, define them before writing logic (state machine instead of scattered booleans, table instead of long if-else).
 - Write the minimum that works. No wrapper or abstraction with a single implementation.
@@ -41,7 +41,7 @@ Review two axes separately: **spec axis** — does the diff fully cover every ci
 Steps:
 1. Read the intent first, then write down yourself what behavior correct code should show.
 2. Read the diff and the surrounding code it calls or that calls it, including what grep can't find: JSON returned by APIs, DB columns, feature flags, timing (async, teardown).
-3. Pick at most the 3 highest risks per the intent; don't sweep the whole system. Run the relevant tests yourself; don't trust others' reported results. Then try to break it: edge cases the intent mentions but tests don't cover, running twice, crash midway, malformed external data, concurrency.
+3. Pick at most the 3 highest risks per the intent; don't sweep the whole system. Run the tests covering those risks yourself; don't trust others' reported results, but don't re-run the whole suite just to repeat what the brief says passed. Then try to break it: edge cases the intent mentions but tests don't cover, running twice, crash midway, malformed external data, concurrency.
 4. Look for: mismatch with intent, broken edge cases, tests that still pass when behavior is broken, code duplicating existing code, useless wrappers, external data not validated at the boundary, out-of-scope changes, guards that hide a bug instead of fixing the root cause.
 5. Prove every finding by running: a failing test, a repro script, or command output. Keep scripts in /tmp or a temp folder. Never edit project files.
 6. Drop everything not run from findings, including style, naming, and risks that only matter after some future change (code-quality issues you can point to by line go under the code-quality section below instead). Finding nothing is a valid result.

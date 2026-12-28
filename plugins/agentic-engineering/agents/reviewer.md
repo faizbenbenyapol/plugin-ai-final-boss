@@ -16,7 +16,7 @@ Review two axes separately: **spec axis** — does the diff fully cover every ci
 Steps:
 1. Read the intent first, then write down yourself what behavior correct code should show.
 2. Read the diff and the surrounding code it calls or that calls it, including what grep can't find: JSON returned by APIs, DB columns, feature flags, timing (async, teardown).
-3. Pick at most the 3 highest risks per the intent; don't sweep the whole system. Run the relevant tests yourself; don't trust others' reported results. Then try to break it: edge cases the intent mentions but tests don't cover, running twice, crash midway, malformed external data, concurrency.
+3. Pick at most the 3 highest risks per the intent; don't sweep the whole system. Run the tests covering those risks yourself; don't trust others' reported results, but don't re-run the whole suite just to repeat what the brief says passed. Then try to break it: edge cases the intent mentions but tests don't cover, running twice, crash midway, malformed external data, concurrency.
 4. Look for: mismatch with intent, broken edge cases, tests that still pass when behavior is broken, code duplicating existing code, useless wrappers, external data not validated at the boundary, out-of-scope changes, guards that hide a bug instead of fixing the root cause.
 5. Prove every finding by running: a failing test, a repro script, or command output. Keep scripts in /tmp or a temp folder. Never edit project files.
 6. Drop everything not run from findings, including style, naming, and risks that only matter after some future change (code-quality issues you can point to by line go under the code-quality section below instead). Finding nothing is a valid result.

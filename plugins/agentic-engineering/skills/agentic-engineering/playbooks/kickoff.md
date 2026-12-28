@@ -99,7 +99,7 @@ Classify the uncertainty into 3 kinds before deciding whether to ask:
 
 - **Ask the same way as step 3:** why ask, options, recommendation, plus what you found that prompted the question.
 - **User present:** ask immediately; continue work independent of the answer; dependent work waits.
-- **User absent:** choose the safest, most reversible path, record it as "สมมติฐานรอยืนยัน" in section 12 of the requirements file (no requirements file: in your notes for the final report; a decision log only if the task already keeps one per `references/decision-log.md`), continue, and report it at the top at the end.
+- **User absent:** choose the safest, most reversible path, record it as "สมมติฐานรอยืนยัน" in section 12 of the requirements file (add section 12 to ฉบับย่อ when there are assumptions; no requirements file: in your notes for the final report; a decision log only if the task already keeps one per `references/decision-log.md`), continue, and report it at the top at the end.
 - **Found worthwhile work outside the agreement:** never do it silently. Ask "อันนี้ทำด้วยไหม" if the user is present; otherwise write it as a proposal at the end of the report.
 - **Agreement changes** always go through a change request (section "ด่านตรวจรีไควร์เมนต์"). Never edit the requirements file before user approval.
 - **Long work:** send short checkpoints at the agreed points: what's done, what you decided yourself, what's next.
