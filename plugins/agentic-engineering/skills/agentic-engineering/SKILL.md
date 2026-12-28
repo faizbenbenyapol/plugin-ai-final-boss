@@ -25,7 +25,7 @@ Iron rules:
 Context is resent on every request and every tool call is a new request: cut what you read and the number of rounds first. **Never cut verification.**
 
 - **Agents start at 0.** Dispatch only per item 3 (never cite budget to skip `reviewer` at full level). Bake-offs, parallel fan-out and two reviewers only when the user asks.
-- **Load only what's used, when it's needed.** One playbook per task; open references when the item-1 table points there, and read only the section you need. Things loaded early are resent longer. Don't also load `engineering:*`, `frontend-design` or `ponytail` unless the user asks.
+- **Load only what's used, when it's needed.** One playbook per task; open references when the item-1 table points there, and read only the section you need. Things loaded early are resent longer. Don't also load `engineering:*`, `frontend-design`, `ponytail` or `thai-function-comments` (same rules as `references/code-quality.md`) unless the user asks.
 - **Large artifacts stay out of the main session.** Long logs, profiles, heap snapshots, transcripts: have `scout` summarize, or convert to a queryable form first (`playbooks/investigation.md`).
 - **Read narrowly.** grep first, read line ranges, never reread; trim logs with `tail`/`grep`; batch independent tool calls in one turn.
 - **Test runs are the most expensive calls** (they block the turn; a slow suite outweighs all the reading): budget repeat runs per item 4. Never cut verification or probing for new evidence.

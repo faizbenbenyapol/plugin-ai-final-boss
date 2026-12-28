@@ -28,7 +28,7 @@ Comments are in Thai; technical terms may be transliterated/kept in English. Goa
 
 **Required:**
 1. **File header** (new files, or files lacking one), 1–3 lines: what it is responsible for, who calls it.
-2. **Doc comment** (the language's format) for exported functions, methods and classes, or those with non-obvious logic. State only what name and type don't: what it does (result, not method) · inputs/outputs, units, nullable? · side effects (DB writes, requests, mutating inputs, thrown errors) · cautions for future editors. Not needed: getters/setters, one-line functions whose name says it all, inline callbacks. Short helpers whose name nearly says it all: one line.
+2. **Doc comment** (the language's format) for exported functions, methods and classes, or those with non-obvious logic. State only what name and type don't: what it does (result, not method) · inputs/outputs, units, nullable? · side effects (DB writes, requests, mutating inputs, every error thrown) · cautions for future editors. Not needed: getters/setters, one-line functions whose name says it all, inline callbacks. Short helpers whose name nearly says it all: one line.
 3. **Logic-block headers** in multi-block functions, one line per block, e.g. `// รวมสินค้าซ้ำในตะกร้าก่อนคิดส่วนลด`. Many headers → consider splitting into functions by header.
 4. **Why**, when code can't say it: odd conditions, constants from requirements, library workarounds, non-obvious choices. Include source (issue, doc) if any.
 5. **Input → output example** for regex, formulas, bit operations, or unfamiliar algorithms.
