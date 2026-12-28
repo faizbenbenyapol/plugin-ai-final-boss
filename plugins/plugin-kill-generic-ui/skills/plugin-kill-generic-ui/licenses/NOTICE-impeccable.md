@@ -26,6 +26,7 @@ Licensed under the Apache License, Version 2.0 (full text: `impeccable-Apache-2.
 - Persona names partly localized; Thai-specific notes added (Thai typography, Thai data formats, Thai font subsetting).
 - Critique snapshot format simplified to a plain Markdown file with frontmatter.
 - v1.2.0: Impeccable's `concept-seed` CLI roll is replaced by a manual procedure: the agent lists seven candidates with a self-estimated typicality score (after Verbalized Sampling, arXiv 2510.01171) and draws among the low-typicality ones with a shell random number. The decision page, catalog worlds, comps and the finish-reviewer agent definition are not included; the finish review is described as a plain subagent prompt.
+- v1.13.0: `harden`, `adapt` and `optimize` in `references/commands.md` condensed to what a capable model would not already do.
 - `scripts/slop-scan.mjs` is an independent implementation inspired by Impeccable's detector; it shares no code with it.
 
 `references/native.md` content originates in ehmo's `platform-design-skills` (MIT, https://github.com/ehmo/platform-design-skills), as distilled by Impeccable.
